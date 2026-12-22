@@ -69,10 +69,16 @@ export function layOut(reading) {
 /**
  * @param {{t: string, b: number[], l: number, p: number}[]} words the scanner's words, in reading order
  * @param {string} reading the new text of the page
+ * @param {{t: string, b: number[]}[]} [margin] the notes printed in the page's margin. A transcriber
+ *   reads them into the lines of the text, at the end of a line for a note on the right and at its
+ *   start for a note on the left. A new word that has no place among the text's words is left out
+ *   when it stands on the margin's side of its line, or matches a margin word.
  * @returns {{words: {t: string, b: number[], l: number, p: number}[], agreement: number, used: boolean}}
  */
-export function reread(words, reading) {
-  const fresh = plain(reading).split(" ").filter(Boolean);
+export function reread(words, reading, margin = []) {
+  const lines = reading.split("\n").map((line) => plain(line).split(" ").filter(Boolean));
+  const fresh = lines.flat();
+  const lineOf = lines.flatMap((line, l) => line.map(() => l));
   if (!fresh.length || !words.length || fresh[0] === "EMPTY") return { words, agreement: 0, used: false };
   const old = words.map((word) => squeeze(word.t));
   const next = fresh.map(squeeze);
@@ -113,9 +119,26 @@ export function reread(words, reading) {
   const agreement = shared / Math.max(1, letters);
   if (agreement < AGREEMENT) return { words, agreement, used: false };
 
+  const notes = margin.map((word) => squeeze(word.t)).filter(Boolean);
+  const middle = (list) => list.reduce((sum, word) => sum + (word.b[0] + word.b[2]) / 2, 0) / Math.max(1, list.length);
+  const right = margin.length > 0 && middle(margin) > middle(words);
+  const left = margin.length > 0 && !right;
+  /** The first and last new word of each line that found its place among the text's words. */
+  const seated = lines.map(() => [Infinity, -Infinity]);
+  seat.forEach((at, j) => {
+    if (at < 0) return;
+    const span = seated[lineOf[j]];
+    [span[0], span[1]] = [Math.min(span[0], j), Math.max(span[1], j)];
+  });
+  const inMargin = (j) => {
+    const [first, final] = seated[lineOf[j]];
+    if ((right && j > final) || (left && j < first)) return true;
+    return notes.some((note) => likeness(note, next[j]) >= 0.75);
+  };
   const out = [];
   let last = null;
   fresh.forEach((text, j) => {
+    if (seat[j] < 0 && inMargin(j)) return;
     if (seat[j] >= 0) {
       last = { ...words[seat[j]], t: text };
       out.push(last);

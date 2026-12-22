@@ -42,7 +42,7 @@ export async function importBook(id, source, folder, readings = "") {
       if (!existsSync(file)) continue;
       const { body, margin } = splitMargin(page.words);
       const text = await readFile(file, "utf8");
-      const result = reread(body, text);
+      const result = reread(body, text, margin);
       if (result.used) page.words = [...result.words, ...margin];
       else if (result.agreement > 0 && result.agreement < UNREAD) page.words = layOut(text);
       else continue;

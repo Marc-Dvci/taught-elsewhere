@@ -148,6 +148,29 @@ describe("a second reading of a page", () => {
     assert.deepEqual(stripsOf(words), []);
   });
   it("is ignored when it is empty", () => assert.equal(reread(words, "EMPTY").used, false));
+  it("leaves out the margin notes a transcriber reads between the lines", () => {
+    const body = line(0, "Wellington with 69,000 British, Hanovenans and Brunswickers had to bear, for seven hours".split(" "));
+    const margin = line(1, "Waterloo, June 18, 1815.".split(" "));
+    const reading = "Wellington with 69,000 British, Hanoverians Waterloo, and Brunswickers had to bear, June 18, for seven 1815. hours";
+    assert.equal(
+      textOf(reread(body, reading, margin).words),
+      "Wellington with 69,000 British, Hanoverians and Brunswickers had to bear, for seven hours",
+    );
+    assert.match(textOf(reread(body, reading).words), /Hanoverians Waterloo,/);
+  });
+  it("leaves out a margin note the scanner garbled, by its place at the end of the line", () => {
+    const body = [
+      ...line(0, "escaped from Elba, landed in France, and called on the".split(" ")),
+      ...line(1, "French people to follow him more. Nearly all".split(" ")),
+    ];
+    const margin = line(0, "J^T}™' 1^15.".split(" "), 900);
+    const reading =
+      "escaped from Elba, landed in France, and called on the Waterloo,\nFrench people to follow him once more. Nearly all 1815.";
+    assert.equal(
+      textOf(reread(body, reading, margin).words),
+      "escaped from Elba, landed in France, and called on the French people to follow him once more. Nearly all",
+    );
+  });
 });
 
 describe("the librarian's two searches", () => {
