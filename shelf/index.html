@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A schoolbook on its own shelf</title>
+<meta name="description" content="Search and read one old schoolbook, page by page, with a librarian that other websites can ask.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="shelf.css">
+<script type="module" src="reader.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<div class="paper">
+  <header class="top">
+    <p class="back"><a id="room-link" href="#">Taught Elsewhere: compare this book with eight others</a></p>
+    <h1 id="title">Opening the book…</h1>
+    <p id="byline"></p>
+    <dl id="facts"></dl>
+  </header>
+  <main>
+    <section class="find" aria-labelledby="find-title">
+      <h2 id="find-title">Search this book</h2>
+      <form id="search" role="search"><label for="words" class="hidden-label">Words the book would print</label><input id="words" name="words" autocomplete="off" maxlength="160"><button type="submit">Search</button></form>
+      <p id="count" class="status" role="status"></p>
+      <ol id="results"></ol>
+    </section>
+    <section class="reading" aria-labelledby="page-title">
+      <div class="turn"><button type="button" id="before" class="plain">Previous page</button><h2 id="page-title">Page</h2><button type="button" id="after" class="plain">Next page</button></div>
+      <div id="page" class="full"></div>
+      <div id="text"></div>
+    </section>
+    <aside class="ask-librarian" aria-labelledby="ask-title">
+      <h2 id="ask-title">Ask the librarian</h2>
+      <p id="assistant-status" class="status" role="status">Calling the librarian…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="settings"></div>
+        <div data-ns-slot="chat"></div>
+        <details class="agents"><summary>Agents at work</summary><div data-ns-slot="agents"></div></details>
+      </div>
+      <details class="for-sites"><summary>Ask this book from your own site</summary><p>Any agentic website can call this librarian. It shares its search with every site. Add this network to your agent's tools:</p><p><code id="network-url"></code></p></details>
+    </aside>
+  </main>
+  <footer class="foot"><p id="holder"></p><p>This schoolbook contains the prejudices of its time.</p></footer>
+</div>
+</body>
+</html>

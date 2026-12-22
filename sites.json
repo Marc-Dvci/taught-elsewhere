@@ -1,0 +1,4 @@
+{
+  "local": { "room": "http://localhost:8600", "shelf": "http://127.0.0.1:{port}", "firstPort": 8601 },
+  "production": { "room": "https://taught-elsewhere.pages.dev", "shelf": "https://{site}-schoolbook.pages.dev" }
+}
