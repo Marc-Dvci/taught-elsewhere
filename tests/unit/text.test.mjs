@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import * as fc from "fast-check";
-import { clip, excerpt, fold, joinLines, tidy, typeset, unspeckle, words } from "../../core/text.mjs";
+import { clip, excerpt, fold, joinLines, mergeQuotes, tidy, typeset, unspeckle, words } from "../../core/text.mjs";
 
 describe("joinLines", () => {
   it("joins a word broken at the end of a line", () => assert.equal(joinLines(["a head-", "long flight"]), "a headlong flight"));
@@ -62,4 +62,26 @@ describe("excerpt", () => {
     assert.equal(excerpt("The potato crop failed."), "The potato crop failed.");
     assert.equal(excerpt("«Sauve qui peut!»"), "«Sauve qui peut!»");
   });
+});
+
+describe("mergeQuotes", () => {
+  it("joins two quotations that overlap", () =>
+    assert.deepEqual(
+      mergeQuotes([
+        "Napoleon at Austerlitz. — In the year 1804, Napoleon was elected emperor",
+        "In the year 1804, Napoleon was elected emperor by the French people.",
+      ]),
+      ["Napoleon at Austerlitz. — In the year 1804, Napoleon was elected emperor by the French people."],
+    ));
+  it("keeps the longer of two quotations when one stands inside the other", () =>
+    assert.deepEqual(mergeQuotes(["the greatest soldier", "the greatest soldier that ever lived"]), [
+      "the greatest soldier that ever lived",
+    ]));
+  it("keeps quotations that only share a few words", () =>
+    assert.deepEqual(mergeQuotes(["They forgot his tyranny and his folly", "his folly cost France dear"]), [
+      "They forgot his tyranny and his folly",
+      "his folly cost France dear",
+    ]));
+  it("says each quotation once", () =>
+    assert.deepEqual(mergeQuotes(["we began to advance", "we began to advance", ""]), ["we began to advance"]));
 });

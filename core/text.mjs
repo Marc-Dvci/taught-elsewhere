@@ -123,3 +123,39 @@ export function excerpt(text) {
   const end = !clean || /[.!?\u2026:]["'\u00bb\u201d\u2019)]*$/.test(clean) ? "" : " \u2026";
   return `${start}${clean}${end}`;
 }
+
+/**
+ * Join a line whose last words begin another line, when they share at least four words.
+ *
+ * @param {string} a
+ * @param {string} b
+ * @returns {string | null}
+ */
+function overlap(a, b) {
+  const [first, second] = [a.split(" "), b.split(" ")];
+  for (let shared = Math.min(first.length, second.length) - 1; shared >= 4; shared -= 1) {
+    if (fold(first.slice(-shared).join(" ")) === fold(second.slice(0, shared).join(" ")))
+      return [...first, ...second.slice(shared)].join(" ");
+  }
+  return null;
+}
+
+/**
+ * The lines quoted from one passage, each once: a line that stands inside another is left out,
+ * and two lines that overlap become one.
+ *
+ * @param {string[]} lines
+ * @returns {string[]}
+ */
+export function mergeQuotes(lines) {
+  const out = [];
+  for (const line of lines.map(tidy).filter(Boolean)) {
+    const at = out.findIndex(
+      (kept) => fold(kept).includes(fold(line)) || fold(line).includes(fold(kept)) || overlap(kept, line) || overlap(line, kept),
+    );
+    if (at < 0) out.push(line);
+    else if (fold(line).includes(fold(out[at]))) out[at] = line;
+    else if (!fold(out[at]).includes(fold(line))) out[at] = overlap(out[at], line) ?? overlap(line, out[at]) ?? out[at];
+  }
+  return out;
+}

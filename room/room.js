@@ -3,7 +3,7 @@
 
 import { Desk } from "./core/desk.mjs";
 import { belonging, locate, strips as stripsOf } from "./core/quote.mjs";
-import { clip, excerpt, typeset } from "./core/text.mjs";
+import { clip, excerpt, mergeQuotes, typeset } from "./core/text.mjs";
 import { el, scanCrop } from "./dom.js";
 import { openSheet, refreshSheet } from "./sheet.js";
 
@@ -325,7 +325,7 @@ class Room {
     const src = quote ? `scans/${book.id}/${passage.leaf}.webp` : page?.scan.startsWith("http") ? page.scan : `${book.url}/${page?.scan}`;
     // Under a passage found by the agents, show the words they quoted, or its opening.
     const cited = quote ? [] : this.desk.view.rows.map((row) => row.cells[book.id]).filter((cell) => cell?.ref === passage.ref);
-    const lines = [...new Set(cited.map((cell) => cell.translation || cell.quote))].slice(0, 2);
+    const lines = mergeQuotes(cited.map((cell) => cell.translation || cell.quote)).slice(0, 2);
     const foreign = quote
       ? !!quote.en
       : book.language !== "en" && (lines.length ? cited.some((cell) => cell.translation) : !!passage.translation);
