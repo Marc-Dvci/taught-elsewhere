@@ -70,6 +70,11 @@ describe("clipSentences", () => {
     assert.equal(clipSentences(text, 80), "Mr. Pitt tried to end the cruel trade. The Whigs ended it in 1833.");
     assert.equal(clipSentences(text, 500), text);
   });
+  it("sees the end of a sentence after a closing quotation mark", () => {
+    const napoleon =
+      "Then in 1804 he was 'Emperor of the French'. By this time France had given up all idea of delivering peoples from 'tyrants'.";
+    assert.equal(clipSentences(napoleon, 100), "Then in 1804 he was 'Emperor of the French'.");
+  });
   it("clips a sentence that does not end in time, and never stops after a title", () => {
     assert.equal(clipSentences(text, 20), "Mr. Pitt tried to\u2026");
   });

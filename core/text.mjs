@@ -148,7 +148,11 @@ export function clip(text, max) {
 export function clipSentences(text, max) {
   const clean = tidy(text);
   if (clean.length <= max) return clean;
-  const last = [...clean.slice(0, max).matchAll(/(?<=[\p{Ll}\d]{3})[.!?]["'\u00bb\u201d\u2019)]*(?= ["'\u00ab\u201c(]?\p{Lu})/gu)].at(-1);
+  const last = [
+    ...clean
+      .slice(0, max)
+      .matchAll(/(?<=[\p{Ll}\d]{3}["'\u00bb\u201d\u2019)]?)[.!?]["'\u00bb\u201d\u2019)]*(?= ["'\u00ab\u201c(]?\p{Lu})/gu),
+  ].at(-1);
   const end = last ? last.index + last[0].length : 0;
   return end > max * 0.35 ? clean.slice(0, end) : clip(text, max);
 }
