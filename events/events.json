@@ -27,7 +27,7 @@
  "verdict":"The American book calls it a second war of independence. Ontario's says the Americans gained absolutely nothing. Québec's remembers 300 Canadians beating 7,000 men. The English book never names the war.",
  "keywords":["1812","madison","ghent","brock","queenston","chateauguay","châteauguay","tecumseh","new orleans","war of 1812"],
  "books":["us","ca","qc","en"],
- "extent":{"us":[[295,"THE SECOND WAR FOR INDEPENDENCE"],[303,"Both nations wanted to stop fighting"]],"ca":[[153,"Danger to the Canadas"],[166,"their country in times of danger"]],"qc":[[219,"GUERRE AVEC LES ÉTATS-UNIS"],[226,"entre le Maine et le Nouveau"]],"en":[[263,"had twice repelled American invasions"],[263,"had twice repelled American invasions"]]},
+ "extent":{"us":[[295,"THE SECOND WAR FOR INDEPENDENCE"],[303,"Both nations wanted to stop fighting"]],"ca":[[153,"Danger to the Canadas"],[166,"their country in times of danger"]],"qc":[[219,"GUERRE AVEC LES ÉTATS-UNIS"],[226,"entre le Maine et le Nouveau-Brunswick"]],"en":[[263,"had twice repelled American invasions"],[263,"had twice repelled American invasions"]]},
  "quotes":{
   "us-1":{"leaf":295,"text":"The Second War for Independence"},
   "us-2":{"leaf":303,"text":"In spite of the disasters of the war they were proud that our militia had defeated the English veterans and that the deeds of the navy had raised the nation in the eyes of Europe."},

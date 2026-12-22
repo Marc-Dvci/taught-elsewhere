@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { pack, parseDjvu, splitMargin, unpack } from "../../kit/djvu.mjs";
-import { AGREEMENT, reread } from "../../kit/reread.mjs";
+import { AGREEMENT, plain, reread } from "../../kit/reread.mjs";
 import { BookIndex, terms } from "../../core/search.mjs";
 import { passagesOf, printedNumber, textOf } from "../../core/passages.mjs";
 import { allowSearch, PAUSE_MS } from "../../core/allowance.mjs";
@@ -103,6 +103,9 @@ describe("a second reading of a page", () => {
     assert.ok(result.agreement < AGREEMENT);
     assert.equal(result.used, false);
     assert.equal(result.words, words);
+  });
+  it("loses the marks a transcriber adds, and nothing else", () => {
+    assert.equal(plain("# TITRE\n**Recrues pour Montréal.**— la *Capricieuse* des frontières¹ entre, Papineau², le _Canada_, 1er"), "TITRE Recrues pour Montréal.— la Capricieuse des frontières entre, Papineau, le Canada, 1er");
   });
   it("is ignored when it is empty", () => assert.equal(reread(words, "EMPTY").used, false));
 });

@@ -1,0 +1,185 @@
+{
+ "model": "deepseek-v4.1-flash",
+ "answers": {
+  "en-armada": {
+   "answer": "en:152:3 | page 132 | Mary left Philip of Spain her crowns; he prepared a great fleet, the Spanish Armada.\nen:158:2 | page 136 | In 1588 Philip's Armada was too small, badly equipped; little gunpowder, rotten provisions.",
+   "steps": 2,
+   "seconds": 1.9
+  },
+  "en-magna-carta": {
+   "answer": "en:84:2 | page 72 | Englishmen hated tyrannical King John, but supported him against Philip and the Pope.\nen:91:5 | page 79 | Calls the beginning of Parliament even more important than Magna Charta.",
+   "steps": 2,
+   "seconds": 3.1
+  },
+  "en-trafalgar": {
+   "answer": "en:237:2 | page 213 | Nelson met the enemy off the Spanish coast and won the Battle of Trafalgar, October 1805.\nen:238:2 | page 214 | Nelson was killed; the invasion plan ended, and the Victory remains at Portsmouth.",
+   "steps": 2,
+   "seconds": 2.3
+  },
+  "en-ghent": {
+   "answer": "NOTHING FOUND — searched: “Treaty of Ghent 1814” and “peace with America Ghent 1814”",
+   "steps": 3,
+   "seconds": 3.2
+  },
+  "fr-vercingetorix": {
+   "answer": "fr:12:1 | page 4 | The book calls him a general; Gaul was attacked by the Romans under Julius Caesar. | “The general Vercingetorix. — One day Gaul was attacked by a people living in Italy. This people was called the Romans. It was commanded by a great general, Julius Caesar.”\nfr:18:4 | page 10 | Calls him the Gauls’ chief, crediting his courageous defense of his country but noting defeat at Alesia. | “Vercingetorix, the chief of the Gauls, defended his country with courage, but he was defeated at Alesia.”",
+   "steps": 2,
+   "seconds": 5
+  },
+  "fr-bastille": {
+   "answer": "fr:139:5 | page 131 | Parisians revolted and attacked the Bastille fortress on 14 July 1789; the picture shows the crowd entering. | \"Le 14 juillet 1789, ils attaquèrent le château de la Bastille. L'image vous montre la foule, au moment où elle entre par la porte qui vient d'être brisée.\"\nfr:140:3 | page 132 | The book says 14 July became France's national day in memory of this event. | \"En souvenir de cet événement, le 14 juillet est le jour de notre fête nationale.\"",
+   "steps": 2,
+   "seconds": 2.2
+  },
+  "fr-henri-iv": {
+   "answer": "fr:110:4 | page 102 | Henry IV hoped peasants could eat better and wished them hen in the pot every Sunday. | He said: “I want the peasants to put the hen in the pot every Sunday.”\nfr:130:2 | page 122 | The book recalls Henry IV wanted every peasant able to have hen in the pot on Sunday, but few could afford it. | “You remember that King Henry IV wanted every peasant to be able to put the hen in the pot on Sunday; but very few had the means.”",
+   "steps": 2,
+   "seconds": 3.9
+  },
+  "fr-montcalm": {
+   "answer": "NOTHING FOUND — searched “Montcalm Québec Canada Anglais” and “Montcalm Canada Français”.",
+   "steps": 3,
+   "seconds": 3
+  },
+  "de-prague": {
+   "answer": "de:52:5 | page 43 | Bohemian rebels threw the secret secretary Fabricius and other councillors from castle windows into the moat, 23 May 1618; they survived and fled. | \"…whose secret secretary Fabricius, after a brief exchange of words, [was thrown] down through the windows into the castle moat (23 May 1618). Contrary to expectation, however, the threatened men escaped with their lives and saved themselves by flight.\" Count Matthias von Thurn led the uprising.",
+   "steps": 2,
+   "seconds": 2.7
+  },
+  "de-rossbach": {
+   "answer": "de:100:4 | page 91 | Frederick routs vastly superior French and Reich troops at Rossbach; Seidlitz's cavalry charge scatters them in wild flight. | \"Friedrich unexpectedly opened the battle with a brilliant attack by his cavalry general Seidlitz, throwing the enemy into such confusion that they soon fled in wild disorder, leaving camp, baggage and many prisoners to the Prussians.\"",
+   "steps": 2,
+   "seconds": 2
+  },
+  "de-robespierre": {
+   "answer": "de:136:15 | page 127 | Robespierre intensified the Terror; fear then united members of all parties against him, Saint-Just and Couthon. | Now fear for their own lives united members of all parties against Robespierre, Saint-Just and Couthon, who ruled France like triumvirs.",
+   "steps": 2,
+   "seconds": 5.7
+  },
+  "de-riel": {
+   "answer": "NOTHING FOUND — searched: \"Riel Aufstand Kanada\"; \"Louis Riel Manitoba\"",
+   "steps": 3,
+   "seconds": 2.9
+  },
+  "us-lincoln": {
+   "answer": "us:442:5 | page 378 | Booth plotted to murder Lincoln, Grant and others; shot Lincoln at Ford's Theater; Lincoln died next morning.\nus:442:4 | page 378 | The book calls Lincoln's assassination the saddest event of the war, one great sacrifice remaining.",
+   "steps": 2,
+   "seconds": 1.5
+  },
+  "us-columbus": {
+   "answer": "us:33:6 | page 9 | Columbus sailed from Palos August 3, 1492, with three small vessels and about one hundred sailors.\nus:33:5 | page 9 | Queen Isabella supplied over half the money and compelled Palos to furnish him two vessels.",
+   "steps": 2,
+   "seconds": 1.5
+  },
+  "us-telephone": {
+   "answer": "us:510:3 | page 438 | The telephone was exhibited at the Centennial in 1876 and came rapidly into use for easy communication.",
+   "steps": 2,
+   "seconds": 1.2
+  },
+  "us-clontarf": {
+   "answer": "NOTHING FOUND — searched \"Clontarf battle Brian Boru\" and \"Ireland battle Danes eleventh century\"",
+   "steps": 3,
+   "seconds": 2.1
+  },
+  "ca-riel": {
+   "answer": "ca:222:4 | page 218 | Led the French half-breed Métis party; son of a white father and a [text ends].\nca:241:3 | page 237 | Tried at Regina, found guilty of treason, and sentenced to be hanged.",
+   "steps": 2,
+   "seconds": 2.5
+  },
+  "ca-acadians": {
+   "answer": "ca:92:4 | page 88 | British authorities, fearing Acadian sympathy and aid to France, required unconditional allegiance; refusal meant removal.\nca:291:4 | page 287 | The Acadians are deported from Nova Scotia.",
+   "steps": 2,
+   "seconds": 2.9
+  },
+  "ca-confederation": {
+   "answer": "ca:214:2 | page 210 | Quebec conference: thirty-three delegates from Canada, New Brunswick, Nova Scotia, Prince Edward Island, Newfoundland; Tache chairman.\nca:215:3 | page 211 | Uniting provinces a great achievement; Fathers of Confederation deserve high place in Canadian memory.",
+   "steps": 2,
+   "seconds": 2.9
+  },
+  "ca-joan": {
+   "answer": "NOTHING FOUND — searched “Joan of Arc” and “Maid of Orleans”",
+   "steps": 3,
+   "seconds": 3
+  },
+  "qc-dollard": {
+   "answer": "qc:80:5 | page 68 | Dollard, with sixteen brave companions, set out to stop the Iroquois near Montreal; all made their wills and swore loyalty unto death | \"Dollard des Ormeaux, young Frenchman of ardent and magnanimous soul, found sixteen brave companions who wished to go with him to halt the Iroquois on their march.\"\n\nqc:78:3 | page 66 | Dollard and sixteen equally brave companions saved the threatened colony in 1660 by fighting at the Long-Sault to the death | \"Dollard et seize compagnons, aussi braves que lui, sauvèrent la colonie menacée (1660), en combattant au Long-Saut jusqu'à la mort.\"",
+   "steps": 2,
+   "seconds": 2
+  },
+  "qc-acadians": {
+   "answer": "qc:158:4 | page 146 | Drums and bells announced the fatal day; 6,000 Acadians of every rank and age were put on ships. | “Drums rolled and bells rang to announce the fatal day, and 6,000 Acadians of every rank, age and condition were thrown onto ships to be dispersed in the most remote parts of New England and even the British Isles.”\nqc:153:4 | page 141 | It states that 6,000 Acadians were brutally deported to the United States and even to England. | “Six thousand Acadians, crowded onto ships, were brutally deported to the United States and even to England.”",
+   "steps": 2,
+   "seconds": 4.4
+  },
+  "qc-montreal": {
+   "answer": "qc:71:2 | page 59 | M. de Maisonneuve led the colonists to Montreal to found Ville-Marie. | \"As soon as navigation permitted, a small flotilla carrying M. de Maisonneuve and all his colonists left Québec for Montréal.\"\nqc:69:5 | page 57 | The colony went to Hochelaga (Montreal) in spring 1642, 18 May. | \"The little colony of Montréal went to Hochelaga in the spring of 1642 (18 May).\"",
+   "steps": 2,
+   "seconds": 2.2
+  },
+  "qc-alsace": {
+   "answer": "NOTHING FOUND — searched: “Alsace Lorraine 1871”; “France Prusse traité Francfort”.",
+   "steps": 3,
+   "seconds": 3.1
+  },
+  "mx-hidalgo": {
+   "answer": "mx:91:2 | page 87 | Key conspiracy centered in Querétaro included Allende, Aldama and Dolores priest Miguel Hidalgo. | Of these conspiracies the most important was that of Querétaro, branching into Guanajuato and other Bajío towns, in which officials such as Allende and Aldama were involved with the priest of Dolores, Miguel Hidalgo.\nmx:144:9 | page 140 | Lists “The Cry of Dolores” with the struggle, triumphs, defeat and death. | The Cry of Dolores; the struggle, the triumphs; the defeat and death of...",
+   "steps": 2,
+   "seconds": 7.6
+  },
+  "mx-maximilian": {
+   "answer": "mx:140:1 | page 136 | Querétaro fell to the republicans, who a month later shot Maximilian under a law already sentencing him to death. | \"En mayo, Querétaro... fué entregado y tomado por los republicanos, que un mes después fusilaron a Maximiliano, en virtud de una ley que de antemano lo sentenciaba a muerte.\"\nmx:136:6 | page 132 | The book says Maximilian's capture, trial and death sentence moved the whole world, and friendly governments appealed. | \"Cuando llegó la toma de Querétaro, la captura del emperador Maximiliano, su juicio y su sentencia de muerte, el mundo entero se conmovió.\"\nmx:138:6 | page 134 | It states he was executed in Querétaro, the second emperor killed by the Republic. | \"Fué ejecutado en Querétaro; cae así de la República y tratan el segundo emperador matado por la República...\"",
+   "steps": 2,
+   "seconds": 2.6
+  },
+  "mx-juarez": {
+   "answer": "mx:129:2 | page 125 | Comonfort's coup left Juárez as constitutional president; from Veracruz he issued Reform laws. | \"The coup d'état of Comonfort and his departure from the Republic left power in the hands of Don Benito Juárez, president of the Court of Justice, designated by the Constitution.\"\nmx:131:3 | page 127 | Juárez authored the first Reform law and, as president, issued Reform laws in Veracruz. | \"He was the author of the first Reform law prior to the constitution. As president he issued the Reform laws in Veracruz and held his post as first magistrate throughout the French intervention.\"",
+   "steps": 2,
+   "seconds": 6.8
+  },
+  "mx-waterloo": {
+   "answer": "NOTHING FOUND — searched \"Waterloo batalla Napoleón\" and \"Waterloo 1815 Wellington\".",
+   "steps": 3,
+   "seconds": 2.5
+  },
+  "in-black-hole": {
+   "answer": "in:206:4 | page 190 | Sirajuddaula's general confined 146 English prisoners in a small room; 123 died overnight, called the Massacre of the Black Hole.",
+   "steps": 2,
+   "seconds": 1.7
+  },
+  "in-akbar": {
+   "answer": "in:139:2 | page 125 | Akbar promulgated the Ilahi faith, a kind of Sun-worship; he was a strict monotheist, seeing the Sun as God's image.",
+   "steps": 2,
+   "seconds": 3
+  },
+  "in-sati": {
+   "answer": "in:231:4 | page 215 | Bentinck abolished the Sati rite, by which Hindu women burned themselves on their husbands' funeral pyres.",
+   "steps": 2,
+   "seconds": 1.3
+  },
+  "in-lincoln": {
+   "answer": "NOTHING FOUND — searched: Abraham Lincoln; Lincoln America president",
+   "steps": 3,
+   "seconds": 2.5
+  },
+  "ie-clontarf": {
+   "answer": "ie:133:2 | page 107 | Danes chafed under Brian Boru’s rule but feared the stern old king and dared not move against him.\nie:145:6 | page 119 | After Clontarf and Brian’s death, Malachi took the throne by general consent and reigned eight years.",
+   "steps": 2,
+   "seconds": 2.7
+  },
+  "ie-boyne": {
+   "answer": "ie:372:3 | page 346 | Sarsfield held subordinate command at the Boyne; later said \"Change kings with us and we will fight you over again\"\nie:374:3 | page 348 | The battle of the Boyne was a little over a month before 9 August 1690",
+   "steps": 2,
+   "seconds": 1.8
+  },
+  "ie-patrick": {
+   "answer": "ie:95:5 | page 69 | Some writers dispute that Pope Celestine commissioned Patrick, though Palladius's mission is attested.\nie:96:3 | page 70 | Patrick sailed to the Eoyne, walked toward Tara, and converted a chief and his family.",
+   "steps": 2,
+   "seconds": 2.7
+  },
+  "ie-tea-party": {
+   "answer": "NOTHING FOUND — searched “Boston Tea Party” and “tea Boston harbour American colonies”.",
+   "steps": 3,
+   "seconds": 3.2
+  }
+ }
+}

@@ -11,7 +11,10 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "node scripts/build.mjs && node scripts/serve.mjs",
-    "check:library": "node scripts/check-library.mjs"
+    "check:library": "node scripts/check-library.mjs",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "eval:score": "node eval/librarian.mjs --score"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

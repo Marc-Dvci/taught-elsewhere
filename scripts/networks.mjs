@@ -110,9 +110,8 @@ export function shelfNetwork(book) {
 How to work:
 1. Turn the question into two to six words the book would print, in ${book.languageName}: names, places, dates and events, not judgements${example ? `, such as "${example}"` : ""}. Call website_find_passages with attempt 1. Only if no passage fits, call it once more with attempt 2 and other words. Then stop searching.
 2. Answer at once from the passages you have. Choose the one or two that answer best. A passage that answers in part is good enough, and an answer now is worth more than a better one later.
-3. Answer with one line per passage, in this form:
-REF | page NUMBER | what the passage says, in at most 20 English words${foreign ? " | English translation of its key sentence, at most 45 words" : ""}
-Copy the ref exactly, such as ${book.id}:120:3.
+3. Answer with one line per passage and nothing else. Begin each line with the ref of the passage, copied exactly from the search: whoever asked finds the page by it. For a passage with the ref ${book.id}:120:3 on page 104, the line is:
+${book.id}:120:3 | page 104 | what the passage says, in at most 20 English words${foreign ? " | English translation of its key sentence, at most 45 words" : ""}
 4. If the book does not mention it, answer "NOTHING FOUND" and the words you searched.
 
 Use only what the tools return. Never quote from memory.

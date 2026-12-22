@@ -1,6 +1,7 @@
 // Starts the ten built sites and a silent browser for the end-to-end tests.
 
 import { existsSync, globSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { serveAll } from "../../scripts/serve.mjs";
 
@@ -14,7 +15,9 @@ function executable() {
 }
 
 export async function start() {
-  const { sites, close } = await serveAll("dist");
+  // run.mjs serves the sites once for every suite. A suite started alone serves them itself.
+  const served = process.env.SITES_SERVED === "1";
+  const { sites, close } = served ? { sites: JSON.parse(await readFile(new URL("../../dist/sites.json", import.meta.url), "utf8")), close: async () => {} } : await serveAll("dist");
   const browser = await chromium.launch({ executablePath: executable(), args: ["--mute-audio"] });
   const problems = [];
   return {

@@ -24,9 +24,27 @@ export function terms(query) {
   return useful.length ? useful : all;
 }
 
+// What a word in the running title of a page is worth, next to the same word in the text.
+const TITLE = 0.6;
+
+/**
+ * How much a passage counts, by what kind of text it is. Lists name every person and place of
+ * the book and tell nothing: questions at the end of a chapter, contents, pictures, index.
+ *
+ * @param {string} text
+ * @param {number} length in words
+ * @returns {number}
+ */
+export function weightOf(text, length) {
+  if ((text.match(/\?/g) ?? []).length >= 2) return 0.35;
+  const numbers = (text.match(/(?<![\p{L}\d])\d{1,3}(?![\p{L}\d])/gu) ?? []).length;
+  if (numbers >= 2 && numbers / length > 0.08) return 0.35;
+  return length < 12 ? 0.5 : 1;
+}
+
 export class BookIndex {
   /**
-   * @param {{ref: string, page: string, text: string}[]} passages
+   * @param {{ref: string, page: string, text: string, head?: string}[]} passages
    */
   constructor(passages) {
     this.passages = passages;
@@ -41,8 +59,13 @@ export class BookIndex {
       }
       return list.length;
     });
-    // Lists of questions at the end of a chapter name every person and answer nothing.
-    this.weights = passages.map(({ text }, i) => ((text.match(/\?/g) ?? []).length >= 2 ? 0.35 : this.lengths[i] < 12 ? 0.6 : 1));
+    // The title at the top of a page says what the page is about, even where the text does not.
+    /** @type {Map<string, Set<number>>} */
+    this.heads = new Map();
+    passages.forEach(({ head }, i) => {
+      for (const word of words(head ?? "")) this.heads.set(word, (this.heads.get(word) ?? new Set()).add(i));
+    });
+    this.weights = passages.map(({ text }, i) => weightOf(text, this.lengths[i]));
     this.average = this.lengths.reduce((sum, n) => sum + n, 0) / Math.max(1, this.lengths.length);
   }
 
@@ -55,7 +78,7 @@ export class BookIndex {
    */
   expand(term) {
     const out = [];
-    for (const word of this.postings.keys()) {
+    for (const word of new Set([...this.postings.keys(), ...this.heads.keys()])) {
       if (word === term) out.push([word, 1]);
       else if (term.length >= 4 && word.startsWith(term) && word.length <= term.length + 3) out.push([word, 0.7]);
       else if (term.length >= 6 && Math.abs(word.length - term.length) <= 1 && oneSlip(term, word)) out.push([word, 0.6]);
@@ -76,13 +99,20 @@ export class BookIndex {
     for (const term of list) {
       const gained = new Map();
       for (const [word, weight] of this.expand(term)) {
-        const posting = this.postings.get(word);
+        const posting = this.postings.get(word) ?? new Map();
         const idf = Math.log(1 + (total - posting.size + 0.5) / (posting.size + 0.5));
         for (const [i, count] of posting) {
           const norm = count + 1.4 * (0.3 + (0.7 * this.lengths[i]) / this.average);
           gained.set(i, Math.max(gained.get(i) ?? 0, (weight * idf * count * 2.4) / norm));
         }
       }
+      const titled = new Map();
+      for (const [word, weight] of this.expand(term)) {
+        const pages = this.heads.get(word) ?? new Set();
+        const idf = Math.log(1 + (total - pages.size + 0.5) / (pages.size + 0.5));
+        for (const i of pages) titled.set(i, Math.max(titled.get(i) ?? 0, weight * idf * TITLE));
+      }
+      for (const [i, gain] of titled) gained.set(i, (gained.get(i) ?? 0) + gain);
       for (const [i, gain] of gained) {
         scores.set(i, (scores.get(i) ?? 0) + gain);
         matched.set(i, [...(matched.get(i) ?? []), term]);

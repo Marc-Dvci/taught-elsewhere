@@ -63,7 +63,7 @@ export function runningHead(words, readings = []) {
  * @param {string} book
  * @param {{leaf: number, words: {t: string, b: number[], l: number, p: number}[]}} page body words only
  * @param {Reading[]} [readings]
- * @returns {{ref: string, leaf: number, from: number, to: number, text: string, checked: boolean}[]}
+ * @returns {{ref: string, leaf: number, from: number, to: number, text: string, checked: boolean, head: string}[]} head: the running title of the page, for the search only
  */
 export function passagesOf(book, page, readings = []) {
   const groups = [];
@@ -85,6 +85,7 @@ export function passagesOf(book, page, readings = []) {
     else if (last && last.to - last.from + 1 < SHORTEST) last.to = group.to;
     else merged.push({ from: group.from, to: group.to });
   }
+  const title = page.words.slice(0, head).map((word) => word.t).filter((text) => /\p{L}{3}/u.test(text)).join(" ");
   const parts = merged.flatMap((group) => split(page.words, group, readings));
   return parts.map(({ from, to }, n) => ({
     ref: `${book}:${page.leaf}:${n + 1}`,
@@ -93,6 +94,7 @@ export function passagesOf(book, page, readings = []) {
     to,
     text: textOf(page.words.slice(from, to + 1), readings, from),
     checked: readings.some((entry) => entry.from >= from && entry.to <= to),
+    head: title,
   }));
 }
 

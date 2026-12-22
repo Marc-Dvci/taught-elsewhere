@@ -11,6 +11,16 @@ import { distance } from "../core/quote.mjs";
 /** A new reading must agree with the scanner's on at least this share of the page. */
 export const AGREEMENT = 0.85;
 
+/**
+ * Take off what a transcriber adds to the printed words: marks for bold and italics, headings,
+ * and the small raised numbers that point to footnotes.
+ *
+ * @param {string} reading
+ */
+export function plain(reading) {
+  return tidy(reading.replace(/^\s*#{1,6}\s+/gm, "").replace(/[*`]+/g, "").replace(/(^|\s)_+|_+(?=\s|[.,;:!?]|$)/g, "$1").replace(/(?<=[\p{L}.,;:!?\u00bb)])[\u00b9\u00b2\u00b3\u2070-\u2079]+/gu, ""));
+}
+
 const squeeze = (text) => fold(text).replace(/ /g, "");
 
 /**
@@ -33,7 +43,7 @@ function likeness(a, b) {
  * @returns {{words: {t: string, b: number[], l: number, p: number}[], agreement: number, used: boolean}}
  */
 export function reread(words, reading) {
-  const fresh = tidy(reading).split(" ").filter(Boolean);
+  const fresh = plain(reading).split(" ").filter(Boolean);
   if (!fresh.length || !words.length || fresh[0] === "EMPTY") return { words, agreement: 0, used: false };
   const old = words.map((word) => squeeze(word.t));
   const next = fresh.map(squeeze);

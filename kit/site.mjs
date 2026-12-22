@@ -109,7 +109,7 @@ export async function buildShelf({ library, book, index, dist, mode }) {
   const passages = library.passages.get(book.id);
   const pages = library.pages.get(book.id);
   const printed = new Map(pages.map((page) => [page.leaf, page.printed]));
-  await json(new URL("text/passages.json", publicDir), passages.map(({ ref, leaf, text, checked }) => ({ ref, page: printed.get(leaf), text, ...(checked ? { checked } : {}) })));
+  await json(new URL("text/passages.json", publicDir), passages.map(({ ref, leaf, text, checked, head }) => ({ ref, page: printed.get(leaf), text, ...(checked ? { checked } : {}), ...(head ? { head } : {}) })));
   const scans = new Set(existsSync(new URL(`books/${book.id}/scans/`, ROOT)) ? await readdir(new URL(`books/${book.id}/scans/`, ROOT)) : []);
   await Promise.all(
     pages.map((page, i) =>
