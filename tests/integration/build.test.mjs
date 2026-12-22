@@ -31,9 +31,22 @@ describe("the production build", { timeout: 60_000 }, () => {
   it("leaves no address of this computer in any published file but the runtime's own", async () => {
     for (const { name } of sites) {
       for (const path of await readdir(join(folder, name, "public"), { recursive: true })) {
-        if (path.startsWith("runtime") || !/\.(js|mjs|json|html|css|hocon)$|_headers$/.test(path) || /^text/.test(path)) continue;
+        if (path.startsWith("runtime") || !/\.(js|mjs|json|html|css|hocon)$/.test(path) || /^text/.test(path)) continue;
         assert.doesNotMatch(await file(name, join("public", path)), /localhost:|127\.0\.0\.1/, `${name}/${path}`);
       }
+    }
+  });
+
+  it("may talk to a model server on the visitor's computer, and loads nothing from it", async () => {
+    for (const { name } of sites) {
+      const policy = parseHeaders(await file(name, "public/_headers"))
+        .filter((rule) => rule.pattern.test("/index.html"))
+        .flatMap((rule) => rule.headers)
+        .find(([header]) => header === "Content-Security-Policy")[1];
+      const directive = (key) => policy.split(";").find((part) => part.trim().startsWith(key));
+      assert.match(directive("connect-src"), /http:\/\/localhost:\* http:\/\/127\.0\.0\.1:\*/, name);
+      for (const key of ["img-src", "frame-src", "default-src", "script-src"])
+        assert.doesNotMatch(directive(key), /localhost|127\.0\.0\.1/, `${name} ${key}`);
     }
   });
 

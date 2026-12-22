@@ -74,10 +74,14 @@ export async function common(site, name, index, mode) {
   await cp(new URL("core/", ROOT), new URL("core/", site), { recursive: true });
   await json(new URL("guide-index.json", site), index);
   const headers = PUBLIC_HEADERS(name);
-  await writeFile(
-    new URL("_headers", publicDir),
-    mode === "local" ? headers : headers.replaceAll(" http://localhost:* http://127.0.0.1:*", ""),
-  );
+  // A published site loads nothing from the visitor's computer, and may still talk to a model
+  // server running there, for a visitor who keeps the model on their own machine.
+  const LOCAL = " http://localhost:* http://127.0.0.1:*";
+  const published = headers
+    .split(";")
+    .map((directive) => (directive.includes("connect-src") ? directive : directive.replaceAll(LOCAL, "")))
+    .join(";");
+  await writeFile(new URL("_headers", publicDir), mode === "local" ? headers : published);
   return publicDir;
 }
 
