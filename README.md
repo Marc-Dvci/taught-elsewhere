@@ -3,7 +3,7 @@
 [![tests](https://github.com/Marc-Dvci/taught-elsewhere/actions/workflows/tests.yml/badge.svg)](https://github.com/Marc-Dvci/taught-elsewhere/actions/workflows/tests.yml)
 [![codeql](https://github.com/Marc-Dvci/taught-elsewhere/actions/workflows/codeql.yml/badge.svg)](https://github.com/Marc-Dvci/taught-elsewhere/actions/workflows/codeql.yml)
 [![live](https://github.com/Marc-Dvci/taught-elsewhere/actions/workflows/live.yml/badge.svg)](https://github.com/Marc-Dvci/taught-elsewhere/actions/workflows/live.yml)
-![tests: 164 passing](https://img.shields.io/badge/tests-164%20passing-2f7d4f)
+![tests: 170 passing](https://img.shields.io/badge/tests-170%20passing-2f7d4f)
 ![quotations: 82 checked word for word](https://img.shields.io/badge/quotations-82%20checked%20word%20for%20word-3a2a8c)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-3a2a8c)](LICENSE)
 
@@ -82,7 +82,7 @@ The model reads, translates and compares. Code decides what may be shown.
 
 | Criterion | Where to look |
 |---|---|
-| Technological implementation | Ten sites on ten origins. [Networks](scripts/networks.mjs) written for small models, one [shared read](shelf/bridge/bridge-actions.js) per shelf, a [quotation check](core/quote.mjs), a [guide without a key](core/guide.mjs) that speaks the model protocol, [164 tests](tests) |
+| Technological implementation | Ten sites on ten origins. [Networks](scripts/networks.mjs) written for small models, one [shared read](shelf/bridge/bridge-actions.js) per shelf, a [quotation check](core/quote.mjs), a [guide without a key](core/guide.mjs) that speaks the model protocol, [170 tests](tests) |
 | Design | One page to read, a red margin and one highlighter per country. [Consent slips](room/assistant.js) in plain words, a class sheet that prints on one page, keyboard and screen reader support checked with axe-core |
 | Potential impact | Ready for a lesson today: ten events, questions for the class, a printed sheet in any language. The [kit](kit/make-shelf.mjs) turns another scanned schoolbook into an agentic site with one command |
 | Quality of the idea | Independent sites that disagree, and a reader who learns from the disagreement |
@@ -140,7 +140,7 @@ Without any model, the search alone puts an answering page first for 23 of the 2
 | A shelf shares one read and nothing else | [bridge-actions.js](shelf/bridge/bridge-actions.js) | [build.test.mjs](tests/integration/build.test.mjs) |
 | The kit makes a site that passes the official builder | [kit/make-shelf.mjs](kit/make-shelf.mjs) | [kit.test.mjs](tests/integration/kit.test.mjs) |
 
-The tests: 133 unit, 12 integration and 19 in a browser with axe-core. Coverage of the core (`core/` and the kit's readers): 99.4 % of lines and 94.9 % of branches.
+The tests: 139 unit, 12 integration and 19 in a browser with axe-core. Coverage of the core (`core/` and the kit's readers): 99.4 % of lines and 94.6 % of branches.
 
 > [!IMPORTANT]
 > The nine books, their scans and their page numbers are the public-domain editions named above, and every quotation on the site is checked against them.
