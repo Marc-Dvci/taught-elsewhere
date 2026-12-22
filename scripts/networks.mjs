@@ -83,6 +83,7 @@ How to work:
 1. Call website_get_desk to read the passages.
 2. Write two or three short questions that the passages answer differently, such as who is blamed, who is praised, what is left out.
 3. Call website_write_comparison once. For each question give one cell per book that answers it: the ref, a quotation copied exactly from that passage, in its own language, 4 to 25 words long without gaps, and "says": your summary in English in at most 10 words. For a passage that is not in English, add an English translation of the quotation.
+   Read the sentences around a quotation before you use it: a quotation must be about what its question asks. A sentence about another country, person or time does not answer the question, so leave that book out of it.
 4. The page checks every quotation word for word and refuses those that do not match. If some are refused, copy them again from the passage and call the action once more with all the questions.
 5. Answer with one sentence: the main difference between the books.
 {old_books}
