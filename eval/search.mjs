@@ -15,7 +15,10 @@ export async function ranks() {
   return questions
     .filter((question) => question.leaves.length)
     .map(({ id, book, words, leaves }) => {
-      const top = books.get(book).search(words, 5).map((passage) => passage.ref);
+      const top = books
+        .get(book)
+        .search(words, 5)
+        .map((passage) => passage.ref);
       return { id, rank: top.findIndex((ref) => leaves.includes(Number(ref.split(":")[1]))) + 1, top };
     });
 }
@@ -23,5 +26,7 @@ export async function ranks() {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const list = await ranks();
   for (const { id, rank, top } of list) if (rank !== 1) console.log(`${id.padEnd(18)} rank ${rank || "none"}  ${top.join(" ")}`);
-  console.log(`first result ${list.filter(({ rank }) => rank === 1).length}/${list.length}, first five ${list.filter(({ rank }) => rank).length}/${list.length}`);
+  console.log(
+    `first result ${list.filter(({ rank }) => rank === 1).length}/${list.length}, first five ${list.filter(({ rank }) => rank).length}/${list.length}`,
+  );
 }

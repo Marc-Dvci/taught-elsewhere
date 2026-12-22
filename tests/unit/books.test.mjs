@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { pack, parseDjvu, splitMargin, unpack } from "../../kit/djvu.mjs";
-import { AGREEMENT, plain, reread } from "../../kit/reread.mjs";
+import { AGREEMENT, layOut, plain, reread } from "../../kit/reread.mjs";
+import { strips as stripsOf } from "../../core/quote.mjs";
 import { BookIndex, terms } from "../../core/search.mjs";
 import { passagesOf, printedNumber, textOf } from "../../core/passages.mjs";
 import { allowSearch, PAUSE_MS } from "../../core/allowance.mjs";
@@ -18,7 +19,10 @@ describe("reading a scan's word layer", () => {
   it("keeps the leaf number, the shape of the page and the words in order", () => {
     assert.equal(page.leaf, 12);
     assert.equal(page.ratio, 2);
-    assert.deepEqual(page.words.map((w) => w.t), ["Tom", "&", "sides,", "after", "été"]);
+    assert.deepEqual(
+      page.words.map((w) => w.t),
+      ["Tom", "&", "sides,", "after", "été"],
+    );
   });
   it("gives two words filed as one their own boxes", () => {
     const [sides, after] = page.words.slice(2, 4);
@@ -29,11 +33,16 @@ describe("reading a scan's word layer", () => {
 });
 
 describe("margin notes", () => {
-  const body = Array.from({ length: 20 }, (_, l) => line(l, ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], 200 + (l % 4) * 9)).flat();
+  const body = Array.from({ length: 20 }, (_, l) =>
+    line(l, ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], 200 + (l % 4) * 9),
+  ).flat();
   it("are told apart from the body when they stand in a column of their own", () => {
     const notes = [3, 4, 9].map((l) => ({ t: "note", l: 100 + l, p: 9, b: [40, 50 + l * 20, 120, 65 + l * 20] }));
     const { margin } = splitMargin([...body, ...notes]);
-    assert.deepEqual(margin.map((w) => w.t), ["note", "note", "note"]);
+    assert.deepEqual(
+      margin.map((w) => w.t),
+      ["note", "note", "note"],
+    );
   });
   it("are not found on a page without them", () => assert.equal(splitMargin(body).margin.length, 0));
   it("are not looked for on a page of a few lines", () => assert.equal(splitMargin(body.slice(0, 50)).margin.length, 0));
@@ -56,8 +65,19 @@ describe("page numbers", () => {
 });
 
 describe("passages", () => {
-  const page = { leaf: 7, words: [...line(0, ["A", "short", "head"]), ...line(1, "one two three four five six seven eight nine ten".split(" "), 100, 1), ...line(2, "eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" "), 100, 2)] };
-  it("carry a ref made of the book, the leaf and their place", () => assert.deepEqual(passagesOf("xx", page).map((p) => p.ref), ["xx:7:1", "xx:7:2"]));
+  const page = {
+    leaf: 7,
+    words: [
+      ...line(0, ["A", "short", "head"]),
+      ...line(1, "one two three four five six seven eight nine ten".split(" "), 100, 1),
+      ...line(2, "eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" "), 100, 2),
+    ],
+  };
+  it("carry a ref made of the book, the leaf and their place", () =>
+    assert.deepEqual(
+      passagesOf("xx", page).map((p) => p.ref),
+      ["xx:7:1", "xx:7:2"],
+    ));
   it("cover every word of the page once", () => {
     const parts = passagesOf("xx", page);
     assert.equal(parts[0].from, 0);
@@ -65,7 +85,13 @@ describe("passages", () => {
     for (let i = 1; i < parts.length; i += 1) assert.equal(parts[i].from, parts[i - 1].to + 1);
   });
   it("leave out the running head with the page number", () => {
-    const [first] = passagesOf("xx", { leaf: 8, words: [...line(0, ["Battle", "of", "Waterloo", "217"]), ...line(1, "one two three four five six seven eight nine ten".split(" "), 100, 1)] });
+    const [first] = passagesOf("xx", {
+      leaf: 8,
+      words: [
+        ...line(0, ["Battle", "of", "Waterloo", "217"]),
+        ...line(1, "one two three four five six seven eight nine ten".split(" "), 100, 1),
+      ],
+    });
     assert.equal(first.text, "one two three four five six seven eight nine ten");
   });
   it("print the checked reading in place of the scanner's", () => {
@@ -76,11 +102,16 @@ describe("passages", () => {
 
 describe("search", () => {
   const index = new BookIndex([
-    { ref: "a", page: "1", text: "Wellington waited near Waterloo for Marshal Blücher and his Prussians through a long afternoon of fighting." },
+    {
+      ref: "a",
+      page: "1",
+      text: "Wellington waited near Waterloo for Marshal Blücher and his Prussians through a long afternoon of fighting.",
+    },
     { ref: "b", page: "2", text: "The harvest failed and the people of the village were hungry all through the winter that followed." },
     { ref: "c", page: "3", text: "Who fought at Waterloo? When did Blücher arrive? What did Wellington say? Where did Napoleon die?" },
   ]);
-  it("ranks the account above the list of questions that names the same people", () => assert.equal(index.search("Waterloo Wellington Blücher")[0].ref, "a"));
+  it("ranks the account above the list of questions that names the same people", () =>
+    assert.equal(index.search("Waterloo Wellington Blücher")[0].ref, "a"));
   it("ignores accents and forgives one slip in a long word", () => {
     assert.equal(index.search("Blucher")[0].ref, "a");
     assert.equal(index.search("Wellingtan")[0].ref, "a");
@@ -105,7 +136,16 @@ describe("a second reading of a page", () => {
     assert.equal(result.words, words);
   });
   it("loses the marks a transcriber adds, and nothing else", () => {
-    assert.equal(plain("# TITRE\n**Recrues pour Montréal.**— la *Capricieuse* des frontières¹ entre, Papineau², le _Canada_, 1er"), "TITRE Recrues pour Montréal.— la Capricieuse des frontières entre, Papineau, le Canada, 1er");
+    assert.equal(
+      plain("# TITRE\n**Recrues pour Montréal.**— la *Capricieuse* des frontières¹ entre, Papineau², le _Canada_, 1er"),
+      "TITRE Recrues pour Montréal.— la Capricieuse des frontières entre, Papineau, le Canada, 1er",
+    );
+  });
+  it("stands in for a page the scanner could not read, without inventing places", () => {
+    const words = layOut("THE FIRST LINE OF THE PAGE\nwas short.\nThe second paragraph follows here");
+    assert.equal(textOf(words), "THE FIRST LINE OF THE PAGE was short. The second paragraph follows here");
+    assert.deepEqual([...new Set(words.map((w) => w.p))], [0, 1]);
+    assert.deepEqual(stripsOf(words), []);
   });
   it("is ignored when it is empty", () => assert.equal(reread(words, "EMPTY").used, false));
 });
@@ -117,7 +157,10 @@ describe("the librarian's two searches", () => {
   };
   it("allows two in a row and refuses the third", () => {
     const tab = store();
-    assert.deepEqual([0, 1000, 2000, 3000].map((now) => allowSearch(tab, 1e6 + now)), [true, true, false, false]);
+    assert.deepEqual(
+      [0, 1000, 2000, 3000].map((now) => allowSearch(tab, 1e6 + now)),
+      [true, true, false, false],
+    );
   });
   it("starts again for a question asked later", () => {
     const tab = store();
@@ -127,7 +170,12 @@ describe("the librarian's two searches", () => {
   });
   it("never blocks when the browser refuses storage", () => {
     assert.equal(allowSearch(null, 1), true);
-    const broken = { getItem: () => "{", setItem: () => { throw new Error("full"); } };
+    const broken = {
+      getItem: () => "{",
+      setItem: () => {
+        throw new Error("full");
+      },
+    };
     assert.equal(allowSearch(broken, 1), true);
   });
 });

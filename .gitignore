@@ -4,3 +4,4 @@ shelves/
 coverage/
 .env
 *.log
+.test-build-*/

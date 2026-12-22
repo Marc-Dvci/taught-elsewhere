@@ -16,10 +16,30 @@ const events = [
     lead: { en: "en-1", fr: "fr-1" },
     discuss: ["Which moment?", "Who speaks?"],
     quotes: {
-      "en-1": { book: "en", ref: "en:243:5", leaf: 243, page: "217", text: "we began to advance", context: "But soon after seven we began to advance, and the night closed", strips: [[1, 2, 3, 4]] },
-      "fr-1": { book: "fr", ref: "fr:163:7", leaf: 163, page: "155", text: "Les Anglais allaient être battus", en: "The English were about to be beaten", context: "Les Anglais allaient être battus; mais voici", strips: [[1, 2, 3, 4]] },
+      "en-1": {
+        book: "en",
+        ref: "en:243:5",
+        leaf: 243,
+        page: "217",
+        text: "we began to advance",
+        context: "But soon after seven we began to advance, and the night closed",
+        strips: [[1, 2, 3, 4]],
+      },
+      "fr-1": {
+        book: "fr",
+        ref: "fr:163:7",
+        leaf: 163,
+        page: "155",
+        text: "Les Anglais allaient être battus",
+        en: "The English were about to be beaten",
+        context: "Les Anglais allaient être battus; mais voici",
+        strips: [[1, 2, 3, 4]],
+      },
     },
-    rows: [{ ask: "Who was winning?", cells: { en: ["en-1", "We were."], fr: ["fr-1", "We were."] } }, { ask: "Who else?", cells: { en: ["en-1", "Nobody."], fr: null } }],
+    rows: [
+      { ask: "Who was winning?", cells: { en: ["en-1", "We were."], fr: ["fr-1", "We were."] } },
+      { ask: "Who else?", cells: { en: ["en-1", "Nobody."], fr: null } },
+    ],
   },
 ];
 const found = [
@@ -38,7 +58,10 @@ describe("opening an event", () => {
   it("lays its passages and its comparison", () => {
     const result = desk.open("waterloo");
     assert.equal(result.ok, true);
-    assert.deepEqual(result.showing.passages.map((p) => p.country), ["England", "France"]);
+    assert.deepEqual(
+      result.showing.passages.map((p) => p.country),
+      ["England", "France"],
+    );
     assert.equal(result.showing.comparison.length, 2);
     assert.equal(changes, 1);
   });
@@ -60,19 +83,34 @@ describe("opening an event", () => {
 describe("laying passages", () => {
   it("puts each passage on the desk once", () => {
     desk.lay("Who were the first people?", [...found, found[0]]);
-    assert.deepEqual(desk.view.passages.map((p) => p.ref), ["en:10:1", "fr:9:2"]);
+    assert.deepEqual(
+      desk.view.passages.map((p) => p.ref),
+      ["en:10:1", "fr:9:2"],
+    );
   });
 
   it("refuses an empty list, a ninth passage, a missing question and an unknown book", () => {
     assert.match(desk.lay("Q", []).reason, /No passage/);
-    assert.match(desk.lay("Q", Array.from({ length: 9 }, (_, i) => ({ ...found[0], ref: `en:10:${i}` }))).reason, /At most 8/);
+    assert.match(
+      desk.lay(
+        "Q",
+        Array.from({ length: 9 }, (_, i) => ({ ...found[0], ref: `en:10:${i}` })),
+      ).reason,
+      /At most 8/,
+    );
     assert.match(desk.lay("  ", found).reason, /question/);
     assert.match(desk.lay("Q", [{ ...found[0], book: "xx" }]).reason, /"xx"/);
     assert.equal(desk.view, null);
   });
 
   it("accepts exactly eight passages", () => {
-    assert.equal(desk.lay("Q?", Array.from({ length: 8 }, (_, i) => ({ ...found[0], ref: `en:10:${i}` }))).ok, true);
+    assert.equal(
+      desk.lay(
+        "Q?",
+        Array.from({ length: 8 }, (_, i) => ({ ...found[0], ref: `en:10:${i}` })),
+      ).ok,
+      true,
+    );
   });
 });
 
@@ -88,11 +126,28 @@ describe("writing the comparison", () => {
 
   it("leaves out a quotation that is not on the page and tells the agent why", () => {
     desk.lay("Q?", found);
-    const result = desk.compare(row([{ ref: "en:10:1", quote: "The Romans conquered Britain and built roads", says: "x" }, { ref: "fr:9:2", quote: "notre pays s'appelait la Gaule", says: "Gaul." }]));
+    const result = desk.compare(
+      row([
+        { ref: "en:10:1", quote: "The Romans conquered Britain and built roads", says: "x" },
+        { ref: "fr:9:2", quote: "notre pays s'appelait la Gaule", says: "Gaul." },
+      ]),
+    );
     assert.equal(result.ok, true);
     assert.equal(result.refused.length, 1);
     assert.match(result.refused[0].reason, /not on the page/);
     assert.deepEqual(Object.keys(desk.view.rows[0].cells), ["fr"]);
+  });
+
+  it("asks for the translations that are missing, and keeps what was written", () => {
+    desk.lay("Q?", found);
+    const result = desk.compare(
+      row([
+        { ref: "fr:9:2", quote: "notre pays s'appelait la Gaule", says: "Gaul." },
+        { ref: "en:10:1", quote: "came to Britain and built roads", says: "Built." },
+      ]),
+    );
+    assert.deepEqual([result.ok, result.untranslated], [true, ["fr:9:2"]]);
+    assert.deepEqual(Object.keys(desk.view.rows[0].cells).sort(), ["en", "fr"]);
   });
 
   it("refuses a quotation taken from another book's passage", () => {
@@ -102,7 +157,10 @@ describe("writing the comparison", () => {
 
   it("refuses a ref that is not on the desk", () => {
     desk.lay("Q?", found);
-    assert.match(desk.compare(row([{ ref: "en:99:1", quote: "came to Britain and built", says: "x" }])).refused[0].reason, /not on the desk/);
+    assert.match(
+      desk.compare(row([{ ref: "en:99:1", quote: "came to Britain and built", says: "x" }])).refused[0].reason,
+      /not on the desk/,
+    );
   });
 
   it("keeps the old comparison when nothing new passes", () => {
@@ -119,7 +177,10 @@ describe("the class sheet", () => {
   it("starts with one extract per book, the neutral fact and the event's questions", () => {
     desk.open("waterloo");
     assert.equal(desk.startSheet().ok, true);
-    assert.deepEqual(desk.sheet.extracts.map((e) => e.book), ["en", "fr"]);
+    assert.deepEqual(
+      desk.sheet.extracts.map((e) => e.book),
+      ["en", "fr"],
+    );
     assert.equal(desk.sheet.intro, "Napoleon lost.");
     assert.deepEqual(desk.sheet.questions, ["Which moment?", "Who speaks?"]);
   });
@@ -133,7 +194,10 @@ describe("the class sheet", () => {
   });
 
   it("refuses a seventh extract", () => {
-    desk.lay("Q?", Array.from({ length: 7 }, (_, i) => ({ ...found[0], ref: `en:10:${i}` })));
+    desk.lay(
+      "Q?",
+      Array.from({ length: 7 }, (_, i) => ({ ...found[0], ref: `en:10:${i}` })),
+    );
     for (let i = 0; i < 6; i += 1) assert.equal(desk.toggleExtract(`en:10:${i}`).ok, true);
     assert.match(desk.toggleExtract("en:10:6").reason, /six/);
   });
@@ -142,22 +206,45 @@ describe("the class sheet", () => {
     desk.open("waterloo");
     desk.startSheet();
     const extracts = [...desk.sheet.extracts];
-    desk.writeSheet({ title: "Waterloo", language: "French", intro: "Deux vieux manuels racontent la bataille.", questions: ["Qui parle ?", "", "Quels mots jugent ?"] });
-    assert.deepEqual(desk.sheet.extracts.map((e) => [e.ref, e.text]), extracts.map((e) => [e.ref, e.text]));
+    desk.writeSheet({
+      title: "Waterloo",
+      language: "French",
+      intro: "Deux vieux manuels racontent la bataille.",
+      questions: ["Qui parle ?", "", "Quels mots jugent ?"],
+    });
+    assert.deepEqual(
+      desk.sheet.extracts.map((e) => [e.ref, e.text]),
+      extracts.map((e) => [e.ref, e.text]),
+    );
     assert.deepEqual(desk.sheet.questions, ["Qui parle ?", "Quels mots jugent ?"]);
     assert.equal(desk.sheet.language, "French");
   });
 
   it("translates the extracts into the language of the sheet and leaves its own language alone", () => {
     desk.open("waterloo");
-    desk.writeSheet({ title: "Waterloo", language: "French", intro: "Deux vieux manuels.", questions: ["Qui ?", "Quoi ?"], translations: [{ ref: "en:243:5", text: "nous avons commencé à avancer" }] });
-    assert.deepEqual(desk.sheet.extracts.map((e) => e.translation), ["nous avons commencé à avancer", ""]);
-    assert.deepEqual(desk.sheet.extracts.map((e) => e.text), ["we began to advance", "Les Anglais allaient être battus"]);
+    desk.writeSheet({
+      title: "Waterloo",
+      language: "French",
+      intro: "Deux vieux manuels.",
+      questions: ["Qui ?", "Quoi ?"],
+      translations: [{ ref: "en:243:5", text: "nous avons commencé à avancer" }],
+    });
+    assert.deepEqual(
+      desk.sheet.extracts.map((e) => e.translation),
+      ["nous avons commencé à avancer", ""],
+    );
+    assert.deepEqual(
+      desk.sheet.extracts.map((e) => e.text),
+      ["we began to advance", "Les Anglais allaient être battus"],
+    );
   });
 
   it("shows an agent the extracts it will get before the sheet exists", () => {
     desk.open("waterloo");
-    assert.deepEqual(desk.snapshot().sheet.extracts.map((e) => e.ref), ["en:243:5", "fr:163:7"]);
+    assert.deepEqual(
+      desk.snapshot().sheet.extracts.map((e) => e.ref),
+      ["en:243:5", "fr:163:7"],
+    );
     assert.equal(desk.sheet.extracts.length, 0);
   });
 
@@ -173,7 +260,8 @@ describe("the class sheet", () => {
 });
 
 describe("what an agent reads", () => {
-  it("is the list of events while the desk is empty", () => assert.deepEqual(desk.snapshot().events, [{ id: "waterloo", title: "The Battle of Waterloo" }]));
+  it("is the list of events while the desk is empty", () =>
+    assert.deepEqual(desk.snapshot().events, [{ id: "waterloo", title: "The Battle of Waterloo" }]));
   it("holds the checked fact, so a sheet does not repeat a book's mistake", () => {
     desk.open("waterloo");
     assert.equal(desk.snapshot().fact, "Napoleon lost.");

@@ -11,8 +11,24 @@ const index = {
     { id: "ie", network: "ireland_1910", country: "Ireland", adjective: "Irish", year: 1910 },
   ],
   events: [
-    { id: "waterloo", year: 1815, title: "The Battle of Waterloo", question: "Who won at Waterloo?", verdict: "Three battles.", keywords: ["waterloo", "wellington", "1815"], books: ["en", "de", "fr"] },
-    { id: "war-of-1812", year: 1812, title: "The War of 1812", question: "Who won?", verdict: "It depends.", keywords: ["1812", "madison"], books: ["us", "en"] },
+    {
+      id: "waterloo",
+      year: 1815,
+      title: "The Battle of Waterloo",
+      question: "Who won at Waterloo?",
+      verdict: "Three battles.",
+      keywords: ["waterloo", "wellington", "1815"],
+      books: ["en", "de", "fr"],
+    },
+    {
+      id: "war-of-1812",
+      year: 1812,
+      title: "The War of 1812",
+      question: "Who won?",
+      verdict: "It depends.",
+      keywords: ["1812", "madison"],
+      books: ["us", "en"],
+    },
   ],
 };
 const tools = (...names) => names.map((name) => ({ type: "function", function: { name } }));
@@ -33,12 +49,21 @@ describe("matchEvent", () => {
 describe("the front desk without a model", () => {
   it("asks every shelf of a prepared event in one step, with requests that fit the slip", () => {
     const { calls } = guide({ messages: [user("Who won at Waterloo?")], tools: ROOM }, index);
-    assert.deepEqual(calls.map((call) => call.name), ["england_1911", "bavaria_1889", "france_1913"]);
+    assert.deepEqual(
+      calls.map((call) => call.name),
+      ["england_1911", "bavaria_1889", "france_1913"],
+    );
     for (const call of calls) assert.ok(call.args.request.length < 140);
   });
 
   it("opens the event once the shelves have answered, then gives the verdict", () => {
-    const messages = [user("Waterloo"), called("england_1911", "bavaria_1889", "france_1913"), result("england_1911", "en:243:5 | page 217"), result("bavaria_1889", "de:175:5 | page 166"), result("france_1913", "fr:163:7 | page 155")];
+    const messages = [
+      user("Waterloo"),
+      called("england_1911", "bavaria_1889", "france_1913"),
+      result("england_1911", "en:243:5 | page 217"),
+      result("bavaria_1889", "de:175:5 | page 166"),
+      result("france_1913", "fr:163:7 | page 155"),
+    ];
     const open = guide({ messages, tools: ROOM }, index);
     assert.deepEqual(open.calls, [{ name: "website_open_event", args: { event: "waterloo" } }]);
     const end = guide({ messages: [...messages, called("website_open_event"), result("website_open_event", "{}")], tools: ROOM }, index);
@@ -47,7 +72,15 @@ describe("the front desk without a model", () => {
   });
 
   it("says which shelf did not answer", () => {
-    const messages = [user("Waterloo"), called("england_1911", "bavaria_1889", "france_1913"), result("england_1911", "The user declined to contact"), result("bavaria_1889", "de:175:5"), result("france_1913", "fr:163:7"), called("website_open_event"), result("website_open_event", "{}")];
+    const messages = [
+      user("Waterloo"),
+      called("england_1911", "bavaria_1889", "france_1913"),
+      result("england_1911", "The user declined to contact"),
+      result("bavaria_1889", "de:175:5"),
+      result("france_1913", "fr:163:7"),
+      called("website_open_event"),
+      result("website_open_event", "{}"),
+    ];
     assert.match(guide({ messages, tools: ROOM }, index).content, /no answer from England/);
   });
 
@@ -55,12 +88,27 @@ describe("the front desk without a model", () => {
     const asked = [user("What do the Irish and English books say about potatoes?")];
     const { calls } = guide({ messages: asked, tools: ROOM }, index);
     assert.deepEqual(calls.map((call) => call.name).sort(), ["england_1911", "ireland_1910"]);
-    const next = guide({ messages: [...asked, called("england_1911", "ireland_1910"), result("england_1911", "en:260:3 | page 234"), result("ireland_1910", "ie:516:2 | page 490")], tools: ROOM }, index);
+    const next = guide(
+      {
+        messages: [
+          ...asked,
+          called("england_1911", "ireland_1910"),
+          result("england_1911", "en:260:3 | page 234"),
+          result("ireland_1910", "ie:516:2 | page 490"),
+        ],
+        tools: ROOM,
+      },
+      index,
+    );
     assert.deepEqual(next.calls[0].args.passages, [{ ref: "en:260:3" }, { ref: "ie:516:2" }]);
   });
 
   it("says so when the shelves found nothing", () => {
-    const messages = [user("submarines"), called("england_1911", "france_1913", "bavaria_1889", "usa_1922"), ...["england_1911", "france_1913", "bavaria_1889", "usa_1922"].map((name) => result(name, "NOTHING FOUND"))];
+    const messages = [
+      user("submarines"),
+      called("england_1911", "france_1913", "bavaria_1889", "usa_1922"),
+      ...["england_1911", "france_1913", "bavaria_1889", "usa_1922"].map((name) => result(name, "NOTHING FOUND")),
+    ];
     assert.match(guide({ messages, tools: ROOM }, index).content, /found nothing/);
   });
 
@@ -71,7 +119,13 @@ describe("the front desk without a model", () => {
   });
 
   it("starts afresh with each message", () => {
-    const messages = [user("Waterloo"), called("england_1911"), result("england_1911", "en:243:5"), { role: "assistant", content: "done" }, user("Waterloo again")];
+    const messages = [
+      user("Waterloo"),
+      called("england_1911"),
+      result("england_1911", "en:243:5"),
+      { role: "assistant", content: "done" },
+      user("Waterloo again"),
+    ];
     assert.equal(guide({ messages, tools: ROOM }, index).calls.length, 3);
   });
 });
@@ -84,18 +138,39 @@ describe("the librarian without a model", () => {
     const first = guide({ messages: [user("What does your book say about Waterloo?")], tools: LIBRARY }, index);
     assert.equal(first.calls[0].name, "website_find_passages");
     assert.match(first.calls[0].args.words, /waterloo/);
-    const second = guide({ messages: [user("Waterloo"), called("website_find_passages"), receipt([{ ref: "en:243:5", page: "217", score: 9, text: "Wellington" }, { ref: "en:3:1", page: "9", score: 1, text: "far away" }])], tools: LIBRARY }, index);
+    const second = guide(
+      {
+        messages: [
+          user("Waterloo"),
+          called("website_find_passages"),
+          receipt([
+            { ref: "en:243:5", page: "217", score: 9, text: "Wellington" },
+            { ref: "en:3:1", page: "9", score: 1, text: "far away" },
+          ]),
+        ],
+        tools: LIBRARY,
+      },
+      index,
+    );
     assert.match(second.content, /en:243:5 \| page 217/);
     assert.doesNotMatch(second.content, /en:3:1/);
   });
 
   it("answers NOTHING FOUND when the search is empty or failed", () => {
-    for (const outcome of [receipt([]), result("website_find_passages", "Error from tool")]) assert.match(guide({ messages: [user("x y"), called("website_find_passages"), outcome], tools: LIBRARY }, index).content, /^NOTHING FOUND/);
+    for (const outcome of [receipt([]), result("website_find_passages", "Error from tool")])
+      assert.match(
+        guide({ messages: [user("x y"), called("website_find_passages"), outcome], tools: LIBRARY }, index).content,
+        /^NOTHING FOUND/,
+      );
   });
 });
 
 describe("the guide over HTTP", () => {
-  const post = (body) => new Request("https://site.example/guide/v1/chat/completions", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body) });
+  const post = (body) =>
+    new Request("https://site.example/guide/v1/chat/completions", {
+      method: "POST",
+      body: typeof body === "string" ? body : JSON.stringify(body),
+    });
 
   it("streams a reply that ends with DONE", async () => {
     const reply = await answer(post({ stream: true, messages: [user("hello")] }), index);
@@ -122,7 +197,13 @@ describe("the guide over HTTP", () => {
   });
 
   it("numbers several calls in one stream", () => {
-    const stream = toStream({ content: "", calls: [{ name: "a", args: {} }, { name: "b", args: {} }] });
+    const stream = toStream({
+      content: "",
+      calls: [
+        { name: "a", args: {} },
+        { name: "b", args: {} },
+      ],
+    });
     assert.match(stream, /"index":0,"id":"call_guide_0"/);
     assert.match(stream, /"index":1,"id":"call_guide_1"/);
   });

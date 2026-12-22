@@ -3,7 +3,8 @@ import { describe, it } from "node:test";
 import * as fc from "fast-check";
 import { belonging, checkQuote, distance, locate, strips } from "../../core/quote.mjs";
 
-const PAGE = "Les Anglais allaient être battus; mais voici qu'on entend une fusillade et une canonnade. C'était une armée prussienne qui arrivait au secours des Anglais.";
+const PAGE =
+  "Les Anglais allaient être battus; mais voici qu'on entend une fusillade et une canonnade. C'était une armée prussienne qui arrivait au secours des Anglais.";
 const word = (t, l, x0, x1) => ({ t, l, b: [x0, l * 20, x1, l * 20 + 15] });
 
 describe("checkQuote", () => {
@@ -41,7 +42,13 @@ describe("checkQuote", () => {
 
   it("accepts every unbroken run of three or more words of a page", () => {
     const list = PAGE.split(" ");
-    fc.assert(fc.property(fc.nat(list.length - 4), fc.integer({ min: 4, max: 14 }), (from, length) => checkQuote(list.slice(from, from + length).join(" "), PAGE).ok || list.slice(from, from + length).length < 4));
+    fc.assert(
+      fc.property(
+        fc.nat(list.length - 4),
+        fc.integer({ min: 4, max: 14 }),
+        (from, length) => checkQuote(list.slice(from, from + length).join(" "), PAGE).ok || list.slice(from, from + length).length < 4,
+      ),
+    );
   });
 
   it("refuses every run in which one word was swapped for a stranger", () => {
@@ -57,7 +64,9 @@ describe("checkQuote", () => {
 });
 
 describe("locate", () => {
-  const words = "But at last he carne, though his men did not get into action till about 4.30 p.m.".split(" ").map((t, i) => word(t, Math.floor(i / 6), (i % 6) * 100, (i % 6) * 100 + 90));
+  const words = "But at last he carne, though his men did not get into action till about 4.30 p.m."
+    .split(" ")
+    .map((t, i) => word(t, Math.floor(i / 6), (i % 6) * 100, (i % 6) * 100 + 90));
 
   it("finds a quotation in spite of the scanner's slips", () => {
     const found = locate("But at last he came, though his men did not get into action", words);
@@ -70,7 +79,10 @@ describe("locate", () => {
   });
 
   it("finds a quotation whose first word the scanner spoiled", () => {
-    const spoiled = [word("ITous", 0, 0, 90), ...["les", "Français", "doivent", "aimer"].map((t, i) => word(t, 0, 100 + i * 100, 190 + i * 100))];
+    const spoiled = [
+      word("ITous", 0, 0, 90),
+      ...["les", "Français", "doivent", "aimer"].map((t, i) => word(t, 0, 100 + i * 100, 190 + i * 100)),
+    ];
     assert.equal(locate("Tous les Français doivent aimer", spoiled).from, 0);
   });
 });
@@ -78,12 +90,18 @@ describe("locate", () => {
 describe("highlight strips", () => {
   it("draws one strip for each printed line", () => {
     const run = [word("a", 0, 100, 190), word("b", 0, 200, 290), word("c", 1, 100, 190)];
-    assert.deepEqual(strips(run), [[100, 0, 290, 15], [100, 20, 190, 35]]);
+    assert.deepEqual(strips(run), [
+      [100, 0, 290, 15],
+      [100, 20, 190, 35],
+    ]);
   });
 
   it("leaves a margin note out of the highlight", () => {
     const run = [word("Our", 0, 0, 50), word("American", 0, 60, 150), word("1776.", 0, 900, 990), word("colonies", 0, 160, 250)];
-    assert.deepEqual(belonging("Our American colonies", run).map((w) => w.t), ["Our", "American", "colonies"]);
+    assert.deepEqual(
+      belonging("Our American colonies", run).map((w) => w.t),
+      ["Our", "American", "colonies"],
+    );
   });
 });
 

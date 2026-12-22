@@ -17,7 +17,9 @@ function executable() {
 export async function start() {
   // run.mjs serves the sites once for every suite. A suite started alone serves them itself.
   const served = process.env.SITES_SERVED === "1";
-  const { sites, close } = served ? { sites: JSON.parse(await readFile(new URL("../../dist/sites.json", import.meta.url), "utf8")), close: async () => {} } : await serveAll("dist");
+  const { sites, close } = served
+    ? { sites: JSON.parse(await readFile(new URL("../../dist/sites.json", import.meta.url), "utf8")), close: async () => {} }
+    : await serveAll("dist");
   const browser = await chromium.launch({ executablePath: executable(), args: ["--mute-audio"] });
   const problems = [];
   return {

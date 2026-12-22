@@ -2,12 +2,17 @@
 
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
-import { loadLibrary } from "../../scripts/library.mjs";
+import { loadLibrary, readJson } from "../../scripts/library.mjs";
 import { checkQuote } from "../../core/quote.mjs";
+import { BookIndex, terms } from "../../core/search.mjs";
 import { fold } from "../../core/text.mjs";
 
 let library;
-const textOf = (id) => ` ${library.passages.get(id).map((passage) => fold(passage.text)).join(" ")} `;
+const textOf = (id) =>
+  ` ${library.passages
+    .get(id)
+    .map((passage) => fold(passage.text))
+    .join(" ")} `;
 const event = (id) => library.events.find((entry) => entry.id === id);
 
 before(async () => {
@@ -15,34 +20,39 @@ before(async () => {
 });
 
 describe("the library", () => {
-  it("holds nine schoolbooks from eight countries and nine prepared events", () => {
+  it("holds nine schoolbooks from eight countries and ten prepared events", () => {
     assert.equal(library.books.length, 9);
     const countries = new Set(library.books.map((book) => (["Ontario", "Québec"].includes(book.country) ? "Canada" : book.country)));
     assert.equal(countries.size, 8);
-    assert.equal(library.events.length, 9);
+    assert.equal(library.events.length, 10);
   });
 
   it("places every quotation on its page", () => {
     assert.deepEqual(library.problems, []);
-    for (const entry of library.events) for (const [key, quote] of Object.entries(entry.quotes)) assert.ok(quote.strips.length > 0, `${entry.id} ${key}`);
+    for (const entry of library.events)
+      for (const [key, quote] of Object.entries(entry.quotes)) assert.ok(quote.strips.length > 0, `${entry.id} ${key}`);
   });
 
   it("finds every quotation word for word in the passage it cites", () => {
     let checked = 0;
     for (const entry of library.events) {
       for (const [key, quote] of Object.entries(entry.quotes)) {
-        const passage = library.passages.get(quote.book).find((p) => p.leaf === quote.leaf && p.from <= quote.span[0] && p.to >= quote.span[1]);
+        const passage = library.passages
+          .get(quote.book)
+          .find((p) => p.leaf === quote.leaf && p.from <= quote.span[0] && p.to >= quote.span[1]);
         assert.ok(passage, `${entry.id} ${key} sits inside one passage`);
         assert.deepEqual(checkQuote(quote.text, passage.text), { ok: true }, `${entry.id} ${key}`);
         checked += 1;
       }
     }
-    assert.equal(checked, 72);
+    assert.equal(checked, 82);
   });
 
   it("gives a translation with every quotation that is not in English", () => {
     const language = new Map(library.books.map((book) => [book.id, book.language]));
-    for (const entry of library.events) for (const [key, quote] of Object.entries(entry.quotes)) assert.equal(Boolean(quote.en), language.get(quote.book) !== "en", `${entry.id} ${key}`);
+    for (const entry of library.events)
+      for (const [key, quote] of Object.entries(entry.quotes))
+        assert.equal(Boolean(quote.en), language.get(quote.book) !== "en", `${entry.id} ${key}`);
   });
 
   it("answers every row of a comparison with a quotation from the right book", () => {
@@ -65,7 +75,8 @@ describe("the library", () => {
 describe("what the books leave out", () => {
   it("the English book never names the War of 1812", () => {
     const text = textOf("en");
-    for (const words of ["war of 1812", "ghent", "madison", "brock", "queenston", "lundy", "tecumseh", "new orleans"]) assert.ok(!text.includes(` ${words} `), words);
+    for (const words of ["war of 1812", "ghent", "madison", "brock", "queenston", "lundy", "tecumseh", "new orleans"])
+      assert.ok(!text.includes(` ${words} `), words);
   });
 
   it("the English book uses 1812 only for Napoleon, gas lamps and a steamship", () => {
@@ -99,5 +110,25 @@ describe("how much room each book gives", () => {
   it("gives Cromwell in Ireland far more words in the Irish book than in the English one", () => {
     const { ie, en } = event("cromwell-1649").room;
     assert.ok(ie.words > 600 && en.words < 20);
+  });
+});
+
+describe("the example questions", () => {
+  it("search the shelves for real: each translated passage is one the librarian finds", async () => {
+    const examples = await readJson("events/examples.json");
+    for (const { ask, shelves, translations } of examples) {
+      const found = Object.entries(shelves).flatMap(([id, words]) => {
+        const list = new BookIndex(library.passages.get(id)).search(terms(`What does your book say about ${words}?`).join(" "), 5);
+        assert.ok(list.length, `${ask} ${id}`);
+        return list
+          .filter((passage) => passage.score >= list[0].score * 0.6)
+          .slice(0, 2)
+          .map((passage) => passage.ref);
+      });
+      for (const ref of Object.keys(translations)) assert.ok(found.includes(ref), `${ask} ${ref}`);
+      for (const ref of found)
+        if (library.books.find((book) => ref.startsWith(`${book.id}:`)).language !== "en")
+          assert.ok(translations[ref], `${ref} needs a translation`);
+    }
   });
 });

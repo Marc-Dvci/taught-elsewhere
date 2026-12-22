@@ -8,9 +8,18 @@ before(async () => (world = await start()));
 after(() => world.stop());
 
 const ROOM = "http://localhost:8600/";
-const settled = (page) => page.waitForFunction(() => document.querySelector("#assistant-status")?.textContent.startsWith("Works without a key"));
-const idle = (page) => page.waitForFunction(() => !document.querySelector("#shelf").classList.contains("busy") && document.querySelectorAll("#ns-msgs .ns-msg.bot").length > 1, null, { timeout: 25_000 });
-const axe = async (page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).slice(0, 3)}`);
+const settled = (page) =>
+  page.waitForFunction(() => document.querySelector("#assistant-status")?.textContent.startsWith("Works without a key"));
+const idle = (page) =>
+  page.waitForFunction(
+    () => !document.querySelector("#shelf").classList.contains("busy") && document.querySelectorAll("#ns-msgs .ns-msg.bot").length > 1,
+    null,
+    { timeout: 25_000 },
+  );
+const axe = async (page) =>
+  (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations.map(
+    (v) => `${v.id}: ${v.nodes.map((n) => n.target).slice(0, 3)}`,
+  );
 
 describe("the reading room", { timeout: 120_000 }, () => {
   it("opens on Waterloo with three scans, three highlights and no contact with another site", async () => {
@@ -32,13 +41,17 @@ describe("the reading room", { timeout: 120_000 }, () => {
     const page = await world.page();
     await page.goto(ROOM);
     const ids = await page.locator("#events button").evaluateAll((buttons) => buttons.map((button) => button.dataset.event));
-    assert.equal(ids.length, 9);
+    assert.equal(ids.length, 10);
     for (const id of ids) {
       await page.click(`[data-event="${id}"]`);
       const books = await page.locator(".book-body").count();
       assert.ok(books >= 2, id);
       assert.equal(await page.locator(".book-body .scan img").count(), books, id);
-      const loaded = await page.locator(".book-body .scan img").evaluateAll((images) => Promise.all(images.map((image) => ((image.loading = "eager"), image.decode().then(() => image.naturalWidth > 0)))));
+      const loaded = await page
+        .locator(".book-body .scan img")
+        .evaluateAll((images) =>
+          Promise.all(images.map((image) => ((image.loading = "eager"), image.decode().then(() => image.naturalWidth > 0)))),
+        );
       assert.ok(loaded.every(Boolean), id);
     }
     await page.context().close();
@@ -53,7 +66,12 @@ describe("the reading room", { timeout: 120_000 }, () => {
     await page.locator(".slip button.all").first().click();
     await idle(page);
     assert.equal(await page.locator("main h2").first().textContent(), "Who won the War of 1812?");
-    assert.deepEqual(await page.locator("#shelf li[data-state=out]").evaluateAll((list) => list.map((li) => li.id).sort()), ["spine-ca", "spine-en", "spine-qc", "spine-us"]);
+    assert.deepEqual(await page.locator("#shelf li[data-state=out]").evaluateAll((list) => list.map((li) => li.id).sort()), [
+      "spine-ca",
+      "spine-en",
+      "spine-qc",
+      "spine-us",
+    ]);
     await page.context().close();
   });
 
@@ -78,12 +96,25 @@ describe("the reading room", { timeout: 120_000 }, () => {
     const page = await world.page();
     await page.goto(ROOM);
     await settled(page);
-    await page.fill("#ask-input", "potato famine Ireland English");
+    await page.fill("#ask-input", "Columbus voyage 1492");
     await page.keyboard.press("Enter");
     await page.locator(".slip button.all").first().click();
     await idle(page);
     assert.match(await page.locator("main .when").textContent(), /Asked of the books/);
     assert.ok((await page.locator(".book-body .passage").count()) >= 2);
+    await page.context().close();
+  });
+
+  it("runs an example question on three shelves without a key", async () => {
+    const page = await world.page();
+    await page.goto(ROOM);
+    await settled(page);
+    await page.click("#examples button >> nth=0");
+    await page.locator(".slip button.all").first().click();
+    await idle(page);
+    assert.equal(await page.locator("main h2").first().textContent(), "Was Napoleon a hero or a tyrant?");
+    assert.equal(await page.locator(".book").count(), 3);
+    assert.match(await page.locator("main").textContent(), /deposed dynasties at will/);
     await page.context().close();
   });
 
@@ -95,11 +126,26 @@ describe("the reading room", { timeout: 120_000 }, () => {
       const { engine } = window.__nsweb;
       const scope = { base: engine.top.base, network: engine.top.network.name };
       const entry = engine.actions.catalog(scope).find((action) => action.name === "write_comparison");
-      const write = (quote) => engine.actions.execute(engine.actions.prepare({ kind: "action", action: entry.ref, arguments: { rows: [{ ask: "Who was winning?", cells: [{ ref: "fr:163:7", quote, says: "The French." }] }] } }), async () => true, crypto.randomUUID());
+      const write = (quote) =>
+        engine.actions.execute(
+          engine.actions.prepare({
+            kind: "action",
+            action: entry.ref,
+            arguments: { rows: [{ ask: "Who was winning?", cells: [{ ref: "fr:163:7", quote, says: "The French." }] }] },
+          }),
+          async () => true,
+          crypto.randomUUID(),
+        );
       const { room } = await import("./room.js");
       const ref = room.desk.view.passages.find((passage) => passage.key === "fr-1").ref;
       const run = async (quote) => (await write(quote).catch(() => null)) ?? null;
-      return { ref, altered: await run("Les Anglais allaient être vainqueurs; mais voici"), exact: room.desk.compare([{ ask: "Who was winning?", cells: [{ ref, quote: "Les Anglais allaient être battus", says: "The French." }] }]) };
+      return {
+        ref,
+        altered: await run("Les Anglais allaient être vainqueurs; mais voici"),
+        exact: room.desk.compare([
+          { ask: "Who was winning?", cells: [{ ref, quote: "Les Anglais allaient être battus", says: "The French." }] },
+        ]),
+      };
     });
     assert.match(JSON.stringify(receipts.altered), /not on the (page|desk)/);
     assert.equal(receipts.exact.ok, true);
@@ -110,15 +156,37 @@ describe("the reading room", { timeout: 120_000 }, () => {
     const page = await world.page();
     await page.goto(`${ROOM}#mexico-1846`);
     await page.click("text=Make the class sheet");
-    assert.equal(await page.locator(".a4 .extract").count(), 2);
-    assert.equal(await page.locator(".a4 li").count(), 3);
+    assert.equal(await page.locator("#sheet .extract").count(), 2);
+    assert.equal(await page.locator("#sheet .a4 li").count(), 3);
     await page.click("text=Empty the sheet");
     await page.locator(".confirm button:not(.yes)").click();
-    assert.equal(await page.locator(".a4 .extract").count(), 2);
+    assert.equal(await page.locator("#sheet .extract").count(), 2);
     await page.click(".sheet-tools >> text=Empty the sheet");
     await page.locator(".confirm button.yes").click();
     await page.waitForSelector("#sheet", { state: "hidden" });
     assert.equal(await page.locator("#sheet-count").isVisible(), false);
+    await page.context().close();
+  });
+
+  it("keeps the model settings open for a visitor who opened them while the agents were loading", async () => {
+    const page = await world.page();
+    await page.goto(ROOM, { waitUntil: "commit" });
+    await page.waitForFunction(() => document.querySelector("#shelf li"));
+    await page.click("#open-assistant");
+    await settled(page);
+    assert.equal(await page.locator("#ns-key").isVisible(), true);
+    await page.context().close();
+  });
+
+  it("prints the class sheet, and only the sheet, on one page", async () => {
+    const page = await world.page();
+    await page.goto(`${ROOM}#famine-1845`);
+    await page.click("text=Make the class sheet");
+    await page.emulateMedia({ media: "print" });
+    assert.equal(await page.locator(".print-copy .name-line").isVisible(), true);
+    assert.equal(await page.locator(".paper").isVisible(), false);
+    const pdf = (await page.pdf({ format: "A4" })).toString("latin1");
+    assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 1);
     await page.context().close();
   });
 

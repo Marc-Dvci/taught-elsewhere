@@ -53,7 +53,10 @@ describe("a shelf on its own", { timeout: 120_000 }, () => {
     await page.goto("http://127.0.0.1:8603/");
     await page.waitForSelector("#page i");
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
-    assert.deepEqual(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).slice(0, 3)}`), []);
+    assert.deepEqual(
+      violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).slice(0, 3)}`),
+      [],
+    );
     await page.context().close();
   });
 

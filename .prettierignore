@@ -1,0 +1,13 @@
+dist/
+shelves/
+vendor/
+coverage/
+.test-build-*/
+books/
+events/
+eval/results/
+eval/*.json
+*.css
+*.html
+*.md
+package-lock.json

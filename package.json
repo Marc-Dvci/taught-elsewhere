@@ -14,7 +14,13 @@
     "check:library": "node scripts/check-library.mjs",
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",
     "test:e2e": "node tests/e2e/run.mjs",
-    "eval:score": "node eval/librarian.mjs --score"
+    "eval:score": "node eval/librarian.mjs --score",
+    "test:integration": "node --test \"tests/integration/*.test.mjs\"",
+    "test": "npm run test:unit && npm run test:integration && npm run build && npm run test:e2e",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"core/*.mjs\" --test-coverage-include=\"kit/djvu.mjs\" --test-coverage-include=\"kit/reread.mjs\" --test-coverage-lines=95 --test-coverage-branches=88 --test-coverage-functions=90 \"tests/unit/*.test.mjs\"",
+    "lint": "eslint . && prettier --check .",
+    "typecheck": "tsc -p jsconfig.json",
+    "format": "prettier --write ."
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
