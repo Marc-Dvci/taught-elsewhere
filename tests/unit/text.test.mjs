@@ -1,7 +1,66 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import * as fc from "fast-check";
-import { clip, excerpt, fold, joinLines, mergeQuotes, tidy, typeset, unspeckle, words } from "../../core/text.mjs";
+import {
+  asksForSheet,
+  changesSheet,
+  clip,
+  excerpt,
+  fold,
+  joinLines,
+  mergeQuotes,
+  sheetHistory,
+  tidy,
+  typeset,
+  unspeckle,
+  words,
+} from "../../core/text.mjs";
+
+describe("asksForSheet", () => {
+  it("knows a request about the class sheet, in the room's languages", () => {
+    for (const text of [
+      "Ask the sheet writer to rewrite the class sheet for 12-year-olds, in French.",
+      "Make a class sheet about Waterloo for 14-year-olds, in French.",
+      "Une fiche pour la classe, en espagnol",
+      "Una hoja para alumnos de 12 años",
+      "Ein Arbeitsblatt auf Deutsch, bitte",
+    ])
+      assert.equal(asksForSheet(text), true, text);
+  });
+  it("leaves other questions alone", () => {
+    for (const text of ["Was Napoleon a hero or a tyrant?", "What did they say about slavery?", "Sheffield in 1850", "", undefined])
+      assert.equal(asksForSheet(text), false, String(text));
+  });
+});
+
+describe("changesSheet", () => {
+  it("knows a short message that changes the language, the age or the level", () => {
+    for (const text of ["Now in German.", "En français, s'il te plaît", "For 15-year-olds", "simpler please", "Auf Deutsch"])
+      assert.equal(changesSheet(text), true, text);
+  });
+  it("leaves a new question alone", () => {
+    for (const text of [
+      "Joan of Arc",
+      "Thank you",
+      "What did the German book say?",
+      "Tell me how the French book describes the siege of Orleans in detail",
+      "",
+      undefined,
+    ])
+      assert.equal(changesSheet(text), false, String(text));
+  });
+});
+
+describe("sheetHistory", () => {
+  const asked = ["Rewrite the class sheet for 12-year-olds, in Spanish.", "Now in German."];
+  it("tells requests already met as done", () => {
+    assert.deepEqual(sheetHistory(asked, true), [`The class sheet was already written for this request: ${asked.join(" ")}`]);
+  });
+  it("carries open requests as they were, and nothing for a first one", () => {
+    assert.deepEqual(sheetHistory(asked, false), asked);
+    assert.deepEqual(sheetHistory([], true), []);
+  });
+});
 
 describe("joinLines", () => {
   it("joins a word broken at the end of a line", () => assert.equal(joinLines(["a head-", "long flight"]), "a headlong flight"));

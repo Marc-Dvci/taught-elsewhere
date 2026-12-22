@@ -40,6 +40,7 @@ describe("the reading room", { timeout: 120_000 }, () => {
   it("shows every prepared event with a scan or a stated silence for each book", async () => {
     const page = await world.page();
     await page.goto(ROOM);
+    await page.waitForSelector("#events button");
     const ids = await page.locator("#events button").evaluateAll((buttons) => buttons.map((button) => button.dataset.event));
     assert.equal(ids.length, 10);
     for (const id of ids) {
@@ -165,6 +166,50 @@ describe("the reading room", { timeout: 120_000 }, () => {
     await page.locator(".confirm button.yes").click();
     await page.waitForSelector("#sheet", { state: "hidden" });
     assert.equal(await page.locator("#sheet-count").isVisible(), false);
+    await page.context().close();
+  });
+
+  it("says on the status line when a request for the sheet leaves it as it was", async () => {
+    const page = await world.page();
+    await page.goto(`${ROOM}#joan-of-arc`);
+    await settled(page);
+    await page.click("text=Make the class sheet");
+    const before = await page.locator("#sheet .a4").innerText();
+    await page.click(".sheet-tools >> text=Rewrite for an age or a language");
+    assert.match(await page.inputValue("#ns-input"), /class sheet/);
+    await page.click("#agent-app #ns-send");
+    await page.waitForFunction(() => /has not changed/.test(document.querySelector("#assistant-status")?.textContent ?? ""));
+    assert.match(await page.locator("#ns-msgs .ns-msg.bot").last().innerText(), /own AI key/);
+    await page.click("#open-sheet");
+    assert.equal(await page.locator("#sheet .a4").innerText(), before);
+    await page.context().close();
+  });
+
+  it("asks for the sheet in a conversation of its own, and keeps the earlier one", async () => {
+    const page = await world.page();
+    const spanish = "Rewrite the class sheet for 12-year-olds, in Spanish.";
+    const sent = [];
+    page.on("request", (request) => {
+      if (!request.url().endsWith("/chat/completions")) return;
+      const { messages } = request.postDataJSON();
+      if (/front desk/.test(messages[0].content))
+        sent.push(messages.filter((message) => message.role === "user").map((message) => message.content));
+    });
+    await page.goto(ROOM);
+    await settled(page);
+    await page.click("#open-assistant");
+    for (const text of ["Hello", spanish, "Now in German.", "Hello"]) {
+      const answers = await page.locator("#ns-msgs .ns-msg.bot").count();
+      await page.fill("#ns-input", text);
+      await page.click("#agent-app #ns-send");
+      await page.waitForFunction(
+        (count) => document.querySelectorAll("#ns-msgs .ns-msg.bot").length > count && !document.querySelector("#ns-send.ns-send-steering"),
+        answers,
+      );
+    }
+    assert.deepEqual(sent.at(1), [spanish]);
+    assert.deepEqual(sent.at(2), [spanish, "Now in German."]);
+    assert.deepEqual(sent.at(-1), ["Hello", spanish, "Now in German.", "Hello"]);
     await page.context().close();
   });
 

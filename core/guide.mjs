@@ -2,7 +2,7 @@
 // chat-completions format, so a visitor without a key can run the same agent network: it reads
 // the agents' tools, calls them, and answers from what they return.
 
-import { clip, fold, tidy } from "./text.mjs";
+import { asksForSheet, changesSheet, clip, fold, tidy } from "./text.mjs";
 import { terms } from "./search.mjs";
 
 export const GUIDE_MODEL = "reading-room-guide";
@@ -49,13 +49,15 @@ export function guide({ messages, tools = [] }, index) {
     if (message.role === "user") last = i;
   });
   const asked = tidy(plain(messages[last]?.content)).slice(0, 600);
+  const before = tidy(plain(messages.slice(0, Math.max(last, 0)).findLast((message) => message.role === "user")?.content));
+  const sheet = asksForSheet(asked) || (changesSheet(asked) && asksForSheet(before));
   const results = messages.slice(last + 1).filter((message) => message.role === "tool");
   const called = messages
     .slice(last + 1)
     .flatMap((message) => message.tool_calls ?? [])
     .map((call) => call.function?.name);
   if (names.has("website_find_passages")) return librarian(asked, results);
-  if (names.has("website_lay_passages")) return frontDesk({ asked, results, called, names, index });
+  if (names.has("website_lay_passages")) return frontDesk({ asked, sheet, results, called, names, index });
   return { content: "I can open the prepared events and search the nine books. Ask me about Waterloo, for example.", calls: [] };
 }
 
@@ -93,10 +95,17 @@ function readResult(message) {
 /**
  * The front desk: ask the shelves, lay what they found on the desk, say what is there.
  *
- * @param {{asked: string, results: Message[], called: string[], names: Set<string>, index: {books: any[], events: any[], examples?: any[]}}} turn
+ * @param {{asked: string, sheet: boolean, results: Message[], called: string[], names: Set<string>, index: {books: any[], events: any[], examples?: any[]}}} turn
  * @returns {Reply}
  */
-function frontDesk({ asked, results, called, names, index }) {
+function frontDesk({ asked, sheet, results, called, names, index }) {
+  if (sheet && !called.length) {
+    return {
+      content:
+        "Writing the class sheet for an age or a language takes your own AI key: add one in AI model settings. The sheet in the books' own words is ready to print as it is.",
+      calls: [],
+    };
+  }
   const example = index.examples?.find((entry) => fold(entry.ask) === fold(asked));
   const event = example ? null : matchEvent(asked, index.events);
   const useful = terms(asked).filter(

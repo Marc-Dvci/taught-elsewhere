@@ -112,6 +112,22 @@ describe("the front desk without a model", () => {
     assert.match(guide({ messages, tools: ROOM }, index).content, /found nothing/);
   });
 
+  it("answers a request for a class sheet in words, and asks no shelf", () => {
+    const reply = guide(
+      { messages: [user("Ask the sheet writer to rewrite the class sheet for 12-year-olds, in Spanish.")], tools: ROOM },
+      index,
+    );
+    assert.equal(reply.calls.length, 0);
+    assert.match(reply.content, /own AI key/);
+  });
+
+  it("takes a short follow-up on the sheet as a request for the sheet", () => {
+    const messages = [user("Rewrite the class sheet for 12-year-olds, in Spanish."), user("Now in German.")];
+    const reply = guide({ messages, tools: ROOM }, index);
+    assert.equal(reply.calls.length, 0);
+    assert.match(reply.content, /own AI key/);
+  });
+
   it("answers a greeting in words", () => {
     const reply = guide({ messages: [user("Hello. Please reply in one short sentence.")], tools: ROOM }, index);
     assert.equal(reply.calls.length, 0);

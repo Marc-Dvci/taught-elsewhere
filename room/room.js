@@ -3,7 +3,7 @@
 
 import { Desk } from "./core/desk.mjs";
 import { belonging, locate, strips as stripsOf } from "./core/quote.mjs";
-import { clip, excerpt, mergeQuotes, typeset } from "./core/text.mjs";
+import { asksForSheet, changesSheet, clip, excerpt, mergeQuotes, sheetHistory, typeset } from "./core/text.mjs";
 import { el, scanCrop } from "./dom.js";
 import { openSheet, refreshSheet } from "./sheet.js";
 
@@ -13,6 +13,14 @@ const FIRST_EVENT = "waterloo";
 class Room {
   constructor() {
     this.assistant = null;
+    /** How many times an agent has written the class sheet in this visit. */
+    this.sheetWrites = 0;
+    /** That count when the latest message was sent. */
+    this.sheetWritesBefore = 0;
+    /** The visitor's latest messages in a row about the sheet. */
+    this.sheetRequests = [];
+    /** The status line to put back once a note about the sheet has been read. */
+    this.statusText = null;
     /** Pages fetched from the shelves in this visit, by "book:leaf". */
     this.pages = new Map();
     this.ready = this.load();
@@ -154,8 +162,48 @@ class Room {
   /** @param {any} words */
   writeSheet(words) {
     const result = this.desk.writeSheet(words);
-    if (result.ok) this.showSheet();
+    if (result.ok) {
+      this.sheetWrites += 1;
+      this.showSheet();
+    }
     return result;
+  }
+
+  /**
+   * The messages that go to the front desk with a request about the class sheet: the requests
+   * about the sheet just before it. The sheet writer reads the desk itself, and after a few
+   * answers in words a front desk tends to describe a sheet instead of calling the writer.
+   *
+   * @param {string} asked
+   * @returns {string[] | null} null when the message is about something else
+   */
+  sheetConversation(asked) {
+    const earlier = this.sheetRequests;
+    if (!asksForSheet(asked) && !(earlier.length && changesSheet(asked))) return null;
+    this.sheetRequests = [...earlier, asked].slice(-4);
+    return sheetHistory(earlier, this.sheetWrites !== this.sheetWritesBefore);
+  }
+
+  /**
+   * When a message about the class sheet ends without a new sheet, the status line says so,
+   * whatever the answer claims. A message that follows one about the sheet counts when its
+   * answer speaks of the sheet.
+   *
+   * @param {boolean} running @param {string} asked @param {string} answer
+   */
+  followSheet(running, asked, answer) {
+    const status = $("#assistant-status");
+    if (running) {
+      if (this.statusText !== null) status.textContent = this.statusText;
+      this.statusText = null;
+      this.sheetWritesBefore = this.sheetWrites;
+      return;
+    }
+    const about = this.sheetRequests.at(-1) === asked || (this.sheetRequests.length > 0 && asksForSheet(answer));
+    if (!about) this.sheetRequests = [];
+    if (!about || this.sheetWrites !== this.sheetWritesBefore) return;
+    this.statusText = status.textContent;
+    status.textContent = "The class sheet has not changed. Open it and choose Rewrite for an age or a language to ask again.";
   }
 
   showSheet() {

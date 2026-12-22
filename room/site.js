@@ -21,7 +21,11 @@ const assistant = new Assistant({
     },
   },
   onPartner: (host, state) => room.markShelf(partners.get(host).id, state),
-  onTurn: (running) => room.markBusy(running),
+  onTurn: (running, asked, answer) => {
+    room.markBusy(running);
+    room.followSheet(running, asked, answer);
+  },
+  before: (asked) => room.sheetConversation(asked),
 });
 room.assistant = assistant;
 await assistant.start();

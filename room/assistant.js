@@ -21,15 +21,21 @@ export class Assistant {
    *   partners?: Map<string, Partner>,
    *   dialogs?: Record<string, {title: string, sentence: string, confirm: string, decline: string}>,
    *   onPartner?: (host: string, state: PartnerState) => void,
-   *   onTurn?: (running: boolean) => void,
+   *   onTurn?: (running: boolean, asked: string, answer: string) => void,
+   *   before?: (asked: string) => string[] | null,
    * }} options
    */
-  constructor({ greeting, partners = new Map(), dialogs = {}, onPartner = () => {}, onTurn = () => {} }) {
+  constructor({ greeting, partners = new Map(), dialogs = {}, onPartner = () => {}, onTurn = () => {}, before = () => null }) {
     this.greeting = greeting;
     this.partners = partners;
     this.dialogs = dialogs;
     this.onPartner = onPartner;
     this.onTurn = onTurn;
+    /** The visitor's messages that go with a new one, or null for the whole conversation. */
+    this.before = before;
+    /** The conversation set aside while such a message runs, and how many messages went with it. */
+    this.earlier = null;
+    this.carried = 0;
     /** Hosts the visitor agreed to contact in this visit. */
     this.allowed = new Set();
     this.allowAll = false;
@@ -210,7 +216,22 @@ export class Assistant {
    * @param {any} event
    */
   follow(event) {
-    if (event.kind === "run") this.onTurn(event.phase !== "end");
+    if (event.kind === "run") {
+      if (event.phase === "start") {
+        this.asked = String(event.input ?? "");
+        const messages = this.before(this.asked);
+        if (this.engine && messages) {
+          this.earlier = this.engine.history;
+          this.engine.history = messages.map((content) => ({ role: "user", content }));
+          this.carried = messages.length;
+        }
+      }
+      if (event.phase === "end" && this.earlier) {
+        this.engine.history = [...this.earlier, ...this.engine.history.slice(this.carried)].slice(-24);
+        this.earlier = null;
+      }
+      this.onTurn(event.phase !== "end", this.asked ?? "", String(event.answerPreview ?? ""));
+    }
     if (event.kind !== "remote_call" && event.kind !== "remote_fetch") return;
     const host = HOST(event.peerOrigin ?? event.origin ?? event.target ?? "");
     if (!this.partners.has(host)) return;

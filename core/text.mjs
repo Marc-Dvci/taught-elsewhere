@@ -1,6 +1,44 @@
 // Text helpers shared by the sites, the kit and the tests. No dependencies.
 
 /**
+ * Whether a visitor's message is about the class sheet, in the room's languages.
+ *
+ * @param {string} text
+ * @returns {boolean}
+ */
+export function asksForSheet(text) {
+  return /\b(?:work)?sheets?\b|\bfiches?\b|\bhojas?\b|\bfichas?\b|(?:arbeits|klassen)bl[aä]tt|\bschede?\b/i.test(String(text ?? ""));
+}
+
+const LANGUAGE =
+  /\b(?:arabic|bengali|chinese|czech|danish|dutch|english|finnish|french|german|greek|hebrew|hindi|hungarian|irish|italian|japanese|korean|norwegian|polish|portuguese|romanian|russian|spanish|swedish|turkish|ukrainian|urdu|vietnamese|welsh|allemand|anglais|espagnol|français|italien|alemán|francés|inglés|español|deutsch|englisch|französisch|spanisch)\b/iu;
+const LEVEL = /\b\d{1,2}[ -]*(?:years?|yrs?|ans|años|jahre)|\b(?:simpler|easier|harder|shorter|longer|younger|older|translate)\b/iu;
+
+/**
+ * Whether a short message changes the language, age or level of the sheet just asked for, such
+ * as "Now in German".
+ *
+ * @param {string} text
+ * @returns {boolean}
+ */
+export function changesSheet(text) {
+  const said = String(text ?? "").trim();
+  return said.length <= 60 && !said.includes("?") && (LANGUAGE.test(said) || LEVEL.test(said));
+}
+
+/**
+ * What a new request about the sheet carries of the requests just before it. Requests already
+ * met are told as done, so that an agent writes the sheet once.
+ *
+ * @param {string[]} earlier
+ * @param {boolean} written whether the sheet was written for them
+ * @returns {string[]}
+ */
+export function sheetHistory(earlier, written) {
+  return earlier.length && written ? [`The class sheet was already written for this request: ${earlier.join(" ")}`] : earlier;
+}
+
+/**
  * Join the printed lines of a paragraph into running text. A hyphen at the end of a line is
  * dropped when the word continues in lower case on the next line.
  *
