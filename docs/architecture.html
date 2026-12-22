@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>How a question travels</title>
+<link rel="stylesheet" href="../room/base.css">
+<style>
+body { width: 1200px; height: 860px; margin: 0; background: #fff; }
+svg { display: block; }
+.h { font: 700 25px var(--book); fill: #1c1b3a; } .s { font: 400 17px var(--ui); fill: #1c1b3a; } .q { font: 400 15.5px var(--ui); fill: #575675; } .n { font: 700 17px var(--book); fill: #fff; } .c { font: 700 17px var(--book); fill: #1c1b3a; }
+.w { stroke: #3a2a8c; stroke-width: 2.4; fill: none; marker-end: url(#a); }
+</style>
+<svg width="1200" height="860" viewBox="0 0 1200 860" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3a2a8c"/></marker></defs>
+<rect x="30" y="30" width="690" height="800" fill="#fbfbfe" stroke="#9fbbe0" stroke-width="1.5"/>
+<line x1="62" y1="30" x2="62" y2="830" stroke="#e0607e" stroke-width="2"/>
+<text class="h" x="84" y="72">The visitor's browser: the reading room</text>
+<text class="q" x="84" y="98">Every agent below runs here, on the visitor's own model and key.</text>
+<g><rect x="84" y="126" width="290" height="112" fill="#fff" stroke="#1c1b3a" stroke-width="1.6"/><text class="c" x="102" y="156">Front desk</text><text class="s" x="102" y="182">chooses two to four shelves,</text><text class="s" x="102" y="206">asks each one once, answers</text></g>
+<g><rect x="84" y="330" width="290" height="94" fill="#fff" stroke="#1c1b3a" stroke-width="1.6"/><text class="c" x="102" y="360">Comparer</text><text class="s" x="102" y="386">asks what the books answer</text><text class="s" x="102" y="408">differently, and quotes them</text></g>
+<g><rect x="84" y="640" width="290" height="94" fill="#fff" stroke="#1c1b3a" stroke-width="1.6"/><text class="c" x="102" y="670">Sheet writer</text><text class="s" x="102" y="696">writes the class sheet for an</text><text class="s" x="102" y="718">age and a language</text></g>
+<g><rect x="452" y="126" width="250" height="112" fill="#fff" stroke="#1c1b3a" stroke-width="1.6" stroke-dasharray="6 5"/><text class="c" x="470" y="156">Librarian, borrowed</text><text class="s" x="470" y="182">loaded from its shelf after</text><text class="s" x="470" y="206">the visitor says yes</text></g>
+<g><rect x="452" y="330" width="250" height="94" fill="#1c1b3a"/><text x="470" y="360" style="font:700 17px var(--book);fill:#fff">Code: the desk</text><text x="470" y="386" style="font:400 17px var(--ui);fill:#fff">fetches the pages named by</text><text x="470" y="408" style="font:400 17px var(--ui);fill:#fff">the refs, from their shelves</text></g>
+<g><rect x="452" y="484" width="250" height="94" fill="#1c1b3a"/><text x="470" y="514" style="font:700 17px var(--book);fill:#fff">Code: quotation check</text><text x="470" y="540" style="font:400 17px var(--ui);fill:#fff">word for word on the page,</text><text x="470" y="562" style="font:400 17px var(--ui);fill:#fff">or it is left out</text></g>
+<g><rect x="452" y="640" width="250" height="94" fill="#1c1b3a"/><text x="470" y="670" style="font:700 17px var(--book);fill:#fff">Code: the page</text><text x="470" y="696" style="font:400 17px var(--ui);fill:#fff">highlights the words on the</text><text x="470" y="718" style="font:400 17px var(--ui);fill:#fff">scan, prints the sheet</text></g>
+<path class="w" d="M374 170H448"/><path class="w" d="M452 214H378"/>
+<path class="w" d="M330 238V268H577V326"/><path class="w" d="M452 377H378"/><path class="w" d="M229 424V531H448"/><path class="w" d="M577 578V636"/><path class="w" d="M374 687H448"/>
+<text class="q" x="386" y="262">refs</text><text class="q" x="246" y="522">quotations</text><text class="q" x="592" y="612">what passed</text>
+<text class="q" x="84" y="786">Without a key, a set of rules at the site's own model address runs the same agents</text><text class="q" x="84" y="807">for the prepared events and for word searches.</text>
+<g id="shelves"></g>
+<text class="h" x="850" y="72">Nine shelves</text><text class="q" x="850" y="98">Nine websites, one book each.</text>
+<path class="w" d="M702 160H842"/><path class="w" d="M842 204H706"/><text class="q" x="748" y="150">one request</text><text class="q" x="758" y="226">passages</text>
+<path class="w" d="M702 377H842"/><path class="w" d="M842 399H706"/><text class="q" x="752" y="366">page 163?</text>
+<text class="q" x="850" y="752">Each shelf publishes its librarian, a bridge</text><text class="q" x="850" y="774">that shares one read (search this book), the</text><text class="q" x="850" y="796">text with the place of every word, and the</text><text class="q" x="850" y="818">scans. Any other site can ask it too.</text>
+</svg>
+<script>
+const books = [["England", 1911, "#ffd84a"], ["France", 1913, "#ff9ec4"], ["Germany", 1889, "#a6e36b"], ["United States", 1922, "#8fd3ff"], ["Ontario", 1910, "#ffad60"], ["Québec", 1916, "#ceb5ff"], ["Mexico", 1922, "#7fe3c5"], ["India", 1896, "#ffe08a"], ["Ireland", 1910, "#8eeaa0"]];
+document.querySelector("#shelves").innerHTML = books.map(([name, year, colour], i) => `<rect x="850" y="${122 + i * 66}" width="300" height="54" fill="${colour}"/><text x="868" y="${156 + i * 66}" style="font:700 20px var(--book);fill:#1c1b3a">${name}</text><text x="1132" y="${156 + i * 66}" text-anchor="end" style="font:400 17px var(--ui);fill:#1c1b3a">${year}</text>`).join("");
+</script>
+</html>

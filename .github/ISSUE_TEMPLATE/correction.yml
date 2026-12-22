@@ -1,0 +1,15 @@
+name: Correct a page
+description: A quotation, translation, page number or statement on the site is wrong.
+title: "Correction: "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Event and book
+      description: For example, the famine in Ireland, the Québec book
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what the page says
+    validations: { required: true }

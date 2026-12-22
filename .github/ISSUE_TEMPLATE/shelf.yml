@@ -1,0 +1,21 @@
+name: Add a schoolbook
+description: You made a shelf with the kit and want it to stand in the reading room.
+title: "Shelf: "
+body:
+  - type: input
+    id: network
+    attributes:
+      label: Network address
+      description: The address the kit printed, such as https://your-shelf.example/prussia_1910
+    validations: { required: true }
+  - type: input
+    id: book
+    attributes:
+      label: Title, author, country and year
+    validations: { required: true }
+  - type: textarea
+    id: rights
+    attributes:
+      label: Why the book is in the public domain
+      description: The author's year of death, or the year and country of publication.
+    validations: { required: true }

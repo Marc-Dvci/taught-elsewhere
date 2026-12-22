@@ -1,0 +1,67 @@
+# On every push: lint, format, types, every quotation against its book, unit tests with coverage of the core,
+# the production build and the kit, then the ten sites in a browser with an accessibility check. Read-only.
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: python3 scripts/check_links.py
+      - name: Every quotation, word count and page number against the books
+        run: npm run check:library | tee library.log
+      - name: Unit tests with coverage of the core
+        run: npm run coverage | tee unit.log
+        shell: bash
+      - name: Integration tests of the build, the guide and the kit
+        run: npm run test:integration | tee integration.log
+        shell: bash
+      - name: Search and recorded answers, scored again
+        run: |
+          node eval/search.mjs | tee search.log
+          npm run --silent eval:score | tee answers.log
+        shell: bash
+      - name: Summary on the run page
+        if: always()
+        run: |
+          count() { grep -E "^(ℹ|#) $2 " "$1" | grep -Eo '[0-9]+' | head -n 1; }
+          {
+            echo "### Tests"; echo
+            echo "| Kind | Tests | Passed |"; echo "|---|---|---|"
+            echo "| Unit | $(count unit.log tests) | $(count unit.log pass) |"
+            echo "| Integration | $(count integration.log tests) | $(count integration.log pass) |"
+            echo; echo "### Library"; echo; tail -n 1 library.log
+            echo; echo "### Search without a model"; echo; tail -n 1 search.log
+            echo; echo "### Librarian answers, 36 labelled questions"; echo; sed 's/^/- /' answers.log
+            echo; echo "### Coverage of the core"; echo; echo '```'; sed -n '/start of coverage/,/end of coverage/p' unit.log; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Ten sites, end to end, with axe-core
+        run: npm run test:e2e | tee e2e.log
+        shell: bash
+      - name: Summary on the run page
+        if: always()
+        run: |
+          { echo "### Browser tests"; echo; grep -E "^\s*(✔|✖)" e2e.log | sed 's/^ */- /'; } >> "$GITHUB_STEP_SUMMARY"
