@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taught Elsewhere: one event, nine schoolbooks, eight countries</title>
+<meta name="description" content="Pick an event and see what the schoolbooks of different countries told children about it, side by side, on the scanned pages.">
+<meta property="og:title" content="Taught Elsewhere">
+<meta property="og:description" content="Who won at Waterloo? It depends where you went to school. One event, side by side, in nine schoolbooks from eight countries.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://taught-elsewhere.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="preload" href="fonts/schola-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="room.css">
+<script type="module" src="room.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the books</a>
+<div class="paper">
+  <header class="top">
+    <div class="name">
+      <h1><a href="./">Taught Elsewhere</a></h1>
+      <p>One event, in nine schoolbooks from eight countries.</p>
+    </div>
+    <nav class="tools" aria-label="Tools">
+      <button type="button" id="open-sheet" class="plain">Class sheet <span id="sheet-count" class="count" hidden></span></button>
+      <button type="button" id="open-assistant" class="plain" aria-controls="drawer" aria-expanded="false">AI model settings</button>
+    </nav>
+    <ol class="shelf" id="shelf" aria-label="The nine schoolbooks. Each one is a website of its own."></ol>
+  </header>
+
+  <form class="ask" id="ask" role="search">
+    <label for="ask-input">Ask the nine books</label>
+    <input id="ask-input" name="question" type="text" autocomplete="off" maxlength="300" placeholder="Ask about any event, person or country, such as Napoleon" data-agent-check="input">
+    <button type="submit" data-agent-check="send">Ask</button>
+  </form>
+
+  <nav class="events" aria-label="Prepared events"><ol id="events"></ol></nav>
+
+  <main id="desk" tabindex="-1" aria-live="polite">
+    <p class="loading">Opening the books…</p>
+  </main>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">Why the books stand on nine websites</h2>
+    <div class="about-text">
+      <p>Ask one chatbot who won at Waterloo and you get one answer, with the disagreement smoothed away. Here every book keeps its own site, its own librarian and its own words. Your browser loads each librarian after you agree, and runs them all on the same model, so the differences you see come from the books.</p>
+      <p>The model finds, translates and compares. Code checks that every quotation is word for word on the page it cites, and the page shows you the scan.</p>
+      <p>Any schoolbook in the public domain can join. <a id="kit-link" href="kit.html">Put your country's book on the web</a>.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p id="totals"></p>
+    <p>Schoolbooks a century old contain the prejudices of their time. They are shown here so that pupils can take them apart.</p>
+    <p>Scans: Internet Archive and the libraries named on each shelf; the French book comes from gallica.bnf.fr / BnF. All nine books are in the public domain.</p>
+  </footer>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="Ask the books" hidden>
+  <div class="drawer-head">
+    <h2>Ask the books</h2>
+    <button type="button" id="close-drawer" class="plain">Close</button>
+  </div>
+  <p id="assistant-status" class="status" role="status">Connecting the librarians…</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div data-ns-slot="settings"></div>
+    <div data-ns-slot="chat"></div>
+    <details class="agents"><summary>Agents at work</summary><div data-ns-slot="agents"></div></details>
+  </div>
+</aside>
+
+<dialog id="sheet" class="sheet-dialog" aria-labelledby="sheet-title"></dialog>
+<dialog id="page-view" class="page-dialog" aria-label="Scanned page"></dialog>
+</body>
+</html>

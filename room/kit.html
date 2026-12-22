@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put your country's schoolbook on the web | Taught Elsewhere</title>
+<meta name="description" content="A kit that turns a scanned schoolbook into an agentic website that any other site can ask.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="room.css">
+</head>
+<body>
+<div class="paper kit">
+  <p class="back"><a href="./">Taught Elsewhere</a></p>
+  <main>
+    <h1>Put your country's schoolbook on the web</h1>
+    <p class="lead">The shelf kit takes one scanned schoolbook and makes a complete website for it: every page with its text and scan, a search, a librarian agent, and a bridge that lets any other agentic site ask it. It needs one command and no server.</p>
+
+    <h2>1. Find a book</h2>
+    <p>The <a href="https://archive.org/search?query=school+history&and%5B%5D=mediatype%3A%22texts%22">Internet Archive</a> holds thousands of old schoolbooks. Choose one that is in the public domain in your country, and note its identifier, the last part of its address.</p>
+
+    <h2>2. Make the shelf</h2>
+    <pre><code>git clone https://github.com/Marc-Dvci/taught-elsewhere
+cd taught-elsewhere
+node kit/make-shelf.mjs compendiodehisto00more \
+  --title "Compendio de historia de España" --author "Alfonso Moreno Espinosa" \
+  --country Spain --year 1898 --language es \
+  --url https://your-shelf.example</code></pre>
+    <p>The kit reads the word positions of the scan, tells margin notes from the text, works out the printed page numbers, cuts the book into passages, writes the librarian's network and manifest, and runs the official network builder on them.</p>
+
+    <h2>3. Publish the folder</h2>
+    <p>Upload it to any static host. The folder already holds the headers that let other sites read the public files. Then check it with the conformance script of the <a href="https://github.com/cognizant-ai-labs/agentic-web">agentic-web repository</a>.</p>
+
+    <h2>4. Let others ask your book</h2>
+    <p>Any agentic website can add your librarian to its agents with one line, the network address the kit prints. To have it stand on this shelf, open an issue with that address.</p>
+
+    <h2>What else you can take</h2>
+    <ul class="takes">
+      <li><b>The quotation check.</b> <code>core/quote.mjs</code> tells whether words are on a page, says where they differ, and finds their place on the scan. No dependencies.</li>
+      <li><b>The search limit.</b> <code>core/allowance.mjs</code> stops a small model that keeps searching and makes it answer.</li>
+      <li><b>The keyless guide.</b> <code>core/guide.mjs</code> runs an agent network by rules, behind the manifest's default model address, for visitors who have no key.</li>
+    </ul>
+  </main>
+</div>
+</body>
+</html>
