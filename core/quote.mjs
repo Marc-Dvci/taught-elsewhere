@@ -11,7 +11,7 @@ export const MIN_QUOTE_WORDS = 3;
  *
  * @param {string} quote
  * @param {string} source
- * @returns {{ok: true} | {ok: false, reason: string}}
+ * @returns {{ok: boolean, reason?: string}}
  */
 export function checkQuote(quote, source) {
   const wanted = words(quote);
@@ -68,7 +68,7 @@ export function distance(a, b) {
  * This only places the highlight. It never decides whether a quotation is accepted.
  *
  * @param {string} quote
- * @param {{t: string, b: number[]}[]} pageWords words in reading order, each with its box
+ * @param {{t: string, b: number[], l?: number}[]} pageWords words in reading order, each with its box
  * @returns {{from: number, to: number, score: number} | null}
  */
 export function locate(quote, pageWords) {
@@ -98,10 +98,9 @@ export function locate(quote, pageWords) {
  * The words of a run that belong to the quotation. A margin note printed beside the text can
  * fall inside the run in reading order, and it must not be highlighted.
  *
- * @template {{t: string}} W
  * @param {string} quote
- * @param {W[]} run
- * @returns {W[]}
+ * @param {any[]} run
+ * @returns {any[]}
  */
 export function belonging(quote, run) {
   const wanted = fold(quote).replace(/ /g, "");
@@ -137,6 +136,7 @@ export function belonging(quote, run) {
 export function strips(run, page = []) {
   const lines = new Map();
   for (const { b, l } of run) {
+    if (b[2] <= b[0]) continue;
     const strip = lines.get(l);
     if (!strip) lines.set(l, [...b]);
     else {

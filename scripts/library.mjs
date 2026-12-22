@@ -35,7 +35,7 @@ export function numberPages(list) {
 export const readJson = async (path) => JSON.parse(await readFile(new URL(path, ROOT), "utf8"));
 
 /**
- * @returns {Promise<{books: any[], events: any[], pages: Map<string, any[]>, problems: string[]}>}
+ * @returns {Promise<{books: any[], events: any[], pages: Map<string, any[]>, passages: Map<string, any[]>, problems: string[]}>}
  */
 export async function loadLibrary() {
   const books = await readJson("books/books.json");
@@ -67,7 +67,8 @@ export async function loadLibrary() {
       quote.strips = strips(belonging(quote.text, page.words.slice(found.from, found.to + 1)), page.words);
       quote.span = [found.from, found.to];
       const clash = page.readings.find((r) => found.from <= r.to && found.to >= r.from);
-      if (clash && (clash.from !== found.from || clash.to !== found.to)) problems.push(`${event.id} ${key}: overlaps another quotation on leaf ${quote.leaf}`);
+      if (clash && (clash.from !== found.from || clash.to !== found.to))
+        problems.push(`${event.id} ${key}: overlaps another quotation on leaf ${quote.leaf}`);
       if (!clash) page.readings.push({ from: found.from, to: found.to, text: quote.text });
     }
     event.room = {};

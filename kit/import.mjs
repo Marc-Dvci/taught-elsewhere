@@ -8,7 +8,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { pack, parseDjvu, splitMargin } from "./djvu.mjs";
-import { reread } from "./reread.mjs";
+import { layOut, reread, UNREAD } from "./reread.mjs";
 
 /**
  * Fetch the word layer of a book from the Internet Archive.
@@ -41,11 +41,12 @@ export async function importBook(id, source, folder, readings = "") {
       const file = `${readings}/${id}_${String(page.leaf).padStart(4, "0")}.txt`;
       if (!existsSync(file)) continue;
       const { body, margin } = splitMargin(page.words);
-      const result = reread(body, await readFile(file, "utf8"));
-      if (result.used) {
-        page.words = [...result.words, ...margin];
-        improved += 1;
-      }
+      const text = await readFile(file, "utf8");
+      const result = reread(body, text);
+      if (result.used) page.words = [...result.words, ...margin];
+      else if (result.agreement > 0 && result.agreement < UNREAD) page.words = layOut(text);
+      else continue;
+      improved += 1;
     }
   }
   await mkdir(folder, { recursive: true });

@@ -85,7 +85,11 @@ export function passagesOf(book, page, readings = []) {
     else if (last && last.to - last.from + 1 < SHORTEST) last.to = group.to;
     else merged.push({ from: group.from, to: group.to });
   }
-  const title = page.words.slice(0, head).map((word) => word.t).filter((text) => /\p{L}{3}/u.test(text)).join(" ");
+  const title = page.words
+    .slice(0, head)
+    .map((word) => word.t)
+    .filter((text) => /\p{L}{3}/u.test(text))
+    .join(" ");
   const parts = merged.flatMap((group) => split(page.words, group, readings));
   return parts.map(({ from, to }, n) => ({
     ref: `${book}:${page.leaf}:${n + 1}`,
@@ -111,7 +115,8 @@ function split(words, { from, to }, readings) {
   let start = from;
   for (let i = from; i <= to; i += 1) {
     const inside = readings.some((entry) => i >= entry.from && i < entry.to);
-    const ends = /[.!?]["'\u201c\u201d\u2019\u00bb)]*$/.test(words[i].t) && !/^(\p{Lu}|[ivxlc]+|\d+|Mr|Mrs|Dr|St|Sir|Gen)\.$/iu.test(words[i].t);
+    const ends =
+      /[.!?]["'\u201c\u201d\u2019\u00bb)]*$/.test(words[i].t) && !/^(\p{Lu}|[ivxlc]+|\d+|Mr|Mrs|Dr|St|Sir|Gen)\.$/iu.test(words[i].t);
     if (!inside && ends && i - start + 1 >= LONGEST * 0.6 && to - i >= SHORTEST * 2) {
       out.push({ from: start, to: i });
       start = i + 1;

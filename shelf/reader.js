@@ -21,7 +21,12 @@ class Reader {
     $("#title").replaceChildren(title);
     $("#byline").textContent = `${about.author}. ${about.publisher}, ${about.year}.`;
     $("#facts").replaceChildren(
-      ...[["Read by", about.readers], ["Standing", about.approval], ["Language", about.languageName], ["Length", `${about.pageCount} pages with text, ${about.wordCount.toLocaleString("en")} words`]].map(([term, value]) => {
+      ...[
+        ["Read by", about.readers],
+        ["Standing", about.approval],
+        ["Language", about.languageName],
+        ["Length", `${about.pageCount} pages with text, ${about.wordCount.toLocaleString("en")} words`],
+      ].map(([term, value]) => {
         const group = document.createElement("div");
         group.append(make("dt", term), make("dd", value));
         return group;
@@ -39,10 +44,17 @@ class Reader {
     $("#before").addEventListener("click", () => this.page?.before !== null && this.open(this.page.before));
     $("#after").addEventListener("click", () => this.page?.after !== null && this.open(this.page.after));
     window.addEventListener("hashchange", () => this.fromHash());
-    this.list(about.events.map((event) => ({ ref: event.ref, label: `${event.title}, ${event.year}`, text: this.book.passages.find((passage) => passage.ref === event.ref)?.text ?? "" })));
+    this.list(
+      about.events.map((event) => ({
+        ref: event.ref,
+        label: `${event.title}, ${event.year}`,
+        text: this.book.passages.find((passage) => passage.ref === event.ref)?.text ?? "",
+      })),
+    );
     $("#count").textContent = first ? "Events compared in the reading room:" : "";
     this.first = !location.hash;
-    if (!(await this.fromHash())) await (first ? this.show(first.ref, { quiet: true }) : this.open(Number(this.book.passages[0].ref.split(":")[1])));
+    if (!(await this.fromHash()))
+      await (first ? this.show(first.ref, { quiet: true }) : this.open(Number(this.book.passages[0].ref.split(":")[1])));
     this.first = false;
     return about;
   }
@@ -56,7 +68,9 @@ class Reader {
   /** @param {string} words */
   search(words) {
     const found = this.book.find(words, 12);
-    $("#count").textContent = found.length ? `${found.length} best passages for \u201c${words}\u201d` : `Nothing for \u201c${words}\u201d. The book is printed in ${this.book.about.languageName}.`;
+    $("#count").textContent = found.length
+      ? `${found.length} best passages for \u201c${words}\u201d`
+      : `Nothing for \u201c${words}\u201d. The book is printed in ${this.book.about.languageName}.`;
     this.list(found.map(({ ref, page, text }) => ({ ref, label: page ? `Page ${page}` : "Unnumbered page", text })));
   }
 
@@ -106,13 +120,20 @@ class Reader {
     const strips = page.passages.find((passage) => passage.ref === ref)?.strips ?? [];
     const marks = strips.map((s) => {
       const mark = document.createElement("i");
-      Object.assign(mark.style, { left: `${(100 * (s[0] - 3 - x0)) / w}%`, top: `${(100 * (s[1] - 2)) / h}%`, width: `${(100 * (s[2] - s[0] + 6)) / w}%`, height: `${(100 * (s[3] - s[1] + 4)) / h}%` });
+      Object.assign(mark.style, {
+        left: `${(100 * (s[0] - 3 - x0)) / w}%`,
+        top: `${(100 * (s[1] - 2)) / h}%`,
+        width: `${(100 * (s[2] - s[0] + 6)) / w}%`,
+        height: `${(100 * (s[3] - s[1] + 4)) / h}%`,
+      });
       return mark;
     });
     $("#page").replaceChildren(image, ...marks);
     if (marks.length && !this.first) marks[0].scrollIntoView({ block: "center" });
     $("#text").lang = about.language;
-    $("#text").replaceChildren(...page.passages.map((passage) => make("p", passage.text, { className: passage.ref === ref ? "here" : "" })));
+    $("#text").replaceChildren(
+      ...page.passages.map((passage) => make("p", passage.text, { className: passage.ref === ref ? "here" : "" })),
+    );
   }
 }
 

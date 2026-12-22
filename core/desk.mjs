@@ -56,7 +56,10 @@ export class Desk {
         cells: Object.fromEntries(
           Object.entries(row.cells)
             .filter(([, cell]) => cell)
-            .map(([book, [key, says]]) => [book, { quote: event.quotes[key].text, translation: event.quotes[key].en ?? "", says, ref: event.quotes[key].ref, key }]),
+            .map(([book, [key, says]]) => [
+              book,
+              { quote: event.quotes[key].text, translation: event.quotes[key].en ?? "", says, ref: event.quotes[key].ref, key },
+            ]),
         ),
       })),
     };
@@ -101,6 +104,7 @@ export class Desk {
   compare(rows) {
     if (!this.view) return refuse("Lay passages on the desk first.");
     const refused = [];
+    const untranslated = new Set();
     const kept = [];
     for (const row of rows.slice(0, MAX_ROWS)) {
       const cells = {};
@@ -115,14 +119,32 @@ export class Desk {
           refused.push({ ref: cell.ref, quote: clip(cell.quote, 90), reason: verdict.reason });
           continue;
         }
-        cells[passage.book] ??= { quote: tidy(cell.quote), says: clip(cell.says, 110), translation: tidy(cell.translation ?? ""), ref: cell.ref, key: cell.ref };
+        if (this.books.get(passage.book).languageName !== "English" && !tidy(cell.translation ?? "")) untranslated.add(cell.ref);
+        cells[passage.book] ??= {
+          quote: tidy(cell.quote),
+          says: clip(cell.says, 110),
+          translation: tidy(cell.translation ?? ""),
+          ref: cell.ref,
+          key: cell.ref,
+        };
       }
       if (Object.keys(cells).length) kept.push({ ask: clip(row.ask, 120), cells });
     }
-    if (!kept.length) return { ok: false, reason: "Nothing was written, because no quotation was found word for word on its page.", refused };
+    if (!kept.length)
+      return { ok: false, reason: "Nothing was written, because no quotation was found word for word on its page.", refused };
     this.view.rows = kept;
     this.onChange();
-    return { ok: true, rows: kept.length, refused };
+    return {
+      ok: true,
+      rows: kept.length,
+      refused,
+      ...(untranslated.size
+        ? {
+            untranslated: [...untranslated],
+            next: "Written. The quotations from these refs still need an English translation. Call this action once more with all the questions and the missing translations.",
+          }
+        : {}),
+    };
   }
 
   /**
@@ -174,7 +196,12 @@ export class Desk {
     if (!this.view) return refuse("Open an event or ask a question first.");
     const event = this.events.get(this.view.id);
     const keys = this.leads();
-    this.sheet = { ...Desk.emptySheet(), title: this.view.question, intro: event ? event.fact : "", questions: event ? [...event.discuss] : [] };
+    this.sheet = {
+      ...Desk.emptySheet(),
+      title: this.view.question,
+      intro: event ? event.fact : "",
+      questions: event ? [...event.discuss] : [],
+    };
     for (const key of keys) this.toggleExtract(key);
     this.onChange();
     return { ok: true, sheet: this.sheetSummary() };
@@ -202,7 +229,10 @@ export class Desk {
       title: clip(title, 120),
       language: clip(language, 40),
       intro: clip(intro, 600),
-      questions: questions.map((question) => clip(question, 260)).filter(Boolean).slice(0, 6),
+      questions: questions
+        .map((question) => clip(question, 260))
+        .filter(Boolean)
+        .slice(0, 6),
     };
     this.onChange();
     return { ok: true, sheet: this.sheetSummary() };
@@ -223,7 +253,18 @@ export class Desk {
           const passage = this.view.passages.find((entry) => entry.key === key);
           return { ref: passage.ref, book: passage.book, text: passage.quote || clip(passage.text, 420) };
         });
-    return { title, language, intro, questions, extracts: extracts.map(({ ref, book, text }) => ({ ref, country: this.books.get(book).country, language: this.books.get(book).languageName, text })) };
+    return {
+      title,
+      language,
+      intro,
+      questions,
+      extracts: extracts.map(({ ref, book, text }) => ({
+        ref,
+        country: this.books.get(book).country,
+        language: this.books.get(book).languageName,
+        text,
+      })),
+    };
   }
 
   /**
@@ -241,7 +282,14 @@ export class Desk {
         const { country, year, languageName } = this.books.get(book);
         return { ref, country, year, language: languageName, page, text: clip(text, 700), ...(translation ? { translation } : {}) };
       }),
-      comparison: rows.map((row) => ({ ask: row.ask, cells: Object.entries(row.cells).map(([book, cell]) => ({ country: this.books.get(book).country, quote: cell.quote, says: cell.says })) })),
+      comparison: rows.map((row) => ({
+        ask: row.ask,
+        cells: Object.entries(row.cells).map(([book, cell]) => ({
+          country: this.books.get(book).country,
+          quote: cell.quote,
+          says: cell.says,
+        })),
+      })),
       sheet: this.sheetSummary(),
     };
   }

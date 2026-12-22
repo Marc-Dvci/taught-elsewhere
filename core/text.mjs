@@ -98,3 +98,28 @@ export function clip(text, max) {
   const space = cut.lastIndexOf(" ");
   return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:]+$/, "")}\u2026`;
 }
+
+/**
+ * Old printers left a space before some punctuation. French still does. For reading in any
+ * other language the space goes away; the words stay as printed.
+ *
+ * @param {string} text
+ * @param {string} language
+ * @returns {string}
+ */
+export function typeset(text, language) {
+  return language === "fr" ? text : text.replace(/(?<=[\p{L}\d'"\u2019\u201d)]) (?=[;:!?](\s|["'\u2019\u201d)]|$))/gu, "");
+}
+
+/**
+ * A piece of a longer text, with an ellipsis where it starts or stops inside a sentence.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+export function excerpt(text) {
+  const clean = tidy(text);
+  const start = /^["'\u00ab\u201c(]*\p{Ll}/u.test(clean) ? "\u2026 " : "";
+  const end = !clean || /[.!?\u2026:]["'\u00bb\u201d\u2019)]*$/.test(clean) ? "" : " \u2026";
+  return `${start}${clean}${end}`;
+}

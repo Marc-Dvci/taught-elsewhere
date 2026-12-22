@@ -3,12 +3,14 @@
 import { words } from "./text.mjs";
 
 const STOP = new Set(
-  ("the a an of to in on at by for from with and or but not is was were are be been it its this that these those he she " +
+  (
+    "the a an of to in on at by for from with and or but not is was were are be been it its this that these those he she " +
     "they them his her their who whom which what when where how why did do does had has have as about into over after " +
     "before say says said tell book books school children war battle " +
     "le la les un une des du de et ou en dans sur par pour que qui ne pas il elle ils elles ce cette ces son sa ses est " +
     "der die das den dem des ein eine einer und oder in im am von zu mit auf ist war waren nicht sich er sie es als " +
-    "el los las una unos y o en con por para que no se su sus es fue era lo al del").split(" "),
+    "el los las una unos y o en con por para que no se su sus es fue era lo al del"
+  ).split(" "),
 );
 
 /**

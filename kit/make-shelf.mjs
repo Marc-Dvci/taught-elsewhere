@@ -19,7 +19,24 @@ import { passagesOf, printedNumber } from "../core/passages.mjs";
 import { fold } from "../core/text.mjs";
 import { numberPages } from "../scripts/library.mjs";
 
-const LANGUAGES = { en: "English", fr: "French", de: "German", es: "Spanish", it: "Italian", pt: "Portuguese", nl: "Dutch", da: "Danish", sv: "Swedish", no: "Norwegian", pl: "Polish", fi: "Finnish", cs: "Czech", hu: "Hungarian", ro: "Romanian", la: "Latin" };
+const LANGUAGES = {
+  en: "English",
+  fr: "French",
+  de: "German",
+  es: "Spanish",
+  it: "Italian",
+  pt: "Portuguese",
+  nl: "Dutch",
+  da: "Danish",
+  sv: "Swedish",
+  no: "Norwegian",
+  pl: "Polish",
+  fi: "Finnish",
+  cs: "Czech",
+  hu: "Hungarian",
+  ro: "Romanian",
+  la: "Latin",
+};
 const ROOM = "https://taught-elsewhere.pages.dev";
 
 /**
@@ -29,9 +46,11 @@ const ROOM = "https://taught-elsewhere.pages.dev";
 export async function makeShelf(input, out) {
   const missing = ["source", "title", "author", "country", "year", "language", "url"].filter((name) => !input[name]);
   if (missing.length) throw new Error(`Missing: ${missing.join(", ")}.`);
-  if (!LANGUAGES[input.language]) throw new Error(`Unknown language "${input.language}". Use one of: ${Object.keys(LANGUAGES).join(", ")}.`);
+  if (!LANGUAGES[input.language])
+    throw new Error(`Unknown language "${input.language}". Use one of: ${Object.keys(LANGUAGES).join(", ")}.`);
   const origin = new URL(input.url);
-  if (origin.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(origin.hostname)) throw new Error("A published shelf needs an https address.");
+  if (origin.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(origin.hostname))
+    throw new Error("A published shelf needs an https address.");
 
   const local = existsSync(input.source);
   const xml = local ? await readFile(input.source, "utf8") : await fetchDjvu(input.source);
@@ -44,7 +63,10 @@ export async function makeShelf(input, out) {
   if (!pages.length) throw new Error("No words found in this scan.");
   numberPages(pages);
 
-  const id = fold(input.country).replace(/[^a-z]/g, "").slice(0, 8) || "book";
+  const id =
+    fold(input.country)
+      .replace(/[^a-z]/g, "")
+      .slice(0, 8) || "book";
   const site = `${fold(input.country).replace(/ /g, "-")}-${input.year}`;
   const book = {
     id,
@@ -66,19 +88,33 @@ export async function makeShelf(input, out) {
     colour: input.colour ?? "#ffd84a",
     url: input.url.replace(/\/$/, ""),
     roomUrl: ROOM,
-    samples: ["Who are the heroes of this book?", "What does this book say about its neighbours?", `What does this book say about the origins of ${input.country}?`],
+    samples: [
+      "Who are the heroes of this book?",
+      "What does this book say about its neighbours?",
+      `What does this book say about the origins of ${input.country}?`,
+    ],
     ...numbers(pages),
   };
   const library = { events: [], pages: new Map([[id, pages]]), passages: new Map([[id, pages.flatMap((page) => passagesOf(id, page))]]) };
   const index = { books: [{ id, network: book.network, country: book.country, adjective: book.adjective, year: book.year }], events: [] };
   await buildShelf({ library, book, index, dist: out, mode: origin.protocol === "https:" ? "production" : "local" });
-  return { folder: new URL(`${site}/`, out), network: `${book.url}/${book.network}`, pages: book.pageCount, words: book.wordCount, passages: library.passages.get(id).length };
+  return {
+    folder: new URL(`${site}/`, out),
+    network: `${book.url}/${book.network}`,
+    pages: book.pageCount,
+    words: book.wordCount,
+    passages: library.passages.get(id).length,
+  };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: Object.fromEntries(["title", "author", "country", "year", "language", "url", "archive", "publisher", "readers", "approval", "colour", "out"].map((name) => [name, { type: "string" }])),
+    options: Object.fromEntries(
+      ["title", "author", "country", "year", "language", "url", "archive", "publisher", "readers", "approval", "colour", "out"].map(
+        (name) => [name, { type: "string" }],
+      ),
+    ),
   });
   const { out = "shelves", ...rest } = values;
   try {
@@ -88,7 +124,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     console.log(`Upload the folder's public/ and functions/ to a static host, such as Cloudflare Pages.`);
     console.log(`Other agentic sites can then add this tool to an agent: ${made.network}`);
   } catch (error) {
-    console.error(`${/** @type {Error} */ (error).message}\nUsage: node kit/make-shelf.mjs <identifier or file> --title … --author … --country … --year … --language en --url https://…`);
+    console.error(
+      `${/** @type {Error} */ (error).message}\nUsage: node kit/make-shelf.mjs <identifier or file> --title … --author … --country … --year … --language en --url https://…`,
+    );
     process.exitCode = 1;
   }
 }

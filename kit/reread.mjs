@@ -18,7 +18,13 @@ export const AGREEMENT = 0.85;
  * @param {string} reading
  */
 export function plain(reading) {
-  return tidy(reading.replace(/^\s*#{1,6}\s+/gm, "").replace(/[*`]+/g, "").replace(/(^|\s)_+|_+(?=\s|[.,;:!?]|$)/g, "$1").replace(/(?<=[\p{L}.,;:!?\u00bb)])[\u00b9\u00b2\u00b3\u2070-\u2079]+/gu, ""));
+  return tidy(
+    reading
+      .replace(/^\s*#{1,6}\s+/gm, "")
+      .replace(/[*`]+/g, "")
+      .replace(/(^|\s)_+|_+(?=\s|[.,;:!?]|$)/g, "$1")
+      .replace(/(?<=[\p{L}.,;:!?\u00bb)])[\u00b9\u00b2\u00b3\u2070-\u2079]+/gu, ""),
+  );
 }
 
 const squeeze = (text) => fold(text).replace(/ /g, "");
@@ -35,6 +41,29 @@ function likeness(a, b) {
   if (!longest) return 0.4;
   if (Math.abs(a.length - b.length) > longest * 0.6) return 0;
   return Math.max(0, 1 - distance(a, b) / longest);
+}
+
+/** Below this agreement the scanner saw no text at all, as on a page photographed askew. */
+export const UNREAD = 0.5;
+
+/** The place of a word nobody has measured. Such words are searched and shown, never highlighted. */
+export const NOWHERE = [0, 0, 0, 0];
+
+/**
+ * The words of a page whose own text layer is useless: the lines of the new reading, in order.
+ *
+ * @param {string} reading
+ * @returns {{t: string, b: number[], l: number, p: number}[]}
+ */
+export function layOut(reading) {
+  const lines = reading.split("\n").map(plain).filter(Boolean);
+  const usual = lines.map((line) => line.length).sort((a, b) => a - b)[Math.floor(lines.length / 2)] ?? 0;
+  let p = 0;
+  return lines.flatMap((line, l) => {
+    const words = line.split(" ").map((t) => ({ t, b: [...NOWHERE], l, p }));
+    if (/[.!?]["\u201d\u00bb]?$/.test(line) && line.length < usual * 0.8) p += 1;
+    return words;
+  });
 }
 
 /**
@@ -68,7 +97,7 @@ export function reread(words, reading) {
   /** For each new word, the scanner's word it stands on, or -1. */
   const seat = new Array(m).fill(-1);
   let shared = 0;
-  for (let i = n, j = m; i > 0 || j > 0; ) {
+  for (let i = n, j = m; i > 0 || j > 0;) {
     const step = from[i][j];
     if (step === 3) {
       if (likeness(old[i - 1], next[j - 1]) >= 0.45) {

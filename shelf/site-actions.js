@@ -7,7 +7,8 @@ export function registerActions(actions) {
   actions.register(FIND);
   actions.register({
     name: "turn_to",
-    description: "Open the scanned page that holds a passage and highlight the passage, so the visitor sees it. After your search, call it once with the ref of the passage that answers best, then answer.",
+    description:
+      "Open the scanned page that holds a passage and highlight the passage, so the visitor sees it. After your search, call it once with the ref of the passage that answers best, then answer.",
     effect: "write",
     inputSchema: {
       type: "object",

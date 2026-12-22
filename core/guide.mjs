@@ -14,7 +14,8 @@ const REF = /\b[a-z][a-z0-9-]*:\d+:\d+\b/g;
  */
 
 /** @param {any} content */
-const plain = (content) => (typeof content === "string" ? content : Array.isArray(content) ? content.map((part) => part?.text ?? "").join(" ") : "");
+const plain = (content) =>
+  typeof content === "string" ? content : Array.isArray(content) ? content.map((part) => part?.text ?? "").join(" ") : "";
 
 /**
  * Which prepared event a message is about.
@@ -38,7 +39,7 @@ export function matchEvent(message, events) {
  * Decide the next step of the conversation.
  *
  * @param {{messages: Message[], tools?: any[]}} request
- * @param {{books: any[], events: any[]}} index
+ * @param {{books: any[], events: any[], examples?: any[]}} index
  * @returns {Reply}
  */
 export function guide({ messages, tools = [] }, index) {
@@ -49,7 +50,10 @@ export function guide({ messages, tools = [] }, index) {
   });
   const asked = tidy(plain(messages[last]?.content)).slice(0, 600);
   const results = messages.slice(last + 1).filter((message) => message.role === "tool");
-  const called = messages.slice(last + 1).flatMap((message) => message.tool_calls ?? []).map((call) => call.function?.name);
+  const called = messages
+    .slice(last + 1)
+    .flatMap((message) => message.tool_calls ?? [])
+    .map((call) => call.function?.name);
   if (names.has("website_find_passages")) return librarian(asked, results);
   if (names.has("website_lay_passages")) return frontDesk({ asked, results, called, names, index });
   return { content: "I can open the prepared events and search the nine books. Ask me about Waterloo, for example.", calls: [] };
@@ -63,7 +67,11 @@ export function guide({ messages, tools = [] }, index) {
  * @returns {Reply}
  */
 function librarian(asked, results) {
-  if (!results.length) return { content: "", calls: [{ name: "website_find_passages", args: { words: terms(asked).slice(0, 8).join(" ") || asked.slice(0, 80), attempt: 1 } }] };
+  if (!results.length)
+    return {
+      content: "",
+      calls: [{ name: "website_find_passages", args: { words: terms(asked).slice(0, 8).join(" ") || asked.slice(0, 80), attempt: 1 } }],
+    };
   const found = readResult(results[results.length - 1])?.passages ?? [];
   if (!found.length) return { content: "NOTHING FOUND: these words do not appear in this book.", calls: [] };
   const best = found.filter((passage) => passage.score >= found[0].score * 0.6).slice(0, 2);
@@ -85,39 +93,87 @@ function readResult(message) {
 /**
  * The front desk: ask the shelves, lay what they found on the desk, say what is there.
  *
- * @param {{asked: string, results: Message[], called: string[], names: Set<string>, index: {books: any[], events: any[]}}} turn
+ * @param {{asked: string, results: Message[], called: string[], names: Set<string>, index: {books: any[], events: any[], examples?: any[]}}} turn
  * @returns {Reply}
  */
 function frontDesk({ asked, results, called, names, index }) {
-  const event = matchEvent(asked, index.events);
-  const useful = terms(asked).filter((word) => word.length > 2 && !/^(hello|please|reply|one|short|sentence|automated|check|site|use|your|tools|help|partner|thanks?|hi)$/.test(word));
+  const example = index.examples?.find((entry) => fold(entry.ask) === fold(asked));
+  const event = example ? null : matchEvent(asked, index.events);
+  const useful = terms(asked).filter(
+    (word) =>
+      word.length > 2 &&
+      !/^(hello|please|reply|one|short|sentence|automated|check|site|use|your|tools|help|partner|thanks?|hi)$/.test(word),
+  );
   if (!event && !useful.length) {
-    return { content: "Hello. Name an event, such as Waterloo or the War of 1812, and I will ask the schoolbooks of the countries involved.", calls: [] };
+    return {
+      content: "Hello. Name an event, such as Waterloo or the War of 1812, and I will ask the schoolbooks of the countries involved.",
+      calls: [],
+    };
   }
-  const shelves = (event ? event.books.map((id) => index.books.find((book) => book.id === id)) : chooseShelves(asked, index.books)).filter((book) => names.has(book.network));
+  const ids = example ? Object.keys(example.shelves) : event?.books;
+  const shelves = (ids ? ids.map((id) => index.books.find((book) => book.id === id)) : chooseShelves(asked, index.books)).filter((book) =>
+    names.has(book.network),
+  );
   const waiting = shelves.filter((book) => !called.includes(book.network));
   if (waiting.length && !called.includes("website_open_event") && !called.includes("website_lay_passages")) {
     const names = event?.keywords.filter((word) => !/^\d+$/.test(word) && !fold(event.title).includes(fold(word))).slice(0, 4) ?? [];
     const proper = (word) => word.replace(/(^|[\s-])\p{Ll}/gu, (first) => first.toUpperCase());
-    const about = event ? `${event.title.replace(/^The /, "the ")}${names.length ? ` (${names.map(proper).join(", ")})` : ""}` : useful.slice(0, 8).join(" ");
-    return { content: "", calls: waiting.map((book) => ({ name: book.network, args: { request: clip(`What does your book say about ${about}?`, 135) } })) };
+    const about = event
+      ? `${event.title.replace(/^The /, "the ")}${names.length ? ` (${names.map(proper).join(", ")})` : ""}`
+      : useful.slice(0, 8).join(" ");
+    return {
+      content: "",
+      calls: waiting.map((book) => ({
+        name: book.network,
+        args: { request: clip(`What does your book say about ${example?.shelves[book.id] ?? about}?`, 135) },
+      })),
+    };
   }
   const answers = results.filter((result) => shelves.some((book) => book.network === result.name));
   const refs = [...new Set(answers.flatMap((result) => plain(result.content).match(REF) ?? []))];
   if (event && names.has("website_open_event")) {
     if (!called.includes("website_open_event")) return { content: "", calls: [{ name: "website_open_event", args: { event: event.id } }] };
-    const silent = shelves.filter((book) => !(plain(answers.find((result) => result.name === book.network)?.content).match(REF) ?? []).some((ref) => ref.startsWith(`${book.id}:`)));
-    const note = silent.length ? ` I had no answer from ${silent.map((book) => book.country).join(" and ")} this time, so for that I used the page checked by hand.` : "";
-    return { content: `**${event.question}** ${event.verdict}${note}\n\nEvery quotation on the desk links to its page. Add your own AI key to ask the books anything else.`, calls: [] };
+    const silent = shelves.filter(
+      (book) =>
+        !(plain(answers.find((result) => result.name === book.network)?.content).match(REF) ?? []).some((ref) =>
+          ref.startsWith(`${book.id}:`),
+        ),
+    );
+    const note = silent.length
+      ? ` I had no answer from ${silent.map((book) => book.country).join(" and ")} this time, so for that I used the page checked by hand.`
+      : "";
+    return {
+      content: `**${event.question}** ${event.verdict}${note}\n\nEvery quotation on the desk links to its page. Add your own AI key to ask the books anything else.`,
+      calls: [],
+    };
   }
   if (refs.length && !called.includes("website_lay_passages")) {
-    return { content: "", calls: [{ name: "website_lay_passages", args: { question: clip(asked, 160), passages: refs.slice(0, 8).map((ref) => ({ ref })) } }] };
+    return {
+      content: "",
+      calls: [
+        {
+          name: "website_lay_passages",
+          args: {
+            question: clip(asked, 160),
+            passages: refs
+              .slice(0, 8)
+              .map((ref) => ({ ref, ...(example?.translations[ref] ? { translation: example.translations[ref] } : {}) })),
+          },
+        },
+      ],
+    };
   }
   if (!refs.length) {
-    return { content: `I asked ${shelves.map((book) => book.country).join(", ")} and found nothing for these words. Without an AI key I only match words, so try a name or a place as the book would print it.`, calls: [] };
+    return {
+      content: `I asked ${shelves.map((book) => book.country).join(", ")} and found nothing for these words. Without an AI key I only match words, so try a name or a place as the book would print it.`,
+      calls: [],
+    };
   }
   const found = shelves.filter((book) => refs.some((ref) => ref.startsWith(`${book.id}:`)));
-  return { content: `I laid ${refs.length} passages on the desk, from ${found.map((book) => `${book.country} (${book.year})`).join(", ")}. Without an AI key I match words only. With your key, the agents also translate and compare.`, calls: [] };
+  return {
+    content: `I laid ${refs.length} passages on the desk, from ${found.map((book) => `${book.country} (${book.year})`).join(", ")}. Without an AI key I match words only. With your key, the agents also translate and compare.`,
+    calls: [],
+  };
 }
 
 /**
@@ -146,7 +202,11 @@ export function toStream({ content, calls }, id = "guide") {
   let out = chunk({ role: "assistant", content: "" });
   if (content) out += chunk({ content });
   calls.forEach((call, i) => {
-    out += chunk({ tool_calls: [{ index: i, id: `call_${id}_${i}`, type: "function", function: { name: call.name, arguments: JSON.stringify(call.args) } }] });
+    out += chunk({
+      tool_calls: [
+        { index: i, id: `call_${id}_${i}`, type: "function", function: { name: call.name, arguments: JSON.stringify(call.args) } },
+      ],
+    });
   });
   return `${out}${chunk({}, calls.length ? "tool_calls" : "stop")}data: [DONE]\n\n`;
 }
@@ -170,7 +230,15 @@ export function toCompletion({ content, calls }, id = "guide") {
         message: {
           role: "assistant",
           content: content || null,
-          ...(calls.length ? { tool_calls: calls.map((call, i) => ({ id: `call_${id}_${i}`, type: "function", function: { name: call.name, arguments: JSON.stringify(call.args) } })) } : {}),
+          ...(calls.length
+            ? {
+                tool_calls: calls.map((call, i) => ({
+                  id: `call_${id}_${i}`,
+                  type: "function",
+                  function: { name: call.name, arguments: JSON.stringify(call.args) },
+                })),
+              }
+            : {}),
         },
       },
     ],
@@ -187,11 +255,20 @@ const LIMIT = 200_000;
  * @returns {Promise<Response>}
  */
 export async function answer(request, index) {
-  const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
+  const cors = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+  };
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-  if (request.method !== "POST") return new Response("Send a chat-completions request with POST.", { status: 405, headers: { ...cors, "Content-Type": "text/plain" } });
+  if (request.method !== "POST")
+    return new Response("Send a chat-completions request with POST.", { status: 405, headers: { ...cors, "Content-Type": "text/plain" } });
   const text = await request.text();
-  if (text.length > LIMIT) return new Response("This request is too long for the guide. Start a new chat.", { status: 413, headers: { ...cors, "Content-Type": "text/plain" } });
+  if (text.length > LIMIT)
+    return new Response("This request is too long for the guide. Start a new chat.", {
+      status: 413,
+      headers: { ...cors, "Content-Type": "text/plain" },
+    });
   let body;
   try {
     body = JSON.parse(text);
@@ -201,6 +278,9 @@ export async function answer(request, index) {
   }
   const reply = guide(body, index);
   const id = `g${body.messages.length}`;
-  if (body.stream) return new Response(toStream(reply, id), { headers: { ...cors, "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store" } });
+  if (body.stream)
+    return new Response(toStream(reply, id), {
+      headers: { ...cors, "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store" },
+    });
   return Response.json(toCompletion(reply, id), { headers: { ...cors, "Cache-Control": "no-store" } });
 }

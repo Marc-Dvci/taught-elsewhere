@@ -37,7 +37,11 @@ export function roomNetwork(books, events) {
     tools: [
       {
         name: "front_desk",
-        function: { description: "Asks nine schoolbooks from eight countries what they told children about an event, and lays their pages side by side.", parameters: REQUEST("The visitor's question about an event, a person or a country.") },
+        function: {
+          description:
+            "Asks nine schoolbooks from eight countries what they told children about an event, and lays their pages side by side.",
+          parameters: REQUEST("The visitor's question about an event, a person or a country."),
+        },
         instructions: `You are the front desk of Taught Elsewhere, a reading room where history teachers compare what the schoolbooks of different countries told children about the same event. Nine old schoolbooks stand on nine shelves. Each shelf is a separate website with its own librarian.
 
 The shelves, one tool each:
@@ -57,11 +61,22 @@ A shelf that answers "NOTHING FOUND" is a finding: say that this book does not m
 State only what the shelves and the desk say. Do not add what you know about the event, except to say plainly that something is not in these books.
 {old_books}
 {receipts}`,
-        tools: ["website_open_event", "website_lay_passages", "website_get_desk", "website_clear_sheet", "comparer", "sheet_writer", ...books.map((book) => `${book.url}/${book.network}`)],
+        tools: [
+          "website_open_event",
+          "website_lay_passages",
+          "website_get_desk",
+          "website_clear_sheet",
+          "comparer",
+          "sheet_writer",
+          ...books.map((book) => `${book.url}/${book.network}`),
+        ],
       },
       {
         name: "comparer",
-        function: { description: "Compares the passages on the desk and writes the comparison table on the page. Call it after website_lay_passages.", parameters: REQUEST("The visitor's question, in one sentence.") },
+        function: {
+          description: "Compares the passages on the desk and writes the comparison table on the page. Call it after website_lay_passages.",
+          parameters: REQUEST("The visitor's question, in one sentence."),
+        },
         instructions: `You compare what schoolbooks of different countries say. The passages lie on the desk of the page. Your answer goes to the front desk, not to the visitor.
 
 How to work:
@@ -76,7 +91,11 @@ How to work:
       },
       {
         name: "sheet_writer",
-        function: { description: "Writes the class sheet: title, introduction and questions, for a given age and language. The extracts come from the desk.", parameters: REQUEST("The age of the pupils, the language of the sheet and any wish of the teacher.") },
+        function: {
+          description:
+            "Writes the class sheet: title, introduction and questions, for a given age and language. The extracts come from the desk.",
+          parameters: REQUEST("The age of the pupils, the language of the sheet and any wish of the teacher."),
+        },
         instructions: `You prepare a printed class sheet for a history teacher. The extracts from the schoolbooks are already chosen. You write the words around them. Your answer goes to the front desk, not to the visitor.
 
 How to work:
@@ -94,7 +113,13 @@ How to work:
 
 /** @param {any} book */
 export function shelfNetwork(book) {
-  const example = { en: "Waterloo Wellington Blucher", fr: "Waterloo Napoléon Prussiens", de: "Waterloo Blücher Napoleon", es: "Tejas Santa Anna invasión" }[book.language] ?? "";
+  const example =
+    {
+      en: "Waterloo Wellington Blucher",
+      fr: "Waterloo Napoléon Prussiens",
+      de: "Waterloo Blücher Napoleon",
+      es: "Tejas Santa Anna invasión",
+    }[book.language] ?? "";
   const foreign = book.language !== "en";
   return {
     metadata: { description: `Find what a schoolbook of ${book.country} told children in ${book.year}.`, sample_queries: book.samples },
@@ -104,7 +129,10 @@ export function shelfNetwork(book) {
     tools: [
       {
         name: "librarian",
-        function: { description: `Finds passages in "${book.title}" (${book.country}, ${book.year}) and gives their exact place.`, parameters: REQUEST("The event, person or question to look up, with names and years.") },
+        function: {
+          description: `Finds passages in "${book.title}" (${book.country}, ${book.year}) and gives their exact place.`,
+          parameters: REQUEST("The event, person or question to look up, with names and years."),
+        },
         instructions: `You are the librarian of one schoolbook: "${book.title}" by ${book.author}, ${book.country}, ${book.year}. It is printed in ${book.languageName}. You help visitors, and the assistants of other websites, find what it told children about an event, a person or a country.
 
 How to work:
@@ -129,14 +157,41 @@ Use only what the tools return. Never quote from memory.
 export function manifest(site) {
   return {
     brand: site.brand,
-    networks: [{ name: site.name, front_man: site.frontMan, hocon: `./${site.name}.network.json`, description: site.description, tags: ["history", "education", "public-domain"], sample_queries: site.samples }],
+    networks: [
+      {
+        name: site.name,
+        front_man: site.frontMan,
+        hocon: `./${site.name}.network.json`,
+        description: site.description,
+        tags: ["history", "education", "public-domain"],
+        sample_queries: site.samples,
+      },
+    ],
     llm_router: { base_url: `${site.url}/guide/v1`, publisher_funded: true, mock: false, byok_router: ROUTER },
     allowed_peers: site.peers,
     peer_policy: { mode: "closed", deny_origins: [], note: site.note },
-    agent_mcp: { protocol: "nsdeploy-agent-mcp/v1", network: site.name, front_man: site.frontMan, available: false, reason: "This site is a static bundle. Other agentic sites call it through its network and its action bridge." },
+    agent_mcp: {
+      protocol: "nsdeploy-agent-mcp/v1",
+      network: site.name,
+      front_man: site.frontMan,
+      available: false,
+      reason: "This site is a static bundle. Other agentic sites call it through its network and its action bridge.",
+    },
     theme: { primary: site.colour },
-    linking: { protocol: "nsdeploy-link/v1", exports: [{ network: site.name, front_man: site.frontMan, aliases: [site.name, site.frontMan], url: site.name }], imports: [], link_updates: { mode: "browser-local" } },
-    deployment: { mode: "static", self_contained_runtime: true, browser_mock: false, direct_byok: true, direct_mcp_requires_cors: true, public_mcp_facade: false },
+    linking: {
+      protocol: "nsdeploy-link/v1",
+      exports: [{ network: site.name, front_man: site.frontMan, aliases: [site.name, site.frontMan], url: site.name }],
+      imports: [],
+      link_updates: { mode: "browser-local" },
+    },
+    deployment: {
+      mode: "static",
+      self_contained_runtime: true,
+      browser_mock: false,
+      direct_byok: true,
+      direct_mcp_requires_cors: true,
+      public_mcp_facade: false,
+    },
     actions: { version: 1, module: "./site-actions.js", bridge: "./bridge/action-bridge.html", agentTools: site.actions },
   };
 }

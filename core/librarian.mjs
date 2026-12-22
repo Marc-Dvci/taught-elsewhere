@@ -12,7 +12,11 @@ import { clip } from "./text.mjs";
  */
 export function findPassages({ index, about }, { words, attempt }, store, now) {
   if (!allowSearch(store, now)) {
-    return { ok: false, reason: "You have used both searches for this question. Write your answer now, from the passages you already received. Give the one or two refs that come closest." };
+    return {
+      ok: false,
+      reason:
+        "You have used both searches for this question. Write your answer now, from the passages you already received. Give the one or two refs that come closest.",
+    };
   }
   const { country, year, title, languageName } = about;
   const found = index.search(words, 5);
@@ -31,13 +35,23 @@ export function findPassages({ index, about }, { words, attempt }, store, now) {
 
 export const FIND_PASSAGES = {
   name: "find_passages",
-  description: "Search this schoolbook. Returns up to five passages, best first, with their ref, printed page number and exact text. One search is usually enough, and two are the limit.",
+  description:
+    "Search this schoolbook. Returns up to five passages, best first, with their ref, printed page number and exact text. One search is usually enough, and two are the limit.",
   effect: "read",
   inputSchema: {
     type: "object",
     properties: {
-      words: { type: "string", minLength: 2, maxLength: 160, description: "Two to eight words the book would print, in the book's own language: names, places, dates." },
-      attempt: { type: "integer", enum: [1, 2], description: "1 for the first search. 2 for the second and last one, made only when the first found nothing that fits." },
+      words: {
+        type: "string",
+        minLength: 2,
+        maxLength: 160,
+        description: "Two to eight words the book would print, in the book's own language: names, places, dates.",
+      },
+      attempt: {
+        type: "integer",
+        enum: [1, 2],
+        description: "1 for the first search. 2 for the second and last one, made only when the first found nothing that fits.",
+      },
     },
     required: ["words", "attempt"],
     additionalProperties: false,

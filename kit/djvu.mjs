@@ -17,7 +17,7 @@ function decode(text) {
 }
 
 /**
- * @typedef {{t: string, b: [number, number, number, number], l: number, p: number}} Word
+ * @typedef {{t: string, b: number[], l: number, p: number}} Word
  * One printed word: its text, its box in thousandths of the page (left, top, right, bottom),
  * and the line and paragraph the scanner put it in.
  *
@@ -55,7 +55,12 @@ export function parseDjvu(xml) {
           at += 1;
           words.push({
             t: part,
-            b: [Math.round((start / width) * 1000), Math.round((Math.min(b, d) / height) * 1000), Math.round((end / width) * 1000), Math.round((Math.max(b, d) / height) * 1000)],
+            b: [
+              Math.round((start / width) * 1000),
+              Math.round((Math.min(b, d) / height) * 1000),
+              Math.round((end / width) * 1000),
+              Math.round((Math.max(b, d) / height) * 1000),
+            ],
             l: line,
             p: paragraph,
           });
@@ -166,7 +171,7 @@ export function pack(pages) {
 }
 
 /**
- * @param {ReturnType<typeof pack>} packed
+ * @param {{leaf: number, ratio: number, words: any[][]}[]} packed
  * @returns {Page[]}
  */
 export function unpack(packed) {

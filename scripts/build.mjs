@@ -32,18 +32,37 @@ export async function build({ mode = "local", out = "dist", only = "" } = {}) {
   }));
   const index = {
     books: books.map(({ id, network, country, adjective, year }) => ({ id, network, country, adjective, year })),
-    events: library.events.map(({ id, year, title, question, verdict, keywords, books: ids }) => ({ id, year, title, question, verdict, keywords, books: ids })),
+    events: library.events.map(({ id, year, title, question, verdict, keywords, books: ids }) => ({
+      id,
+      year,
+      title,
+      question,
+      verdict,
+      keywords,
+      books: ids,
+    })),
   };
 
   const wanted = (name) => !only || only.split(",").includes(name);
-  await Promise.all([wanted("room") && buildRoom({ library, books, index, sites, dist, mode }), ...books.map((book) => wanted(book.site) && buildShelf({ library, book, index, dist, mode }))]);
-  await json(new URL("sites.json", dist), [{ name: "room", url: sites.room, network: "reading_room" }, ...books.map(({ site, url, network }) => ({ name: site, url, network }))], true);
+  await Promise.all([
+    wanted("room") &&
+      buildRoom({ library, books, index: { ...index, examples: await readJson("events/examples.json") }, sites, dist, mode }),
+    ...books.map((book) => wanted(book.site) && buildShelf({ library, book, index, dist, mode })),
+  ]);
+  await json(
+    new URL("sites.json", dist),
+    [{ name: "room", url: sites.room, network: "reading_room" }, ...books.map(({ site, url, network }) => ({ name: site, url, network }))],
+    true,
+  );
   return { mode, room: sites.room, books };
 }
 
 /** @param {any} book @param {any[]} events */
 function samplesFor(book, events) {
-  const own = events.filter((event) => event.lead[book.id]).slice(0, 2).map((event) => `What does this book say about ${event.title.replace(/^The /, "the ")}?`);
+  const own = events
+    .filter((event) => event.lead[book.id])
+    .slice(0, 2)
+    .map((event) => `What does this book say about ${event.title.replace(/^The /, "the ")}?`);
   return [...own, "Who are the heroes of this book?", "What does this book say about its neighbours?"];
 }
 
@@ -55,7 +74,9 @@ async function buildRoom({ library, books, index, sites, dist, mode }) {
     await cp(new URL(`room/${file}`, ROOT), new URL(file, publicDir), { recursive: true });
   }
   const refOf = (quote) => {
-    const passage = library.passages.get(quote.book).find((entry) => entry.leaf === quote.leaf && entry.from <= quote.span[0] && entry.to >= quote.span[1]);
+    const passage = library.passages
+      .get(quote.book)
+      .find((entry) => entry.leaf === quote.leaf && entry.from <= quote.span[0] && entry.to >= quote.span[1]);
     if (!passage) throw new Error(`No passage holds the quotation "${quote.text}".`);
     return passage;
   };
@@ -71,7 +92,12 @@ async function buildRoom({ library, books, index, sites, dist, mode }) {
     ),
   }));
   await mkdir(new URL("data/", publicDir), { recursive: true });
-  await json(new URL("data/library.json", publicDir), { books, events, totals: { pages: books.reduce((n, b) => n + b.pageCount, 0), words: books.reduce((n, b) => n + b.wordCount, 0) } });
+  await json(new URL("data/library.json", publicDir), {
+    books,
+    events,
+    examples: index.examples.map(({ ask, short }) => ({ ask, short })),
+    totals: { pages: books.reduce((n, b) => n + b.pageCount, 0), words: books.reduce((n, b) => n + b.wordCount, 0) },
+  });
   for (const book of books) {
     const from = new URL(`books/${book.id}/scans/`, ROOT);
     if (existsSync(from)) await cp(from, new URL(`scans/${book.id}/`, publicDir), { recursive: true });
