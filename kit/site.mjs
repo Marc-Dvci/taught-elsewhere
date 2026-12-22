@@ -4,7 +4,7 @@
 import { cp, mkdir, readdir, writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { manifest, shelfNetwork } from "../scripts/networks.mjs";
 
@@ -113,7 +113,12 @@ export function frameOf(page) {
 /**
  * @param {{library: {events: any[], pages: Map<string, any[]>, passages: Map<string, any[]>}, book: any, index: any, dist: URL, mode: string}} input
  */
-export async function buildShelf({ library, book, index, dist, mode }) {
+/**
+ * @param {{library: any, book: any, index: any, dist: URL, mode: string, scans?: string}} options
+ *   `scans` names an optional folder holding `<book id>/<leaf>.webp` for every page, so the shelf
+ *   hosts its whole book instead of pointing at the library's own images.
+ */
+export async function buildShelf({ library, book, index, dist, mode, scans: extra = "" }) {
   const site = new URL(`${book.site}/`, dist);
   const publicDir = await common(site, book.network, index, mode);
   await cp(new URL("shelf/", ROOT), publicDir, { recursive: true });
@@ -148,9 +153,10 @@ export async function buildShelf({ library, book, index, dist, mode }) {
       ...(head ? { head } : {}),
     })),
   );
-  const scans = new Set(
-    existsSync(new URL(`books/${book.id}/scans/`, ROOT)) ? await readdir(new URL(`books/${book.id}/scans/`, ROOT)) : [],
+  const folders = [new URL(`books/${book.id}/scans/`, ROOT), ...(extra ? [new URL(`${book.id}/`, pathToFileURL(`${extra}/`))] : [])].filter(
+    (folder) => existsSync(folder),
   );
+  const scans = new Set((await Promise.all(folders.map((folder) => readdir(folder)))).flat());
   await Promise.all(
     pages.map((page, i) =>
       json(new URL(`text/pages/${page.leaf}.json`, publicDir), {
@@ -171,7 +177,7 @@ export async function buildShelf({ library, book, index, dist, mode }) {
       }),
     ),
   );
-  if (scans.size) await cp(new URL(`books/${book.id}/scans/`, ROOT), new URL("scans/", publicDir), { recursive: true });
+  for (const folder of folders) await cp(folder, new URL("scans/", publicDir), { recursive: true });
   await network(publicDir, book.network, shelfNetwork(book), {
     frontMan: "librarian",
     brand: `${book.title}, ${book.year}`,

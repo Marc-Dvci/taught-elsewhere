@@ -1,6 +1,8 @@
 // Build the ten sites into dist/<site>/public, each with its own agent network.
 //
-//   node scripts/build.mjs [--mode local|production] [--out dist] [--only room,france-1913]
+//   node scripts/build.mjs [--mode local|production] [--out dist] [--only room,france-1913] [--scans folder]
+//
+// --scans names a folder of page images, <book id>/<leaf>.webp, that each shelf then hosts.
 
 import { cp, mkdir, readdir, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -12,9 +14,9 @@ import { roomNetwork } from "./networks.mjs";
 const ROOT = new URL("../", import.meta.url);
 
 /**
- * @param {{mode?: string, out?: string, only?: string}} [options]
+ * @param {{mode?: string, out?: string, only?: string, scans?: string}} [options]
  */
-export async function build({ mode = "local", out = "dist", only = "" } = {}) {
+export async function build({ mode = "local", out = "dist", only = "", scans = "" } = {}) {
   const library = await loadLibrary();
   if (library.problems.length) throw new Error(`The library has problems:\n${library.problems.join("\n")}`);
   const sites = (await readJson("sites.json"))[mode];
@@ -47,7 +49,7 @@ export async function build({ mode = "local", out = "dist", only = "" } = {}) {
   await Promise.all([
     wanted("room") &&
       buildRoom({ library, books, index: { ...index, examples: await readJson("events/examples.json") }, sites, dist, mode }),
-    ...books.map((book) => wanted(book.site) && buildShelf({ library, book, index, dist, mode })),
+    ...books.map((book) => wanted(book.site) && buildShelf({ library, book, index, dist, mode, scans })),
   ]);
   await json(
     new URL("sites.json", dist),
@@ -120,6 +122,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     return at > 0 ? process.argv[at + 1] : fallback;
   };
   const started = Date.now();
-  const { mode, room, books } = await build({ mode: option("mode", "local"), out: option("out", "dist"), only: option("only", "") });
+  const { mode, room, books } = await build({
+    mode: option("mode", "local"),
+    out: option("out", "dist"),
+    only: option("only", ""),
+    scans: option("scans", ""),
+  });
   console.log(`Built ${books.length + 1} sites for ${mode} in ${((Date.now() - started) / 1000).toFixed(1)} s. Reading room: ${room}`);
 }

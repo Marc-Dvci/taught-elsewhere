@@ -1,7 +1,7 @@
 // The ten sites as they are published: built for production into a folder of their own.
 
 import assert from "node:assert/strict";
-import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { after, before, describe, it } from "node:test";
@@ -60,6 +60,32 @@ describe("the production build", { timeout: 60_000 }, () => {
         headersOf(parseHeaders(await file(name, "public/_headers")), "/index.html")["Content-Security-Policy"],
         /script-src 'self';/,
       );
+  });
+});
+
+describe("a build given a folder of page images", { timeout: 60_000 }, () => {
+  let out;
+  let images;
+  before(async () => {
+    out = await mkdtemp(join(ROOT, ".test-build-"));
+    images = await mkdtemp(join(ROOT, ".test-build-scans-"));
+    await mkdir(join(images, "ie"));
+  });
+  after(() => Promise.all([rm(out, { recursive: true, force: true }), rm(images, { recursive: true, force: true })]));
+
+  it("hosts the given pages on the shelf and leaves the others at the library", async () => {
+    const committed = new Set(await readdir(join(ROOT, "books/ie/scans")));
+    const leaves = JSON.parse(await readFile(join(ROOT, "books/ie/pages.json"), "utf8"))
+      .map((page) => page.leaf)
+      .filter((leaf) => !committed.has(`${leaf}.webp`));
+    const [given, missing] = leaves;
+    await writeFile(join(images, "ie", `${given}.webp`), "RIFF");
+    await build({ mode: "production", out: relative(ROOT, out).replaceAll("\\", "/"), only: "ireland-1910", scans: images });
+    const page = async (leaf) => JSON.parse(await readFile(join(out, "ireland-1910/public/text/pages", `${leaf}.json`), "utf8"));
+    assert.equal((await page(given)).scan, `scans/${given}.webp`);
+    assert.equal(await readFile(join(out, "ireland-1910/public/scans", `${given}.webp`), "utf8"), "RIFF");
+    assert.match((await page(missing)).scan, /^https:\/\/archive\.org\/download\/childshistoryofi00joyc\/page\/leaf\d+_w1000\.jpg$/);
+    for (const name of committed) assert.ok((await readdir(join(out, "ireland-1910/public/scans"))).includes(name), name);
   });
 });
 
