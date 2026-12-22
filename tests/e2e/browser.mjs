@@ -6,7 +6,7 @@ import { chromium } from "playwright";
 import { serveAll } from "../../scripts/serve.mjs";
 
 /** A browser already on this computer, or Playwright's own. */
-function executable() {
+export function executable() {
   const wanted = process.env.CHROME;
   if (wanted) return wanted;
   const folder = process.env.PLAYWRIGHT_BROWSERS_PATH;

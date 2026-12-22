@@ -205,7 +205,7 @@
  "discuss":["The English book admits \"a great deal of cruelty\". What does it leave the reader to ask?","Which towns does each book name? What changes when a place has a name?","Can a book be truthful in every sentence and still mislead?"]},
 {"id":"famine-1845","year":1845,"when":"1845 to 1847","title":"The Great Famine in Ireland","short":"Famine in Ireland","question":"Why did Ireland starve?",
  "fact":"From 1845 a disease destroyed the potatoes that most of Ireland lived on. About one million people died and at least as many left the country.",
- "verdict":"The Irish book says the country grew enough corn to feed everyone, and shipped it away. In the English book the famine explains why a law was repealed. The American book sees strangers arriving. Québec's remembers the orphans its families took in.",
+ "verdict":"The Irish book says the country grew enough corn to feed everyone, and shipped it away. In the English book the famine explains why a law was repealed. The American book sees strangers arriving. The Québec book remembers the orphans its families took in.",
  "keywords":["famine","potato","potatoes","1845","1846","1847","corn laws","typhus"],
  "books":["ie","en","us","qc"],
  "extent":{"ie":[[516,"In those days almost the whole population"],[516,"any other country of Europe"]],"en":[[260,"At last, in 1845, there appeared"],[260,"such a disaster for the future"]],"us":[[335,"Repeated \"potato famines\" drove"],[335,"most Americans at that time"]],"qc":[[296,"famine, qui sévit en Irlande"],[296,"comme leurs propres enfants"]]},

@@ -51,13 +51,14 @@ main { padding: 14px 0 10px; outline: none; }
 
 .books { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 42px); margin-top: 18px; }
 .book { display: contents; }
-.book-head { align-self: end; padding-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; container-type: inline-size; }
+.book-head { align-self: stretch; padding-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; container-type: inline-size; }
 @container (max-width: 270px) { .room-given .column { display: none; } .book-head .title { font-size: 14.5px; } }
-.book-head h3 { white-space: nowrap; font: 700 clamp(23px, 2vw, 31px)/1.15 var(--book); }
-.book-head h3 span { background: linear-gradient(transparent 50%, var(--pen) 50%, var(--pen) 93%, transparent 93%); padding: 0 6px 0 2px; }
-.book-head h3 small { font: 600 17px/1 var(--ui); color: var(--soft); margin-left: 6px; }
+.book-head > div:first-child { min-width: 0; flex: 1 1 auto; }
+.book-head h3 { font: 700 clamp(23px, 2vw, 31px)/1.15 var(--book); }
+.book-head h3 span { white-space: nowrap; background: linear-gradient(transparent 50%, var(--pen) 50%, var(--pen) 93%, transparent 93%); padding: 0 6px 0 2px; }
+.book-head h3 small { display: inline-block; white-space: nowrap; font: 600 17px/1 var(--ui); color: var(--soft); margin-left: 6px; }
 .book-head .title { font: italic 400 16px/1.35 var(--book); color: var(--soft); margin-top: 6px; }
-.room-given { display: flex; align-items: flex-end; gap: 9px; flex: none; }
+.room-given { align-self: flex-end; display: flex; align-items: flex-end; gap: 9px; flex: none; }
 .room-given .column { width: 34px; flex: none; background: repeating-linear-gradient(var(--ink) 0 1.5px, transparent 1.5px 4px); opacity: 0.62; }
 .room-given p { font: 400 14px/1.2 var(--ui); color: var(--soft); text-align: right; }
 .room-given b { font: 700 21px/1.1 var(--book); color: var(--ink); display: block; }
@@ -143,10 +144,11 @@ main { padding: 14px 0 10px; outline: none; }
   .about, .teach { grid-template-columns: 1fr; }
 }
 @media (max-width: 820px) {
-  .shelf { height: 122px; gap: 2px; padding: 0 4px; }
-  .shelf a { width: 33px; height: calc(var(--tall, 128px) * 0.76); font-size: 13px; }
+  /* Shorter spines, still tall enough for the name above the year. */
+  .shelf { height: 136px; gap: 2px; padding: 0 4px; }
+  .shelf a { width: 33px; height: calc(var(--tall, 128px) * 0.45 + 50px); padding: 7px 0 24px; font-size: 13px; }
   .shelf a.long { font-size: 12.5px; }
-.shelf a::after { font-size: 11px; }
+  .shelf a::after { bottom: 7px; font-size: 11px; }
   .ask { grid-template-columns: 1fr auto; }
   .ask label { grid-column: 1 / -1; }
   .books, .compare .cells { grid-template-columns: 1fr; }
