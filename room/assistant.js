@@ -132,7 +132,6 @@ export class Assistant {
     actions.className = "slip-actions";
     slip.append(title, request, actions);
     list.append(slip);
-    slip.scrollIntoView({ block: "nearest" });
     if (!document.activeElement || document.activeElement === document.body || document.activeElement.closest("#agent-app, #ask"))
       title.focus({ preventScroll: true });
     return new Promise((resolve) => {
@@ -161,6 +160,7 @@ export class Assistant {
         });
       }
       button("No", "no", () => answer("decline", `I did not ask ${label}.`));
+      slip.scrollIntoView({ block: "nearest" });
     });
   }
 

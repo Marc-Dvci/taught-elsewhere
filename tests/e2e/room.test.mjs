@@ -76,6 +76,24 @@ describe("the reading room", { timeout: 120_000 }, () => {
     await page.context().close();
   });
 
+  it("shows the whole consent slip, down to its last button, in a small window", async () => {
+    const page = await world.page({ viewport: { width: 1200, height: 700 }, reducedMotion: "reduce" });
+    await page.goto(ROOM);
+    await settled(page);
+    await page.click("#open-assistant");
+    const hidden = await page.evaluate(async () => {
+      for (const details of document.querySelectorAll("#agent-app details[open]")) details.open = false;
+      const { room } = await import("./room.js");
+      const requestText = "Napoleon Bonaparte: how does this book judge him, hero or tyrant? Character, deeds, tone.";
+      room.assistant.consent({ peerOrigin: room.books[1].url, requestText });
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const log = document.querySelector("#ns-msgs").getBoundingClientRect();
+      return document.querySelector(".slip button.no").getBoundingClientRect().bottom - log.bottom;
+    });
+    assert.ok(hidden < 1, `${hidden} px of the last button are out of view`);
+    await page.context().close();
+  });
+
   it("contacts no other site when the visitor says no", async () => {
     const page = await world.page();
     await page.goto(ROOM);
