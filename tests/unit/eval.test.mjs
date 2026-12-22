@@ -71,7 +71,7 @@ describe("the recorded answers of six models", () => {
       407,
     );
     assert.equal(
-      totals.reduce((sum, total) => sum + total.invented, 0),
+      totals.reduce((sum, total) => sum + total.madeUp, 0),
       0,
     );
   });
@@ -98,7 +98,7 @@ describe("the score", () => {
   it("counts a ref that is not in the book as made up, and a cited page off the label as a miss", () => {
     const result = score(asked, { a: { answer: "fr:40:2 and fr:99:9", seconds: 3 }, b: { answer: "fr:12:1", seconds: 2 } }, real);
     assert.equal(result.found, 0);
-    assert.equal(result.invented, 1);
+    assert.equal(result.madeUp, 1);
     assert.equal(result.silent, 0);
     assert.deepEqual(result.misses, ["a", "b"]);
   });

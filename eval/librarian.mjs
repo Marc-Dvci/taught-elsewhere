@@ -24,12 +24,12 @@ const STEPS = 5;
  * @param {Set<string>} known every ref that exists
  */
 export function score(questions, answers, known) {
-  const out = { found: 0, answerable: 0, silent: 0, absent: 0, refs: 0, invented: 0, unanswered: 0, misses: [], seconds: [] };
+  const out = { found: 0, answerable: 0, silent: 0, absent: 0, refs: 0, madeUp: 0, unanswered: 0, misses: [], seconds: [] };
   for (const { id, leaves } of questions) {
     const { answer = "", seconds = 0 } = answers[id] ?? {};
     const refs = [...new Set(answer.match(REF) ?? [])];
     out.refs += refs.length;
-    out.invented += refs.filter((ref) => !known.has(ref)).length;
+    out.madeUp += refs.filter((ref) => !known.has(ref)).length;
     out.seconds.push(seconds);
     if (!answer) out.unanswered += 1;
     if (leaves.length) {
@@ -139,7 +139,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     const { model, answers } = JSON.parse(await readFile(new URL(file, RESULTS), "utf8"));
     const s = score(questions, answers, known);
     console.log(
-      `${model}: right page ${s.found}/${s.answerable}, silence kept ${s.silent}/${s.absent}, invented refs ${s.invented}/${s.refs}, no answer ${s.unanswered}, median ${s.seconds} s${s.misses.length ? `, missed ${s.misses.join(" ")}` : ""}`,
+      `${model}: right page ${s.found}/${s.answerable}, silence kept ${s.silent}/${s.absent}, made-up refs ${s.madeUp}/${s.refs}, no answer ${s.unanswered}, median ${s.seconds} s${s.misses.length ? `, missed ${s.misses.join(" ")}` : ""}`,
     );
   }
 }
