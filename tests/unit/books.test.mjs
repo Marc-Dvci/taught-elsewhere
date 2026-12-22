@@ -129,6 +129,12 @@ describe("a second reading of a page", () => {
     assert.equal(textOf(result.words), "Les Anglais allaient être battus mais voici qu'on entend une fusillade et une canonnade");
     assert.deepEqual(result.words[4].b, words[4].b);
   });
+  it("keeps a word the scanner missed as a word of its own, beside the one before it", () => {
+    const result = reread(words, "Les Anglais allaient être battus mais voici qu'on entend une fusillade et une canonnade");
+    const une = result.words.findIndex((word) => word.t === "une");
+    assert.equal(result.words[une - 1].t, "entend");
+    assert.deepEqual(result.words[une].b, result.words[une - 1].b);
+  });
   it("is turned down when it strays from what the scanner saw", () => {
     const result = reread(words, "La cavalerie de Ney chargea quatre fois et l'Empereur prit la fuite vers Paris le soir");
     assert.ok(result.agreement < AGREEMENT);

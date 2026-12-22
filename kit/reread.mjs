@@ -2,7 +2,8 @@
 //
 // Some old text layers are full of slips. A second reading of the same page (by a person, or
 // by a model that sees the image) has the right words but no positions. This aligns the two:
-// every word of the new reading takes the place of the scanner's words it matches. A page
+// every word of the new reading takes the place of the scanner's words it matches. A word the
+// scanner missed, such as a caption it never read, stands beside the word before it. A page
 // whose new reading strays too far from the scanner's is left as it was.
 
 import { fold, tidy } from "../core/text.mjs";
@@ -159,7 +160,7 @@ export function reread(words, reading, margin = []) {
     if (seat[j] >= 0) {
       last = { ...words[seat[j]], t: text };
       out.push(last);
-    } else if (last) last.t += ` ${text}`;
+    } else if (last) out.push({ ...last, t: text });
     else {
       const first = words[seat.find((entry) => entry >= 0) ?? 0];
       last = { ...first, t: text };
