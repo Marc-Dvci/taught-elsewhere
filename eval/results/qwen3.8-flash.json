@@ -2,184 +2,184 @@
  "model": "qwen3.8-flash",
  "answers": {
   "en-armada": {
-   "answer": "en:152:3 | page 132 | Philip of Spain, angered by Elizabeth's aid to his rebels and the plots against her, prepared a great fleet, the \"Spanish Armada.\"\nen:158:2 | page 136 | In 1588 his Armada was not big enough to win and badly equipped: too little gunpowder, most provisions rotten.\nen:159:6 | page 137 | Elizabeth never realized how complete her victory was; she refused to follow it up and blow the Spanish out of the seas.\nen:157:4 | page 135 | Drake, Hawkins, Raleigh, Grenville and other English sailors pushed their ships and trade into every corner of Spanish America.\nen:161:10 | page 139 | A verse recalling \"his grim Armada\" coming \"to conquer the Nation and Throne.\"",
+   "answer": "en:152:3 | page 132 | Philip of Spain, tired of Elizabeth's aid to his rebels and angered by plots against her, prepared a great fleet: the \"Spanish Armada.\"\nen:158:2 | page 136 | In 1588 the Armada was not nearly big enough to win, badly equipped, short of gunpowder, with mostly rotten provisions.\nen:158:4 | page 136 | English guns half-crippled the fleet; fire-ships off Calais terrified its Admiral, who fled into the North Sea; gales wrecked many ships.\nen:159:6 | page 137 | The Queen never realized how complete that victory was, and refused to spend on a big war to drive Spain from the seas.\nen:157:4 | page 135 | Drake, Hawkins, Raleigh, Grenville and other English sailors pushed trade into every corner of Spanish America, provoking Spain.",
    "steps": 3,
-   "seconds": 4.6
+   "seconds": 5.1
   },
   "en-magna-carta": {
-   "answer": "en:88:4 | page 76 | The barons marched to Runnymede and there launched \"the first attack on Right Divine,\" forcing John's \"Sign.\"\nen:88:1 | page 76 | The book puts it as a verse: at Runnymede, \"You mustn't sell, delay, deny, A freeman's right or liberty.\"\nen:91:5 | page 79 | Magna Charta is called the beginning of Parliament, \"even more important\" than the other event.",
-   "steps": 4,
-   "seconds": 5.4
+   "answer": "en:85:6 | page 73 | John signed (sealed) at Runnymede near Windsor, June 1215, a document called 'Magna Charta'—the 'Great Charter of Liberties.'\nen:84:2 | page 72 | Englishmen hated their tyrannical King John, yet hated still more an Italian priest dictating to England's crown and liberty.\nen:89:22 | page 77 | The book raises the question whether Magna Charta was \"a mere bit of waste paper.\"\nen:91:6 | page 79 | Magna Charta is linked to the beginning of Parliament, which the book calls even more important.\nen:100:3 | page 88 | Edward later confirmed Magna Charta, promising no new taxes without consent of his full Parliament.",
+   "steps": 3,
+   "seconds": 4.9
   },
   "en-trafalgar": {
-   "answer": "en:237:2 | page 213 | Lord Nelson met him off the Spanish coast and won the battle of Trafalgar in October, 1805.\nen:238:2 | page 214 | Nelson was killed; invasion plans ended; he died happily hearing of England's triumph in his Victory's cabin.",
-   "steps": 2,
-   "seconds": 2.9
+   "answer": "en:237:2 | page 213 | After a long chase Lord Nelson met him off the Spanish coast and won the battle of Trafalgar in October, 1805.\nen:238:1 | page 214 | Nelson's signal \"England expects...\" flew from the Victory; nearly whole fleets destroyed; Nelson killed, invasion plan ended.\nen:238:2 | page 214 | The Victory is still moored at Portsmouth; in its little dark cabin Nelson died, happy hearing of England's triumph.",
+   "steps": 3,
+   "seconds": 4.3
   },
   "en-ghent": {
-   "answer": "NOTHING FOUND | searched \"Treaty of Ghent peace\" and \"Gent 1814 America war peace\"\n\nThe book's closest passages mention other treaties only:\nen:209:14 | page 185 | A prospect that looked like ending in a Treaty of Peace of great glory for Great Britain.\nen:225:4 | page 201 | By the Treaty of 1783 England acknowledged the Independence of America, giving back Florida and Minorca.",
-   "steps": 5,
-   "seconds": 6.4
+   "answer": "The book does not mention the Treaty of Ghent by name; the closest passages concern the peace of 1814 and the American war.\n\nen:209:14 | page 185 | A treaty of peace that \"looked like ending in great glory for Great Britain.\"\nen:225:4 | page 201 | By the Treaty of 1783 Britain acknowledged America's Independence, restoring Florida and Minorca to Spain.",
+   "steps": 3,
+   "seconds": 3.8
   },
   "fr-vercingetorix": {
-   "answer": "fr:12:2 | page 4 | The Gaulois chose as general a young man of Auvergne, Vercingétorix. | \"The Gauls chose for their general a young man from Auvergne, Vercingetorix.\"\nfr:13:1 | page 5 | Caption: Vercingétorix encourages the Gauls to fight the Romans and drive them out of Gaul. | \"Vercingetorix urges the Gauls to fight the Romans and to chase them from Gaul.\"\nfr:18:4 | page 10 | As chief of the Gauls he defended his country bravely but was defeated at Alesia. | \"Vercingetorix, the chief of the Gauls, defended his country with courage, but he was defeated at Alesia.\"\nfr:14:4 | page 6 | Too proud to beg Caesar for his life, he looked him in the face silently. | \"But Vercingetorix was too proud to beg Caesar; he looked him straight in the face and said not a word.\"\nfr:14:5 | page 6 | Imprisoned years in a lightless cellar at Rome, he was sad, and Caesar had him killed. | \"At last Caesar caused him to be put to death.\"",
+   "answer": "fr:12:1 | page 4 | Gaul was attacked by the Romans of Italy, commanded by the great general Jules César. | \"One day Gaul was attacked by a people who lived in Italy... It was commanded by a great general, Jules César.\"\nfr:12:2 | page 4 | The Gauls chose as general a young man of Auvergne, Vercingétorix. | \"The Gauls chose for general a young man of Auvergne, Vercingétorix.\"\nfr:13:1 | page 5 | Vercingétorix urges the Gauls to fight the Romans and drive them out of Gaul. | \"Vercingétorix encourages the Gauls to combat the Romans and to chase them from Gaul.\"\nfr:14:1 | page 6 | Rather than let his people starve, he surrendered to César and went alone to the Roman camp. | \"Vercingétorix would not let them die of hunger. He preferred to surrender to César.\"\nfr:14:4 | page 6 | Too proud to beg César for his life, he looked him straight in the face and said nothing. | \"But Vercingétorix was too proud to beg César. He looked him well in the face and said not a word.\"\nfr:18:4 | page 10 | The book's verdict: chief of the Gauls, he defended his country bravely but was defeated at Alesia. | \"Vercingétorix, the chief of the Gauls, defended his country with courage, but he was defeated at Alesia.\"\nfr:18:7 | page 10 | Children are asked to say how Vercingétorix was loved, while looking at the engraving. | \"Say how Vercingétorix was loved.\"",
+   "steps": 3,
+   "seconds": 6.2
+  },
+  "fr-bastille": {
+   "answer": "fr:139:5 | page 131 | To frighten the deputies the king gathered troops at Versailles; Parisians revolted and attacked the Bastille. | \"To frighten the deputies, the king assembled troops at Versailles. Then the Parisians rose in revolt. On 14 July 1789 they attacked the castle of the Bastille.\"\nfr:139:3 | page 131 | Caption of an image: Parisians entering the Bastille, 14 July 1789. | \"The Parisians enter the Bastille (14 July 1789).\"\nfr:139:2 | page 131 | Section heading \"La prise de la Bastille,\" tied to the Third Estate's wish to end injustices. | \"3. The taking of the Bastille. — The deputies of the third estate wished to do away with all injustices.\"\nfr:140:3 | page 132 | In memory of that event, 14 July became France's national holiday. | \"In memory of this event, 14 July is the day of our national festival.\"",
+   "steps": 2,
+   "seconds": 4.4
+  },
+  "fr-henri-iv": {
+   "answer": "fr:110:4 | page 102 | Henry IV hoped peace would end peasants' misery and better feed them; he stated his Sunday wish. | \"I want the peasants to put the hen in the pot every Sunday.\"\nfr:130:2 | page 122 | The book recalls Henry IV's wish, noting very few peasants could afford it. | \"King Henry IV wanted each peasant to be able to put the hen in the pot on Sunday; but very few had the means.\"",
+   "steps": 2,
+   "seconds": 2.7
+  },
+  "fr-montcalm": {
+   "answer": "NOTHING FOUND — searched: \"Montcalm perte du Canada Québec\" and \"Montcalm Wolfe Canada guerre sept ans\"",
+   "steps": 3,
+   "seconds": 3
+  },
+  "de-prague": {
+   "answer": "de:52:5 | page 43 | On 23 May 1618 the officials, including secretary Fabricius, were thrown from the windows into the moat; they survived and fled. | \"After a brief exchange of words their secretary Fabricius went down through the windows into the castle moat (23 May 1618); contrary to expectation the threatened men kept their lives and saved themselves by flight.\"\nde:52:5 | page 43 | Count Matthias von Thurn, \"the leader of the Prague Defenestration,\" headed the rebels' new army under a council of 30 Directors. | \"At whose head stood Count Matthias von Thurn, the leader of the Prague defenestration.\"\nde:52:3 | page 43 | The book calls Bohemia the starting point of the great religious war; in 1618 Bohemia again broke away from Emperor Matthias. | \"The impulse to the great religious struggle... came from Bohemia... in the same year in which he achieved this (1618), however, Bohemia again fell away.\"",
    "steps": 3,
    "seconds": 5.3
   },
-  "fr-bastille": {
-   "answer": "fr:139:5 | page 131 | The king gathered troops at Versailles to frighten the deputies; Parisians then revolted and attacked the Bastille. | \"To frighten the deputies the king gathered troops at Versailles. Then the Parisians rose in revolt. On 14 July 1789 they attacked the Bastille castle.\"\nfr:139:3 | page 131 | Caption of an image showing the Parisians entering the Bastille on 14 July 1789. | \"The Parisians enter the Bastille (14 July 1789).\"\nfr:139:2 | page 131 | Section heading \"La prise de la Bastille,\" tied to the Third Estate deputies' wish to end injustices. | \"3. The taking of the Bastille. — The deputies of the third estate wanted to do away with all injustices.\"\nfr:140:3 | page 132 | In memory of the event, 14 July is France's national holiday. | \"In memory of this event, 14 July is the day of our national holiday.\"\nfr:142:4 | page 134 | Lesson question asking why 14 July is the national holiday. | \"Why is 14 July the day of the national festival?\"",
-   "steps": 2,
-   "seconds": 4.5
-  },
-  "fr-henri-iv": {
-   "answer": "fr:130:2 | page 122 | Henry IV wanted every peasant to be able to put chicken in the pot on Sunday; few could afford it. | \"King Henri Quatre wanted each peasant to be able to put the poule au pot on Sunday; but very few had the means.\"\nfr:110:4 | page 102 | He hoped peace would end misery and better feed peasants, saying he wanted them to eat chicken every Sunday. | \"I want the peasants to put the poule au pot every Sunday.\"",
-   "steps": 2,
-   "seconds": 3
-  },
-  "fr-montcalm": {
-   "answer": "NOTHING FOUND — searched: \"Montcalm perte du Canada Québec\" and \"Montcalm Wolfe Canada Nouvelle-France\"",
-   "steps": 3,
-   "seconds": 2.8
-  },
-  "de-prague": {
-   "answer": "de:52:5 | page 43 | On 23 May 1618 the vice-regents and secretary Fabricius were thrown from the window into the moat; all survived and escaped. | \"After a brief exchange, their secretary Fabricius was thrown through the windows down into the castle moat (23 May) 1618; contrary to expectation, however, the threatened men kept their lives and saved themselves by flight.\"\nde:52:5 | page 43 | Count Matthias von Thurn, described as the leader of the Prague Defenestration, then headed the rebel army, and rule of Bohemia passed to 30 directors. | \"The rebels now entrusted the government of Bohemia to 30 directors and equipped an army at whose head stood Count Matthias von Thurn, the leader of the Prague window-defenestration.\"",
-   "steps": 2,
-   "seconds": 3.9
-  },
   "de-rossbach": {
-   "answer": "de:100:4 | page 91 | French and Imperial troops nearly threefold superior were routed by Seidlitz's cavalry charge, losing camp, baggage and prisoners. | \"The French... believed they could surround and capture the 'Marquis of Brandenburg'; then Frederick opened the battle with a brilliant attack by his cavalry general Seidlitz.\"\nde:100:5 | page 91 | Though his easiest victory, none made Frederick so popular in Germany; he appeared as a national hero avenging long-endured insolence. | \"Although this was the lightest of Frederick's victories, none made him so popular in Germany as Rossbach: through it Frederick appeared as a national hero.\"",
+   "answer": "de:100:4 | page 91 | French and Imperial troops nearly threefold superior were routed by Seidlitz's cavalry charge, losing camp, baggage and prisoners. | \"The French... believed they could surround and capture the 'Marquis of Brandenburg'; then Frederick unexpectedly opened the battle with a brilliant attack by his cavalry general Seidlitz.\"\nde:100:5 | page 91 | Though his easiest victory, none made him so popular in Germany; he appeared as a national hero avenging long-endured insolence. | \"Although this was the lightest of Frederick's victories, none made him so popular in Germany as that of Rossbach.\"\nde:101:1 | page 92 | Pitt, impressed by Rossbach, secured an English subsidy treaty with Prussia and rejection of the Convention of Zeven. | \"In England William Pitt the Elder, under the impression of the battle of Rossbach, brought it about that a subsidy treaty was concluded with Prussia.\"",
+   "steps": 3,
+   "seconds": 5.1
+  },
+  "de-robespierre": {
+   "answer": "de:136:14 | page 127 | After destroying the \"Dantonists\" Robespierre ruled more absolutely than ever; his \"Etre supreme\" festival made him ridiculous and disappointed the people. | \"Nach dem Sturze der Gemäßigten oder 'Dantonisten' herrschte Robespierre unbeschränkter als je.\"\n\nde:136:15 | page 127 | He instead heightened the Terror with a law letting judges condemn on conscience alone; fear then united all factions against him, and he grew darker and more suspicious. | \"Jetzt vereinigte die Furcht für das eigene Leben Angehörige aller Parteien gegen Robespierre, St.-Just und Couthon, die wie Triumvirn Frankreich beherrschten.\"\n\nde:135:1 | page 126 | Names Robespierre (an advocate from Arras) as the soul of the Terror that sent thousands to the guillotine. | \"Die Seele dieser Schreckensherrschaft war Maximilian Robespierre (ein Advokat aus Arras).\"",
    "steps": 3,
    "seconds": 4.7
   },
-  "de-robespierre": {
-   "answer": "de:136:15 | page 127 | Fear of death united all factions against Robespierre, St.-Just and Couthon, who ruled France like triumvirs. | \"Now fear for their own lives united members of all parties against Robespierre, St.-Just and Couthon, who governed France like triumvirs.\"\nde:137:2 | page 128 | The Convention outlawed them; Henriot and the conspirators were judged and guillotined amid popular rejoicing. | \"He drew the citizen guard and population to his side, declared Henriot and the conspirouts outlaws.\"\nde:137:2 | page 128 | Robespierre's head fell 27 July 1794 under minutes of cheering; with him ended the Terror. | \"Amid minute-long jubilee and handclapping of the people's oppression, Robespierre's head fell (27 July 1794).\"\nde:137:2 | page 128 | Afterwards the Convention curbed the committees, recalled the Girondists, and repealed the bloodiest laws. | \"The Convention limited the power of the committees, recalled the expelled and fleeing Girondists, repealed the most terrible blood-laws.\"",
-   "steps": 3,
-   "seconds": 5.3
-  },
   "de-riel": {
-   "answer": "NOTHING FOUND — searched \"Louis Riel Kanada Métis\" and \"Riel Aufstand Hudson Bay Kanada\". The book mentions Canada only in the colonial struggle between France and England (de:115:7 | page 106), not Louis Riel.",
+   "answer": "NOTHING FOUND — searched \"Louis Riel Kanada Métis\" and \"Riel Manitoba Aufstand Kanada\". The book mentions only French colonial Canada (de:115:7, page 106), not Louis Riel.",
    "steps": 3,
-   "seconds": 3.6
+   "seconds": 3.1
   },
   "us-lincoln": {
-   "answer": "us:442:4 | page 378 | The saddest event of the war was the assassination of Abraham Lincoln.\nus:442:5 | page 378 | Actor John Wilkes Booth shot Lincoln in his box at Ford's Theater; the President died next morning.",
+   "answer": "us:442:4 | page 378 | The saddest event of the war was the assassination of Abraham Lincoln.\nus:442:5 | page 378 | Booth fired the fatal shot in Ford's Theater box; Lincoln died next morning; Booth shot hiding in Virginia.\nus:442:6 | page 378 | It seemed that a father had fallen; even Southern leaders denounced the assassination.",
    "steps": 2,
-   "seconds": 2.2
+   "seconds": 2.4
   },
   "us-columbus": {
-   "answer": "us:33:6 | page 9 | After solemn religious services, Columbus left the port of Palos with three small vessels and about one hundred sailors, August 3, 1492.\nus:33:5 | page 9 | Queen Isabella aided Columbus, providing more than half the money and compelling Palos to furnish two vessels.\nus:31:3 | page 7 | Toscanelli's map placed Japan only 2500 miles west of the Canaries; this mistake made the voyage seem possible.\nus:34:3 | page 10 | On October 12th shores came into view — to them only an island of the East Indies; his dream more than came true.\nus:35:2 | page 11 | Picture caption: Columbus claiming possession by planting the flag of Spain on the island of San Salvador.",
+   "answer": "us:33:6 | page 9 | After solemn religious services, Columbus left Palos with three small vessels and about one hundred sailors, August 3, 1492.\nus:33:5 | page 9 | Queen Isabella provided more than half the money and compelled Palos to furnish him two vessels.\nus:31:3 | page 7 | Toscanelli's map placed Japan only 2,500 miles west of the Canaries, a mistake that made the voyage seem possible.\nus:34:5 | page 10 | Crew's insubordination; course changed southwest October 7; landed in the Bahamas, October.\nus:35:2 | page 11 | Engraving after Vanderlyn: \"Columbus Claiming Possession by Planting the Flag of Spain on the Island of San Salvador.\"",
    "steps": 3,
    "seconds": 4.4
   },
   "us-telephone": {
-   "answer": "us:510:3 | page 438 | The telephone was exhibited at the Centennial (1876) and rapidly came into use, joining homes and business.\nus:570:4 | page 494 | The wireless telephone was put into practical use on a moving train in 1914, long-distance the following year.\nus:543:3 | page 467 | The wireless telephone is coming into use and promises much for the future.",
+   "answer": "us:510:2 | page 438 | The telephone was exhibited at the Centennial (1876) and rapidly came into use, joining homes and businesses.\nus:543:3 | page 467 | The wireless telephone was just coming into use and \"promises much for the future.\"\nus:570:4 | page 494 | The wireless telephone was put into practical use on a moving train in 1914, and in long-distance work the next year.",
    "steps": 2,
-   "seconds": 2.5
+   "seconds": 2.7
   },
   "us-clontarf": {
-   "answer": "NOTHING FOUND (searched: \"Clontarf battle Brian Boru\", \"Irish Danes battle 1014\")",
+   "answer": "NOTHING FOUND (searched: \"battle of Clontarf\" and \"Brian Boru Ireland Vikings\")",
    "steps": 3,
-   "seconds": 4.3
+   "seconds": 2.9
   },
   "ca-riel": {
-   "answer": "ca:222:4 | page 218 | Leader of the French half-breed party, the Métis; son of a white father and an Indian mother.\nca:238:2 | page 234 | His very presence was said to provoke rebellion in Saskatchewan.\nca:239:2 | page 235 | After his overthrow at Fort Garry, he again raised the standard of revolt at Batoche.\nca:243:2 | page 239 | Discontented half-breeds moved west to the Saskatchewan and again arose in rebellion under Riel.\nca:241:3 | page 237 | Tried at Regina, found guilty of treason and sentenced to be hanged.",
+   "answer": "ca:222:4 | page 218 | Leader of the French half-breed party, the Métis; son of a white father; led discontent over Canadian surveyers taking native lands.\nca:223:3 | page 219 | Riel and his followers seized Fort Garry, set up a \"Provisional Government,\" and stopped Governor McDougall at the boundary line.\nca:225:4 | page 221 | His half-breed rising against the purchase of Rupert's Land was \"but a momentary check\" to Dominion expansion.\nca:243:2 | page 239 | After the Red River Rebellion, discontented half-breeds moved west to the Saskatchewan and again rose in rebellion under Riel.",
    "steps": 3,
-   "seconds": 3.9
+   "seconds": 4.2
   },
   "ca-acadians": {
-   "answer": "ca:92:4 | page 88 | After Beausejour fell, British resolved Acadians had sympathized with France; demanded unconditional oath, else removal.\nca:92:5 | page 88 | Practically all declined the oath; deportation began at once, delayed only by difficulty securing ships.\nca:93:1 | page 89 | About six thousand exiles embarked, families kept together, scattered from Massachusetts to Georgia.",
+   "answer": "ca:92:4 | page 88 | After Beausejour fell, British demanded unconditional oath; on refusal, removal from the country was decided.\nca:93:1 | page 89 | About six thousand exiles embarked, families kept together, scattered from Massachusetts to Georgia.\nca:87:5 | page 83 | In 1745 some Acadians stayed neutral, others aided the French; Louisburg's return showed a necessity.\nca:81:4 | page 77 | Ten years were needed to make Acadians British subjects; they took the oath with conditions.",
    "steps": 3,
-   "seconds": 3.5
+   "seconds": 4.4
   },
   "ca-confederation": {
-   "answer": "ca:214:2 | page 210 | Thirty-three delegates met at the Quebec conference; of French, English, Scotch and Irish descent, chaired by Étienne Paschal Taché.\nca:215:3 | page 211 | Names no other Canadian figures more worthy of memory than the \"Fathers of Confederation,\" who united British North America.",
-   "steps": 2,
-   "seconds": 2.4
+   "answer": "ca:214:2 | page 210 | Thirty-three delegates of four provinces met at the Quebec conference; of French, English, Scotch and Irish descent, chaired by Étienne Paschal Taché.\nca:215:3 | page 211 | Names no more worthy of honour in Canadian memory than the \"Fathers of Confederation\"; P.E.I. sent Gray and Coles, Newfoundland sent Carter.\nca:214:1 | page 210 | Delegates including Cartier were sent to Charlottetown; the grander scheme of confederation led to a second conference at Quebec.",
+   "steps": 3,
+   "seconds": 3.5
   },
   "ca-joan": {
    "answer": "NOTHING FOUND — searched \"Joan of Arc\" and \"Maid of Orleans France Hundred Years War\"",
    "steps": 3,
-   "seconds": 3
+   "seconds": 2.8
   },
   "qc-dollard": {
-   "answer": "qc:80:5 | page 68 | Dollard, a young Frenchman, found 16 brave companions to halt the Iroquois at Roche-Percée near Montreal (1660); they made their testaments and swore fidelity unto death. | \"Dollard des Ormeaux, a young Frenchman of ardent and magnanimous spirit, found sixteen brave companions who wished to go with him to stop the Iroquois encamped at Roche-Percée, near Montreal (1660).\"\nqc:78:3 | page 66 | Dollard and sixteen companions saved the threatened colony in 1660 by fighting to the death at the Long-Sault. | \"Dollard and sixteen companions, as brave as himself, saved the threatened colony (1660), by fighting at the Long-Sault until death.\"",
+   "answer": "qc:78:3 | page 66 | Dollard and sixteen brave companions saved the threatened colony in 1660, fighting at the Long-Sault until death. | \"Dollard and sixteen companions, as brave as himself, saved the threatened colony (1660), by fighting at the Long-Sault until death.\"\nqc:80:5 | page 68 | A young Frenchman of ardent soul, he found sixteen brave men to halt the Iroquois at Roche-Percée near Montreal (1660). | \"Dollard des Ormeaux, a young Frenchman of ardent and magnanimous soul, found sixteen brave companions who wished to go with him to stop the Iroquois encamped at Roche-Percée, near Montreal (1660).\"\nqc:80:5 | page 68 | The night before leaving they confessed, communed, made their wills, and swore fidelity until death; they departed April 19. | \"The eve of departure, all confessed, took communion, made their testaments, and swore fidelity to death; the next day (April 19) these generous defenders of the colony set out.\"",
    "steps": 2,
-   "seconds": 3.4
+   "seconds": 4.8
   },
   "qc-acadians": {
-   "answer": "qc:158:4 | page 146 | Drums and bells announced the fateful day; 6,000 Acadians of every rank, age and condition were thrown onto ships. | \"Drum rolls and the ringing of bells announced the fateful day, and 6,000 Acadians of every rank, age and condition were thrown onto ships to be scattered through the most remote parts of New England and even the British islands.\"\nqc:153:4 | page 141 | 6,000 Acadians packed onto ships were brutally deported to the United States and even England. | \"6,000 Acadians, piled onto vessels, were brutally deported to the United States and even to England.\"\nqc:153:3 | page 141 | Monckton stained his victory at forts Gaspereaux and Beauséjour with a dreadful treachery against the Acadians at Grand-Pré. | \"Monckton sullied his victory at the forts of Gaspereaux and Beauséjour by a dreadful treachery against the Acadians at Grand-Pré.\"\nqc:298:6 | page 284 | Nova Scotia was ceded to England at Utrecht (1713); disputed borders led to hostilities ending in the exile of 7,000 Acadians (1755). | \"The ill-defined limits of the peninsula raised between settlers of the French and English races hostilities which ended with the exile of 7,000 Acadians (1755).\"",
+   "answer": "qc:158:4 | page 146 | Drums and bells announced the fateful day; 6,000 Acadians of every rank, age and condition were thrown onto ships | \"Drums and bells announced the fateful day, and 6,000 Acadians of every rank, age and condition were thrown onto ships\"\nqc:153:4 | page 141 | 6,000 Acadians crammed onto vessels were brutally deported to the United States and even to England | \"6,000 Acadians, crammed onto ships, were brutally deported to the United States and even to England.\"\nqc:153:3 | page 141 | Monckton stained his victory at Gaspereaux and Beauséjour with a dreadful treachery against the Acadians at Grand-Pré | \"Monckton stained his victory at the forts Gaspereaux and Beauséjour by a dreadful treachery against the Acadians at Grand-Pré.\"\nqc:298:6 | page 284 | Border disputes in Nova Scotia (ceded 1713) ended in the exile of 7,000 Acadians in 1755 | \"Hostilities between French and English settlers ended with the exile of 7,000 Acadians (1755).\"",
    "steps": 3,
-   "seconds": 5.1
+   "seconds": 4.9
   },
   "qc-montreal": {
-   "answer": "qc:69:4 | page 57 | The small Montreal colony reached Hochelaga on 18 May 1642, accompanied by M. de Montmagny and Father Vimont. | \"The little colony of Montreal went to Hochelaga in the spring of 1642 (18 May).\"\nqc:71:2 | page 59 | A flotilla carrying M. de Maisonneuve and all his colonists left Quebec for Montreal; M. Puiseaux, Mme de la Peltrie and Father Vimont joined. | \"As soon as navigation allowed, a little flotilla carrying M. de Maisonneuve and all his colonists left Quebec for Montreal.\"\nqc:77:6 | page 65 | To defend Ville-Marie against Iroquois raids, M. de Maisonneuve went to France and returned with 100 men in 1653. | \"To get help to defend Ville-Marie against Iroquois incursions, M. de Maisonneuve went to France and came back with 100 sturdy, brave men (1653).\"",
-   "steps": 2,
-   "seconds": 4
+   "answer": "qc:69:3 | page 57 | Company founded in France (1640) by La Dauversière, Fancamp, Olier; Maisonneuve named governor of the new settlement. | \"The Company of Montreal... had as its purpose to found a colony at Hochelaga; M. Paul de Chomedey, sieur de Maisonneuve, was named governor.\"\n\nqc:70:5 | page 58 | The Society of Notre-Dame of Montreal (1640) chose Maisonneuve, a Champagne gentleman, to lead the colonists. | \"The Company of Montreal found in M. Paul de Chomedey, sieur de Maisonneuve, a man worthy to be placed at the head of the colonists.\"\n\nqc:69:4 | page 57 | The small Montreal colony reached Hochelaga on 18 May 1642; the island and colony were consecrated to Mary. | \"The little colony of Montreal went to Hochelaga in the spring of 1642 (May 18)... the island and the colony were consecrated to Mary.\"",
+   "steps": 3,
+   "seconds": 4.4
   },
   "qc-alsace": {
-   "answer": "NOTHING FOUND — searched \"Alsace Lorraine 1871\" and \"Alsace Lorraine France Prusse guerre\"",
+   "answer": "NOTHING FOUND — searched \"Alsace Lorraine 1871 Prusse France\" and \"Alsace Lorraine guerre 1870 Napoléon III\".",
    "steps": 3,
-   "seconds": 3
+   "seconds": 3.1
   },
   "mx-hidalgo": {
-   "answer": "mx:91:3 | page 87 | Conspiracy discovered mid-September 1810; Hidalgo and Allende gave the cry of insurrection on 16 September 1810. | \"These decided to give the cry of insurrection on the 16th of September of 1810.\"\nmx:79:4 | page 75 | Josefa Ortiz sent word to Allende, who had gone to Dolores to join Hidalgo; Aldama arrived the night of the 15th. | \"Doña Josefa Ortiz... managed to send a warning to don Ignacio Allende, who, very anxious, had gone to meet Hidalgo at Dolores.\"\nmx:91:2 | page 87 | The Querétaro conspiracy included officers Allende and Aldama with the cura de Dolores, Miguel Hidalgo, a man of resolution and wit. | \"The most important was that of Querétaro... in which were confederated several officers such as Allende and Aldama, with the cura de Dolores, don Miguel Hidalgo.\"\nmx:76:3 | page 72 | Describes Hidalgo in 1810: nearly sixty, medium stature, white-haired, grandson of Spaniards, educated at Valladolid (now Morelia). | \"The cura of the town of Dolores, in the province of Guanajuato, don Miguel Hidalgo, was in 1810 a man of near sixty years.\"\nmx:78:5 | page 74 | Thanks to doña Josefa Ortiz, Aldama, Allende and the Cura de Dolores learned everything on the night of the 15th. | \"Thanks to the resolve of the illustrious doña Josefa Ortiz, Aldama, Allende and the Cura de Dolores had news of everything on the night of the 15th.\"",
-   "steps": 3,
-   "seconds": 5.8
+   "answer": "mx:91:2 | page 87 | Hidalgo, cura de Dolores, joined the Querétaro conspiracy with officers Allende and Aldama; he had great prestige among the indigenous population. | \"…la más importante fué la de Querétaro… en la que estaban conjurados varios oficiales como Allende y Aldama, con el cura de Dolores, don Miguel Hidalgo, hombre lleno de resolución e ingenio.\"\nmx:91:3 | page 87 | The plot was discovered in mid-September 1810; warned by Josefa Ortiz, Hidalgo and Allende decided to raise the cry of insurrection on September 16. | \"La conspiración fué descubierta a mediados de septiembre de 1810… Estos decidieron dar el grito… el 16 de septiembre de 1810.\"\nmx:144:7 | page 140 | Chapter section titled \"El grito de Dolores; la lucha, los triunfos; la derrota y la muerte de…\" (Hidalgo). | \"The cry of Dolores; the struggle, the victories; the defeat and the death of…\"\nmx:76:3 | page 72 | Description of Hidalgo in 1810: about sixty years old, medium stature, white-haired, grandson of Spaniards, educated at Valladolid (now Morelia). | \"El cura del pueblo de Dolores, en la provincia de Guanajuato, don Miguel Hidalgo, era en 1810, un hombre de cerca de sesenta años…\"",
+   "steps": 2,
+   "seconds": 4.5
   },
   "mx-maximilian": {
-   "answer": "mx:140:1 | page 136 | Maximiliano shut himself in Querétaro with Miramón, Mejía and Castillo; after Escobedo took the city, the republicans shot him a month later under a law that had already sentenced him to death. | \"Querétaro was surrendered and taken by the republicans, who a month later fusilladed Maximiliano, by virtue of a law that beforehand had sentenced him to death; he perished with his faithful companions Generals Miramón and Mejía.\"\n\nmx:137:5 | page 133 | Victor Hugo, Garibaldi and even Miramón's wife begged mercy for him, but Juárez held to the law, and Maximiliano died. | \"Juárez was justice; the law condemned the emperor and Maximiliano died; that blood spared the blood of many.\"\n\nmx:140:2 | page 136 | His wife Carlota went mad at the Vatican just as Maximiliano was executed; then Mexico City fell to Díaz and the Republic was restored. | \"Carlota was growing mad in the Vatican... Maximiliano had just been executed when, after a long siege, Mexico surrendered to General Díaz; the Republic was restored.\"",
+   "answer": "mx:140:1 | page 136 | Maximiliano shut himself in Querétaro with Miramón, Mejía, Castillo; Puebla taken by Porfirio Díaz (April 2, 1867); Querétaro fell in May, and a month later republicans shot him under a law sentencing him beforehand. | \"Querétaro was handed over and taken by the republicans, who a month later fusilladed Maximiliano by virtue of a law that beforehand condemned him to death; he perished with his faithful companions Generals Miramón and Mejía.\"\n\nmx:137:5 | page 133 | Victor Hugo, Garibaldi and many Mexicans begged mercy for him, but Juárez held to the law, which condemned the emperor; the book claims his blood spared many others'. | \"Juárez was justice, the law condemned the emperor, and Maximiliano died; that blood saved the lives of many.\"\n\nmx:138:3 | page 134 | He was executed at Querétaro, and the book calls him the second emperor killed by the Republic. | \"He was executed in Querétaro; he was the second emperor killed by the Republic.\"\n\nmx:136:6 | page 132 | The fall of Querétaro, the capture, trial and death sentence of Maximiliano moved the whole world, and friendly governments pleaded. | \"When the taking of Querétaro came, the capture of Emperor Maximiliano, his trial and his sentence of death, the whole world was moved; the friendly governments asked.\"",
    "steps": 3,
-   "seconds": 5.2
+   "seconds": 5.7
   },
   "mx-juarez": {
-   "answer": "mx:129:2 | page 125 | After Comonfort's coup, Juárez, head of the Court of Justice, took power and moved his government to Veracruz. | The coup of Comonfort left power in the hands of Don Benito Juárez, president of the Court of Justice, designated by the Constitution.\n\nmx:131:3 | page 127 | Caption calling Juárez author of the first Reform law and defender of the Republic during the French intervention. | He was the author of the first law of Reform; as president he issued the Reform laws in Veracruz and held office throughout the French intervention.\n\nmx:129:2 | page 125 | In Veracruz Juárez issued the Reform laws: freedom of worship, Church-State separation, suppression of convents, nationalized church property. | In that port Juárez published the laws of Reform, decreeing liberty of worship and the separation of Church and State.\n\nmx:131:4 | page 127 | In 1861 constitutional government was restored and the electorate made Juárez president, \"the author of the Reform.\" | The electing people rewarded the author of the Reform with the presidency of the Republic.\n\nmx:141:3 | page 137 | Juárez died in July 1872, after which Lerdo de Tejada took over the government. | Once Mr. Juárez died in July of 1872, Mr. Lerdo de Tejada entered to govern the Nation.",
+   "answer": "mx:129:2 | page 125 | After Comonfort's coup, Juárez, as head of the Court of Justice, took power and issued the Laws of Reform in Veracruz. | The coup and Comonfort's departure left power in the hands of Don Benito Juárez, president of the Court of Justice, designated by the Constitution.\n\nmx:131:3 | page 127 | Caption: Juárez authored the first Reform law, issued the Laws of Reform, and held office through the French intervention. | He was the author of the first law of Reform, prior to the constitution; as president he issued the Laws of Reform at Veracruz.\n\nmx:131:4 | page 127 | In 1861 constitutional government was restored and the electors rewarded \"the author of the Reform\" with the presidency. | The people, voting, rewarded the author of the Reform with the presidency, the first magistracy of the Republic.\n\nmx:141:2 | page 137 | Juárez served four years as first president of the restored Republic; civil wars resumed, now among liberals. | President Juárez served four years, the first of the restored Republic, and civil wars began again, now between liberals.\n\nmx:141:3 | page 137 | Juárez died in July 1872; Lerdo de Tejada succeeded him, and the Reform laws entered the Constitution. | On the death of Mr. Juárez in July 1872, Mr. Lerdo de Tejada came to govern the Nation.",
    "steps": 2,
    "seconds": 4.6
   },
   "mx-waterloo": {
-   "answer": "NOTHING FOUND — searched \"Waterloo batalla Napoleón\" and \"Waterloo 1815 Santa Elena cautiverio Napoleón\". The book mentions Napoleon only as a victorious general who made himself emperor (mx:73:3, page 69) and as a model Iturbide tried to imitate (mx:100:3, page 96), but never names Waterloo.",
+   "answer": "NOTHING FOUND — searched \"Waterloo batalla Napoleón\" and \"Waterloo Wellington cien días\". The book mentions Napoleon's victories and his becoming emperor (mx:73:3, page 69), but never Waterloo.",
+   "steps": 3,
+   "seconds": 3
+  },
+  "in-black-hole": {
+   "answer": "in:206:4 | page 190 | After taking Calcutta, a general of Siraj-ud-Daulah shut 146 English prisoners in an unventilated room; 123 died that night.\nin:271:2 | page 255 | Lists \"The Massacre of Black Hole\" among events following Sirajuddaula's succession and before Plassey.",
+   "steps": 2,
+   "seconds": 2.5
+  },
+  "in-akbar": {
+   "answer": "in:139:1 | page 125 | Akbar promulgated the Iláhí religion, \"a sort of Sun-worship\"; he was himself a strict monotheist.\nin:139:1 | page 125 | He considered the Sun the most glorious image of the Almighty Being in this world.\nin:143:6 | page 129 | Dára, eldest son of Sháh Jahán, resembled Akbar and followed the Iláhí religion.",
    "steps": 3,
    "seconds": 3.5
   },
-  "in-black-hole": {
-   "answer": "in:206:4 | page 190 | Sirájuddaulá took Calcutta; a general confined 146 English prisoners in an unventilated room, and 123 died in one night.\nin:271:2 | page 255 | The chronology lists \"The Massacre of Black Hole\" under the year 1756, after Sirájuddaulá's succession.",
-   "steps": 2,
-   "seconds": 2.4
-  },
-  "in-akbar": {
-   "answer": "in:139:1 | page 125 | Akbar promulgated the Iláhí religion, \"a sort of Sun-worship\"; he was a strict monotheist who saw the Sun as God's glorious image.\nin:139:1 | page 125 | Men of all faiths—Jainas, Christians, Musalmans—had equal access to his meetings; a brother of Saint Xavier shared his respect.\nin:163:3 | page 149 | Akbar showed \"profound insight into human character\" and adopted a policy of toleration and conciliation between races and creeds.\nin:138:1 | page 124 | Chapter VIII treats \"Akbar's Character and Administration\" and \"Akbar's Policy.\"\nin:140:1 | page 126 | Under \"Akbar's System of Administration,\" he is shown as fond of wit and raillery, deeply moved by friends' deaths.",
-   "steps": 3,
-   "seconds": 4.4
-  },
   "in-sati": {
-   "answer": "in:231:4 | page 215 | Bentinck abolished the Sati rite, by which Hindu women used to burn themselves on their husbands' funeral pyres.",
+   "answer": "in:231:3 | page 215 | \"Bentinck abolished the Sati rite, by which Hindu women used to burn themselves on the funeral pyres of their husbands.\"\nin:231:1 | page 215 | Lord William Bentinck (1828–1835), a man of peaceful disposition, spent his time trying to improve the condition of the people.",
    "steps": 2,
-   "seconds": 2
+   "seconds": 2.3
   },
   "in-lincoln": {
-   "answer": "NOTHING FOUND — searched \"Abraham Lincoln United States\" and \"Lincoln American civil war slavery\".",
+   "answer": "NOTHING FOUND — searched \"Abraham Lincoln United States\" and \"Lincoln American civil war slavery\"",
    "steps": 3,
-   "seconds": 2.8
+   "seconds": 3
   },
   "ie-clontarf": {
-   "answer": "ie:135:5 | page 109 | Thursday evening Brian learned the Danes would fight next day, Good Friday; the good king was unwilling.\nie:136:1 | page 110 | At dawn Friday, 23rd April, the Irish marched in three divisions, the van being Dalcassians under Murrogh.\nie:142:1 | page 116 | A.d. 1014: a prince thrust his sword thrice through the Norseman Anrad, who gave him a mortal wound with a dagger.\nie:144:4 | page 118 | Clontarf, \"the last great struggle between Christianity and heathenism,\" dismayed all Norse homes; the Mai Saga tells it as a great defeat.\nie:145:6 | page 119 | After the battle and Brian's death, Malachi took the throne by general consent and reigned eight years.",
-   "steps": 3,
-   "seconds": 4.6
-  },
-  "ie-boyne": {
-   "answer": "ie:365:1 | page 339 | Chapter L is headed \"The Battle of the Boyne,\" dated A.D. 1689-1690, William and Mary.\nie:366:2 | page 340 | William landed at Carrickfergus June 14th, 1690, and joined Schomberg; half his army were foreigners.\nie:372:3 | page 346 | Sarsfield was at the Boyne in a subordinate command, and later cried: \"Change kings with us and we will fight you over again!\"\nie:373:1 | page 347 | James fled to Brest bearing news of his defeat; Schomberg's body was buried in St. Patrick's, Dublin.",
+   "answer": "ie:136:1 | page 110 | Brian, loath to fight on Good Friday, marched at dawn, April 23rd, in three divisions; Murrogh led the van.\nie:144:4 | page 118 | Calls Clontarf the last great struggle between Christianity and heathenism; Norse chronicles tell it as a great defeat.",
    "steps": 4,
-   "seconds": 5.5
-  },
-  "ie-patrick": {
-   "answer": "ie:93:2 | page 67 | Taken captive at sixteen about 403, sold as slave to Itilcho, herding sheep and swine on Slemish mountain for six years.\nie:95:3 | page 69 | Patrick announced his mission to chief Dicho, who with his whole family became Christians, the first Irish converted by St. Patrick.\nie:96:3 | page 70 | He sailed to the mouth of the Boyne and went on foot to Tara, converting a chief's household and taking Benen as companion.\nie:95:5 | page 69 | Pope Celestine had commissioned Palladius a year before Patrick's arrival; some writers dispute that Patrick received his commission from him.\nie:104:3 | page 78 | Of all Irish saints, St. Brigit and St. Columkille are most venerated after St. Patrick himself.\nie:118:1 | page 92 | Within three or four centuries of St. Patrick, Ireland became Europe's most learned country, the Island of saints and scholars.",
-   "steps": 3,
    "seconds": 4.5
   },
-  "ie-tea-party": {
-   "answer": "The book does not mention the Boston Tea Party; it covers only the American war's effect on Ireland.\n\nie:443:2 | page 417 | In 1775 began the war between England and her North American colonies, much influencing Ireland.\nie:445:1 | page 419 | Irish people generally sympathised with America, hoping the war might bring them free trade.\nie:447:1 | page 421 | American privateers swarmed English and Irish coasts, capturing British merchant vessels and doing immense damage.",
+  "ie-boyne": {
+   "answer": "ie:365:1 | page 339 | Chapter L is \"The Battle of the Boyne, A.D. 1689–1690—William and Mary\"; King William sent over the Duke of Schomberg.\nie:366:4 | page 340 | James fell back to the south bank of the Boyne, centre at Oldbridge three miles above Drogheda; William followed.\nie:372:3 | page 346 | Sarsfield held a subordinate command at the Boyne; he later cried, \"Change kings with us and we will fight you over again!\"\nie:374:3 | page 348 | An event on Saturday 9th August, A.D. 1690, a little more than a month after the battle of the Boyne.",
    "steps": 3,
-   "seconds": 3.8
+   "seconds": 4.1
+  },
+  "ie-patrick": {
+   "answer": "ie:93:2 | page 67 | Captured at sixteen about 403, sold to Milcho, herding sheep and swine on Slemish for six years.\nie:94:2 | page 68 | After six years he escaped home, then resolved to devote his life to converting the Irish.\nie:94:4 | page 68 | He dreamed of a letter, \"The Voice of the Irish,\" begging him to come among them.\nie:95:5 | page 69 | Pope Celestine had sent Palladius about a year before Patrick's arrival; some dispute Patrick's commission from him.\nie:96:3 | page 70 | Leaving Dichu, he journeyed to Tara, converting a chief's household; Benen became his constant companion.\nie:99:2 | page 73 | At Tara in white robes with mitre and crosier, he preached doctrine and silenced King Laegaire's druids.\nie:118:1 | page 92 | Within three or four centuries of St. Patrick, Ireland became Europe's most learned country.",
+   "steps": 3,
+   "seconds": 4.8
+  },
+  "ie-tea-party": {
+   "answer": "The book does not mention the Tea Party itself, only the American war it grew out of.\n\nie:443:2 | page 417 | In 1775 began the war between England and her North American colonies, which much influenced Ireland.\nie:445:1 | page 419 | Irish people generally sympathised with America, feeling their grievances were the same those Americans rose against.\nie:445:3 | page 419 | The war in America had gone steadily against the English, causing great consternation.\nie:447:1 | page 421 | American privateers swarmed on the English and Irish coasts, capturing British merchant vessels and doing immense damage.",
+   "steps": 2,
+   "seconds": 2.9
   }
  }
 }

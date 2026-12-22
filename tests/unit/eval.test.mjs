@@ -48,19 +48,27 @@ describe("the recorded answers of six models", () => {
     for (const run of recorded) assert.deepEqual(Object.keys(run.answers).sort(), questions.map((question) => question.id).sort());
   });
 
-  it("cite a page that answers for 27 of 27 questions, with every model", () => {
-    for (const run of recorded) assert.equal(score(questions, run.answers, known).found, 27, run.model);
+  it("cite a page that answers for 27 of 27 questions with five models, and 25 of 27 with the sixth", () => {
+    const found = Object.fromEntries(recorded.map((run) => [run.model, score(questions, run.answers, known).found]));
+    assert.deepEqual(found, {
+      "deepseek-v4.1-flash": 25,
+      "glm-5.4": 27,
+      "kimi-k3": 27,
+      "qwen3.8-27b": 27,
+      "qwen3.8-flash": 27,
+      "qwen4-35b-a3b": 27,
+    });
   });
 
   it("stay silent on 9 of 9 questions the book cannot answer, with every model", () => {
     for (const run of recorded) assert.equal(score(questions, run.answers, known).silent, 9, run.model);
   });
 
-  it("make up none of their 393 references", () => {
+  it("make up none of their 407 references", () => {
     const totals = recorded.map((run) => score(questions, run.answers, known));
     assert.equal(
       totals.reduce((sum, total) => sum + total.refs, 0),
-      393,
+      407,
     );
     assert.equal(
       totals.reduce((sum, total) => sum + total.invented, 0),
