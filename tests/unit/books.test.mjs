@@ -6,6 +6,7 @@ import { strips as stripsOf } from "../../core/quote.mjs";
 import { BookIndex, terms } from "../../core/search.mjs";
 import { passagesOf, printedNumber, textOf } from "../../core/passages.mjs";
 import { allowSearch, PAUSE_MS } from "../../core/allowance.mjs";
+import { findPassages } from "../../core/librarian.mjs";
 import { numberPages } from "../../scripts/library.mjs";
 
 const XML = `<DjVuXML><BODY><OBJECT data="x" width="1000" height="2000"><PARAM name="PAGE" value="book_0012.djvu"/><HIDDENTEXT><PAGECOLUMN><REGION>
@@ -222,5 +223,50 @@ describe("the librarian's two searches", () => {
       },
     };
     assert.equal(allowSearch(broken, 1), true);
+  });
+});
+
+describe("the librarian's search tool", () => {
+  const book = {
+    index: new BookIndex([
+      { ref: "fr:155:2", page: "155", text: "Les Anglais allaient être battus; mais voici qu'on entend une fusillade et une canonnade." },
+      { ref: "fr:120:1", page: "120", text: "La France perdit beaucoup de sa puissance dans cette guerre." },
+    ]),
+    about: { country: "France", year: 1913, title: "Histoire de France", languageName: "French" },
+  };
+  const tab = () => {
+    const kept = new Map();
+    return { getItem: (key) => kept.get(key) ?? null, setItem: (key, value) => kept.set(key, value) };
+  };
+
+  it("returns the passages with their ref and printed page, and asks for the answer", () => {
+    const result = findPassages(book, { words: "Anglais battus", attempt: 1 }, tab(), 1e6);
+    assert.equal(result.ok, true);
+    assert.deepEqual(
+      result.passages.map(({ ref, page }) => [ref, page]),
+      [["fr:155:2", "155"]],
+    );
+    assert.equal(result.book.language, "French");
+    assert.match(result.next, /write your answer/);
+  });
+
+  it("asks for a second search in the book's own language when the first finds nothing", () => {
+    const result = findPassages(book, { words: "English beaten", attempt: 1 }, tab(), 1e6);
+    assert.deepEqual(result.passages, []);
+    assert.match(result.next, /printed in French\. Search once more, as attempt 2/);
+  });
+
+  it("asks for NOTHING FOUND after a second search that finds nothing", () => {
+    const result = findPassages(book, { words: "submarine", attempt: 2 }, tab(), 1e6);
+    assert.match(result.next, /NOTHING FOUND/);
+  });
+
+  it("refuses a third search for the same question", () => {
+    const store = tab();
+    findPassages(book, { words: "Anglais", attempt: 1 }, store, 1e6);
+    findPassages(book, { words: "France", attempt: 2 }, store, 1e6 + 1000);
+    const third = findPassages(book, { words: "guerre", attempt: 2 }, store, 1e6 + 2000);
+    assert.equal(third.ok, false);
+    assert.match(third.reason, /used both searches/);
   });
 });
