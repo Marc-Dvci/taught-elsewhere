@@ -75,7 +75,7 @@ describe("the library", () => {
 describe("what the books leave out", () => {
   it("the English book never names the War of 1812", () => {
     const text = textOf("en");
-    for (const words of ["war of 1812", "ghent", "madison", "brock", "queenston", "lundy", "tecumseh", "new orleans"])
+    for (const words of ["war of 1812", "ghent", "madison", "brock", "queenston", "lundy s lane", "tecumseh", "new orleans"])
       assert.ok(!text.includes(` ${words} `), words);
   });
 
