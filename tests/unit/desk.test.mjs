@@ -260,6 +260,24 @@ describe("the class sheet", () => {
     assert.deepEqual(desk.sheet, before);
   });
 
+  it("ends a long extract at a whole sentence, and holds its translation to that length", () => {
+    const sentence = "The islands sent sugar to every port of the kingdom. ";
+    desk.lay("What did the islands send?", [{ ...found[0], text: sentence.repeat(12).trim() }]);
+    desk.startSheet();
+    const [{ ref, text }] = desk.sheet.extracts;
+    assert.equal(text, sentence.repeat(7).trim());
+    const write = (share) =>
+      desk.writeSheet({
+        title: "Sugar",
+        language: "Spanish",
+        intro: "Un libro viejo.",
+        questions: ["¿Quién habla?"],
+        translations: [{ ref, text: "a".repeat(Math.floor(text.length * share)) }],
+      }).ok;
+    assert.equal(write(1.36), false);
+    assert.equal(write(1.34), true);
+  });
+
   it("accepts a translation as long as a language needs", () => {
     desk.open("waterloo");
     const result = desk.writeSheet({

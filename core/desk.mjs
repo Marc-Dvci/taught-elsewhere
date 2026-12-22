@@ -2,7 +2,7 @@
 // it, a comparison, and the class sheet being prepared. Pure state, no page and no network.
 
 import { checkQuote } from "./quote.mjs";
-import { clip, tidy } from "./text.mjs";
+import { clip, clipSentences, tidy } from "./text.mjs";
 
 export const MAX_PASSAGES = 8;
 export const MAX_ROWS = 4;
@@ -164,7 +164,7 @@ export class Desk {
         ref: passage.ref,
         book: passage.book,
         page: passage.page,
-        text: passage.quote || clip(passage.text, 420),
+        text: passage.quote || clipSentences(passage.text, 420),
         translation: passage.translation,
       });
     }
@@ -225,7 +225,7 @@ export class Desk {
       const extract = this.sheet.extracts.find((entry) => entry.ref === ref);
       if (!extract || !text) continue;
       const [length, wanted] = [tidy(text).length, tidy(extract.text).length];
-      if (length > Math.max(wanted * 1.9, wanted + 40) || length < wanted * 0.45 - 10)
+      if (length > Math.max(wanted * 1.35, wanted + 40) || length < wanted * 0.45 - 10)
         return refuse(
           `The translation of ${ref} has ${length} characters for an extract of ${wanted}. Translate only the extract's own words, which begin "${clip(extract.text, 60)}". Nothing changed.`,
         );
@@ -262,7 +262,7 @@ export class Desk {
       ? this.sheet.extracts
       : this.leads().map((key) => {
           const passage = this.view.passages.find((entry) => entry.key === key);
-          return { ref: passage.ref, book: passage.book, text: passage.quote || clip(passage.text, 420) };
+          return { ref: passage.ref, book: passage.book, text: passage.quote || clipSentences(passage.text, 420) };
         });
     return {
       title,

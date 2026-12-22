@@ -5,6 +5,7 @@ import {
   asksForSheet,
   changesSheet,
   clip,
+  clipSentences,
   excerpt,
   fold,
   joinLines,
@@ -59,6 +60,18 @@ describe("sheetHistory", () => {
   it("carries open requests as they were, and nothing for a first one", () => {
     assert.deepEqual(sheetHistory(asked, false), asked);
     assert.deepEqual(sheetHistory([], true), []);
+  });
+});
+
+describe("clipSentences", () => {
+  const text =
+    "Mr. Pitt tried to end the cruel trade. The Whigs ended it in 1833. Their prosperity then declined in every island of the group.";
+  it("keeps the whole sentences that fit", () => {
+    assert.equal(clipSentences(text, 80), "Mr. Pitt tried to end the cruel trade. The Whigs ended it in 1833.");
+    assert.equal(clipSentences(text, 500), text);
+  });
+  it("clips a sentence that does not end in time, and never stops after a title", () => {
+    assert.equal(clipSentences(text, 20), "Mr. Pitt tried to\u2026");
   });
 });
 

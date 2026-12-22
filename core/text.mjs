@@ -138,6 +138,22 @@ export function clip(text, max) {
 }
 
 /**
+ * The whole sentences of a text that fit in a length, or a clipped text when the first ones do
+ * not end in time. A point after a short word, as in "Mr." or an initial, does not end one.
+ *
+ * @param {string} text
+ * @param {number} max
+ * @returns {string}
+ */
+export function clipSentences(text, max) {
+  const clean = tidy(text);
+  if (clean.length <= max) return clean;
+  const last = [...clean.slice(0, max).matchAll(/(?<=[\p{Ll}\d]{3})[.!?]["'\u00bb\u201d\u2019)]*(?= ["'\u00ab\u201c(]?\p{Lu})/gu)].at(-1);
+  const end = last ? last.index + last[0].length : 0;
+  return end > max * 0.35 ? clean.slice(0, end) : clip(text, max);
+}
+
+/**
  * Old printers left a space before some punctuation. French still does. For reading in any
  * other language the space goes away; the words stay as printed.
  *
