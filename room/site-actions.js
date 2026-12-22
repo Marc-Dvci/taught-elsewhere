@@ -10,14 +10,16 @@ export async function registerActions(actions) {
   const { events } = await room.ready;
   actions.register({
     name: "get_desk",
-    description: "Read what lies on the desk: the event or question, the passages with their refs and exact text, the comparison and the class sheet. Changes nothing.",
+    description:
+      "Read what lies on the desk: the event or question, the passages with their refs and exact text, the comparison and the class sheet. Changes nothing.",
     effect: "read",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     execute: () => room.desk.snapshot(),
   });
   actions.register({
     name: "open_event",
-    description: "Lay a prepared event on the desk: its passages, checked against the scans, and their comparison. It returns them. Use it when the visitor asks about one of these events in general.",
+    description:
+      "Lay a prepared event on the desk: its passages, checked against the scans, and their comparison. It returns them. Use it when the visitor asks about one of these events in general.",
     effect: "write",
     inputSchema: {
       type: "object",
@@ -29,7 +31,8 @@ export async function registerActions(actions) {
   });
   actions.register({
     name: "lay_passages",
-    description: "Lay the passages that the shelves found on the desk, side by side by country. Call it once, after the shelves have answered. It fetches each passage from its shelf and returns the exact texts.",
+    description:
+      "Lay the passages that the shelves found on the desk, side by side by country. Call it once, after the shelves have answered. It fetches each passage from its shelf and returns the exact texts.",
     effect: "write",
     inputSchema: {
       type: "object",
@@ -42,7 +45,10 @@ export async function registerActions(actions) {
           description: "One or two passages per shelf that answered.",
           items: {
             type: "object",
-            properties: { ref: REF, translation: text("English translation of the key sentence, for a passage that is not in English.", 500) },
+            properties: {
+              ref: REF,
+              translation: text("English translation of the key sentence, for a passage that is not in English.", 500),
+            },
             required: ["ref"],
             additionalProperties: false,
           },
@@ -55,7 +61,8 @@ export async function registerActions(actions) {
   });
   actions.register({
     name: "write_comparison",
-    description: "Write the comparison under the passages. Every quotation must be copied word for word from the passage it cites. The page checks each one, leaves out those that do not match, and says why.",
+    description:
+      "Write the comparison under the passages. Every quotation must be copied word for word from the passage it cites. The page checks each one, leaves out those that do not match, and says why.",
     effect: "write",
     inputSchema: {
       type: "object",
@@ -97,7 +104,8 @@ export async function registerActions(actions) {
   });
   actions.register({
     name: "write_sheet",
-    description: "Write the words of the printed class sheet: title, introduction and questions. The extracts are taken from the desk. Opens the sheet for the visitor, who can print it.",
+    description:
+      "Write the words of the printed class sheet: title, introduction and questions. The extracts are taken from the desk. Opens the sheet for the visitor, who can print it.",
     effect: "write",
     inputSchema: {
       type: "object",
@@ -110,7 +118,12 @@ export async function registerActions(actions) {
           type: "array",
           maxItems: 6,
           description: "For each extract that is not in the sheet's language, its translation into that language.",
-          items: { type: "object", properties: { ref: REF, text: text("The whole extract, translated.", 600, 3) }, required: ["ref", "text"], additionalProperties: false },
+          items: {
+            type: "object",
+            properties: { ref: REF, text: text("The whole extract, translated.", 600, 3) },
+            required: ["ref", "text"],
+            additionalProperties: false,
+          },
         },
       },
       required: ["title", "language", "intro", "questions"],
@@ -120,7 +133,8 @@ export async function registerActions(actions) {
   });
   actions.register({
     name: "clear_sheet",
-    description: "Empty the class sheet: its extracts, introduction and questions. This cannot be undone. Call it only when the visitor asks for it.",
+    description:
+      "Empty the class sheet: its extracts, introduction and questions. This cannot be undone. Call it only when the visitor asks for it.",
     effect: "irreversible",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     execute: () => room.desk.clearSheet(),

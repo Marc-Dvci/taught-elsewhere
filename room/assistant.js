@@ -41,15 +41,28 @@ export class Assistant {
     const base = new URL("./", document.baseURI).href;
     try {
       const { boot } = await import("./runtime/index.js");
-      const { engine, trace } = await boot("#agent-app", { originUrl: base, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", base).href });
+      const { engine, trace } = await boot("#agent-app", {
+        originUrl: base,
+        sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", base).href,
+      });
       this.engine = engine;
       this.runtimeReview = engine.onActionConfirm;
       engine.onActionConfirm = (items) => this.review(items);
       engine.onConsent = (info) => this.consent(info);
       trace.addEventListener("event", ({ detail }) => this.follow(detail));
-      for (const [id, mark] of [["ns-key", "key"], ["ns-apply", "key-save"]]) document.getElementById(id)?.setAttribute("data-agent-check", mark);
+      for (const [id, mark] of [
+        ["ns-key", "key"],
+        ["ns-apply", "key-save"],
+      ])
+        document.getElementById(id)?.setAttribute("data-agent-check", mark);
       const log = document.querySelector("#ns-msgs");
-      if (log) for (const [name, value] of [["tabindex", "0"], ["role", "log"], ["aria-label", "Conversation"]]) log.setAttribute(name, value);
+      if (log)
+        for (const [name, value] of [
+          ["tabindex", "0"],
+          ["role", "log"],
+          ["aria-label", "Conversation"],
+        ])
+          log.setAttribute(name, value);
       const first = document.querySelector("#ns-msgs .ns-msg.bot");
       if (first) first.textContent = this.greeting;
       const settings = document.querySelector("#agent-app .ns-settings");
@@ -114,7 +127,8 @@ export class Assistant {
     slip.append(title, request, actions);
     list.append(slip);
     slip.scrollIntoView({ block: "nearest" });
-    if (!document.activeElement || document.activeElement === document.body || document.activeElement.closest("#agent-app, #ask")) title.focus({ preventScroll: true });
+    if (!document.activeElement || document.activeElement === document.body || document.activeElement.closest("#agent-app, #ask"))
+      title.focus({ preventScroll: true });
     return new Promise((resolve) => {
       const answer = (decision, text) => {
         if (decision !== "decline") this.allowed.add(host);

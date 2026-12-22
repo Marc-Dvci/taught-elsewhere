@@ -3,7 +3,7 @@
 
 import { Desk } from "./core/desk.mjs";
 import { belonging, locate, strips as stripsOf } from "./core/quote.mjs";
-import { clip } from "./core/text.mjs";
+import { clip, excerpt, typeset } from "./core/text.mjs";
 import { el, scanCrop } from "./dom.js";
 import { openSheet, refreshSheet } from "./sheet.js";
 
@@ -26,7 +26,9 @@ class Room {
     this.bookOf = new Map(library.books.map((book) => [book.id, book]));
     this.drawShelf();
     this.drawEvents();
-    $("#totals").textContent = `Nine schoolbooks, ${library.totals.pages.toLocaleString("en")} pages, ${library.totals.words.toLocaleString("en")} words, 1889 to 1922.`;
+    this.drawExamples();
+    $("#totals").textContent =
+      `Nine schoolbooks, ${library.totals.pages.toLocaleString("en")} pages, ${library.totals.words.toLocaleString("en")} words, 1889 to 1922.`;
     this.listen();
     const wanted = location.hash.slice(1);
     this.openEvent(this.desk.events.has(wanted) ? wanted : FIRST_EVENT, { quiet: true });
@@ -74,6 +76,7 @@ class Room {
     document.body.classList.add("asking");
     $("#open-assistant").setAttribute("aria-expanded", "true");
     const panel = document.querySelector("#agent-app .ns-settings");
+    if (settings) this.settingsWanted = true;
     if (panel && settings) panel.open = true;
   }
 
@@ -119,7 +122,15 @@ class Room {
         problems.push({ ref, reason: "That shelf has no passage with this ref." });
         continue;
       }
-      laid.push({ ref, book: id, leaf: page.leaf, page: page.page, text: passage.text, translation: book.language === "en" ? "" : translation ?? "", strips: passage.strips });
+      laid.push({
+        ref,
+        book: id,
+        leaf: page.leaf,
+        page: page.page,
+        text: passage.text,
+        translation: book.language === "en" ? "" : (translation ?? ""),
+        strips: passage.strips,
+      });
     }
     if (!laid.length) return { ok: false, reason: "No passage could be laid on the desk.", problems };
     const result = this.desk.lay(question, laid);
@@ -171,7 +182,10 @@ class Room {
               class: book.country.length > 9 ? "long" : "",
               title: `${book.title}, ${book.year}. Open this shelf's own website.`,
               "aria-label": `${book.country}, ${book.year}: ${book.title}. Opens its own website.`,
-              style: { "--pen": book.colour, "--tall": `${Math.max(Math.round(86 + 30 * (book.pageCount / longest)), 34 + book.country.length * 7)}px` },
+              style: {
+                "--pen": book.colour,
+                "--tall": `${Math.max(Math.round(86 + 30 * (book.pageCount / longest)), 34 + book.country.length * 7)}px`,
+              },
             },
             book.country,
           ),
@@ -197,7 +211,25 @@ class Room {
     const events = [...this.library.events].sort((a, b) => a.year - b.year);
     $("#events").replaceChildren(
       ...events.map((event) =>
-        el("li", {}, el("button", { type: "button", "data-event": event.id, onclick: () => this.openEvent(event.id) }, el("b", {}, String(event.year)), el("span", {}, event.short))),
+        el(
+          "li",
+          {},
+          el(
+            "button",
+            { type: "button", "data-event": event.id, onclick: () => this.openEvent(event.id) },
+            el("b", {}, String(event.year)),
+            el("span", {}, event.short),
+          ),
+        ),
+      ),
+    );
+  }
+
+  drawExamples() {
+    $("#examples").replaceChildren(
+      "Or ask: ",
+      ...this.library.examples.map(({ ask, short }) =>
+        el("button", { type: "button", class: "plain", onclick: () => this.ask(ask) }, short),
       ),
     );
   }
@@ -212,7 +244,8 @@ class Room {
     const signature = JSON.stringify([view.kind, view.id, view.question, view.passages.length, view.rows]);
     if (signature === this.drawn) return this.refreshPins();
     this.drawn = signature;
-    for (const button of document.querySelectorAll("#events button")) button.setAttribute("aria-current", String(button.dataset.event === view.id));
+    for (const button of document.querySelectorAll("#events button"))
+      button.setAttribute("aria-current", String(button.dataset.event === view.id));
     const event = this.desk.events.get(view.id);
     const books = event ? event.books : [...new Set(view.passages.map((passage) => passage.book))];
     const cols = Math.max(2, books.length);
@@ -254,14 +287,25 @@ class Room {
               "div",
               { class: "room-given", title: `The ${book.adjective} book gives this event ${given.words.toLocaleString("en")} words.` },
               el("p", {}, el("b", {}, given.words.toLocaleString("en")), given.words === 1 ? "word" : "words"),
-              el("div", { class: "column", "aria-hidden": "true", style: { height: `${Math.max(2, Math.round((64 * given.words) / most))}px` } }),
+              el("div", {
+                class: "column",
+                "aria-hidden": "true",
+                style: { height: `${Math.max(2, Math.round((64 * given.words) / most))}px` },
+              }),
             )
           : null,
       );
     });
     const bodies = books.map((book) => {
-      const passages = event ? this.desk.view.passages.filter((passage) => passage.key === event.lead[book.id]) : this.desk.view.passages.filter((passage) => passage.book === book.id).slice(0, 2);
-      return el("div", { class: "book-body", style: { "--pen": book.colour } }, event?.thin?.[book.id] ? el("p", { class: "thin" }, event.thin[book.id]) : null, ...passages.map((passage) => this.drawPassage(passage, book, event)));
+      const passages = event
+        ? this.desk.view.passages.filter((passage) => passage.key === event.lead[book.id])
+        : this.desk.view.passages.filter((passage) => passage.book === book.id).slice(0, 2);
+      return el(
+        "div",
+        { class: "book-body", style: { "--pen": book.colour } },
+        event?.thin?.[book.id] ? el("p", { class: "thin" }, event.thin[book.id]) : null,
+        ...passages.map((passage) => this.drawPassage(passage, book, event)),
+      );
     });
     const grid = el("section", { class: "books", style: { "--cols": cols }, "aria-label": "What each book prints" });
     // On a wide screen heads and bodies share rows, so the scans line up. On a narrow one each
@@ -282,8 +326,15 @@ class Room {
     // Under a passage found by the agents, show the words they quoted, or its opening.
     const cited = quote ? [] : this.desk.view.rows.map((row) => row.cells[book.id]).filter((cell) => cell?.ref === passage.ref);
     const lines = [...new Set(cited.map((cell) => cell.translation || cell.quote))].slice(0, 2);
-    const foreign = quote ? !!quote.en : book.language !== "en" && (lines.length ? cited.some((cell) => cell.translation) : !!passage.translation);
-    const said = quote ? quote.en ?? quote.text : lines.length ? lines.map((line) => `\u201c${line}\u201d`).join(" ") : clip(passage.translation || passage.text, 220);
+    const foreign = quote
+      ? !!quote.en
+      : book.language !== "en" && (lines.length ? cited.some((cell) => cell.translation) : !!passage.translation);
+    const plain = quote
+      ? (quote.en ?? quote.text)
+      : lines.length
+        ? lines.map((line) => `\u201c${line}\u201d`).join(" ")
+        : excerpt(clip(passage.translation || passage.text, 260));
+    const said = typeset(plain, foreign ? "en" : book.language);
     const scan = scanCrop({
       src,
       ratio: quote ? quote.ratio : page.ratio,
@@ -297,12 +348,24 @@ class Room {
       "div",
       { class: "passage" },
       scan,
-      el("p", { class: `said${foreign ? " translated" : ""}`, lang: foreign ? "en" : book.language }, quote && !foreign ? `\u201c${said}\u201d` : said),
+      el(
+        "p",
+        { class: `said${foreign ? " translated" : ""}`, lang: foreign ? "en" : book.language },
+        quote && !foreign ? `\u201c${said}\u201d` : said,
+      ),
       el(
         "p",
         { class: "passage-foot" },
-        el("a", { href: `${book.url}/#${passage.ref}`, target: "_blank", rel: "noopener" }, passage.page ? `Page ${passage.page} on its own shelf` : "On its own shelf"),
-        el("button", { type: "button", class: "plain pin", "data-key": passage.key, onclick: () => this.desk.toggleExtract(passage.key) }, this.desk.onSheet(passage.key) ? "On the class sheet" : "Add to class sheet"),
+        el(
+          "a",
+          { href: `${book.url}/#${passage.ref}`, target: "_blank", rel: "noopener" },
+          passage.page ? `Page ${passage.page} on its own shelf` : "On its own shelf",
+        ),
+        el(
+          "button",
+          { type: "button", class: "plain pin", "data-key": passage.key, onclick: () => this.desk.toggleExtract(passage.key) },
+          this.desk.onSheet(passage.key) ? "On the class sheet" : "Add to class sheet",
+        ),
       ),
     );
   }
@@ -321,7 +384,8 @@ class Room {
   }
 
   refreshPins() {
-    for (const pin of document.querySelectorAll(".pin")) pin.textContent = this.desk.onSheet(pin.dataset.key) ? "On the class sheet" : "Add to class sheet";
+    for (const pin of document.querySelectorAll(".pin"))
+      pin.textContent = this.desk.onSheet(pin.dataset.key) ? "On the class sheet" : "Add to class sheet";
   }
 
   drawComparison(ids, event, cols) {
@@ -340,8 +404,22 @@ class Room {
               const book = this.bookOf.get(id);
               const cell = row.cells[id];
               const style = { "--pen": book.colour };
-              if (!cell) return el("div", { class: "cell none", style }, el("p", { class: "says", "data-country": book.country }, "Does not say."));
-              return el("div", { class: "cell", style }, el("p", { class: "says", "data-country": book.country }, el("span", { class: "mark" }, cell.says)), el("q", { lang: cell.translation ? "en" : book.language }, clip(cell.translation || cell.quote, 190)));
+              if (!cell)
+                return el(
+                  "div",
+                  { class: "cell none", style },
+                  el("p", { class: "says", "data-country": book.country }, event ? "Does not say." : "No quotation here."),
+                );
+              return el(
+                "div",
+                { class: "cell", style },
+                el("p", { class: "says", "data-country": book.country }, el("span", { class: "mark" }, cell.says)),
+                el(
+                  "q",
+                  { lang: cell.translation ? "en" : book.language },
+                  clip(typeset(cell.translation || cell.quote, cell.translation ? "en" : book.language), 190),
+                ),
+              );
             }),
           ),
         ),
@@ -353,7 +431,14 @@ class Room {
     return el(
       "section",
       { class: "teach", "aria-label": "For the classroom" },
-      event ? el("div", {}, el("h3", {}, "Three questions for the class"), el("ol", {}, ...event.discuss.map((question) => el("li", {}, question)))) : el("div", {}, el("h3", {}, "Take it to class"), el("p", {}, "Add passages to the class sheet, then print it.")),
+      event
+        ? el(
+            "div",
+            {},
+            el("h3", {}, "Three questions for the class"),
+            el("ol", {}, ...event.discuss.map((question) => el("li", {}, question))),
+          )
+        : el("div", {}, el("h3", {}, "Take it to class"), el("p", {}, "Add passages to the class sheet, then print it.")),
       el(
         "div",
         { class: "make" },
@@ -367,8 +452,31 @@ class Room {
   /** @param {{src: string, strips: number[][], book: any, passage: any}} page */
   showPage({ src, strips, book, passage }) {
     const dialog = $("#page-view");
-    const full = el("div", { class: "full", style: { "--pen": book.colour } }, el("img", { src, alt: `Page ${passage.page} of ${book.title}` }), ...strips.map((s) => el("i", { style: { left: `${(s[0] - 3) / 10}%`, top: `${(s[1] - 2) / 10}%`, width: `${(s[2] - s[0] + 6) / 10}%`, height: `${(s[3] - s[1] + 4) / 10}%` } })));
-    dialog.replaceChildren(el("div", { class: "bar" }, el("strong", {}, `${book.title}, ${book.year}, page ${passage.page}`), el("a", { href: `${book.url}/#${passage.ref}`, target: "_blank", rel: "noopener" }, "Read on, on its own shelf"), el("button", { type: "button", class: "plain", onclick: () => dialog.close() }, "Close")), full);
+    const full = el(
+      "div",
+      { class: "full", style: { "--pen": book.colour } },
+      el("img", { src, alt: `Page ${passage.page} of ${book.title}` }),
+      ...strips.map((s) =>
+        el("i", {
+          style: {
+            left: `${(s[0] - 3) / 10}%`,
+            top: `${(s[1] - 2) / 10}%`,
+            width: `${(s[2] - s[0] + 6) / 10}%`,
+            height: `${(s[3] - s[1] + 4) / 10}%`,
+          },
+        }),
+      ),
+    );
+    dialog.replaceChildren(
+      el(
+        "div",
+        { class: "bar" },
+        el("strong", {}, `${book.title}, ${book.year}, page ${passage.page}`),
+        el("a", { href: `${book.url}/#${passage.ref}`, target: "_blank", rel: "noopener" }, "Read on, on its own shelf"),
+        el("button", { type: "button", class: "plain", onclick: () => dialog.close() }, "Close"),
+      ),
+      full,
+    );
     dialog.showModal();
   }
 }

@@ -34,6 +34,9 @@ button { cursor: pointer; }
 /* The scanned page, cropped to the lines that matter, with highlighter strips. */
 .scan { position: relative; overflow: hidden; width: 100%; background: #f4f4f7; cursor: zoom-in; border: 0; padding: 0; display: block; }
 .scan img { position: absolute; max-width: none; user-select: none; }
+.scan::before { content: "Fetching the scan"; position: absolute; inset: 0; display: grid; place-items: center; font: 400 14px/1.4 var(--ui); color: var(--soft); }
+.scan.lost::before { content: "The scan did not load. Its page is one click away, on its own shelf."; padding: 0 20px; text-align: center; }
+.scan.lost img, .scan.lost i { display: none; }
 .scan i { position: absolute; background: var(--pen, #ffd84a); mix-blend-mode: multiply; transform-origin: 0 50%; border-radius: 3px 5px 4px 2px; }
 .drawn .scan i { animation: draw 0.55s cubic-bezier(0.3, 0.1, 0.3, 1) both; animation-delay: calc(var(--n, 0) * 0.16s + 0.25s); }
 @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }

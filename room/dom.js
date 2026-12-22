@@ -47,9 +47,35 @@ export function cropOf(strips, frame, ratio) {
 export function scanCrop({ src, ratio, strips, frame, alt, onclick }) {
   const { x0, x1, y0, y1 } = cropOf(strips.length ? strips : [[0, 60, 1000, 240]], frame, ratio);
   const [w, h] = [x1 - x0, y1 - y0];
-  const image = el("img", { src, alt, loading: "lazy", decoding: "async", style: { width: `${100000 / w}%`, left: `${(-100 * x0) / w}%`, top: `${(-100 * y0) / h}%`, height: `${100000 / h}%` } });
+  const image = el("img", {
+    src,
+    alt,
+    loading: "lazy",
+    decoding: "async",
+    style: { width: `${100000 / w}%`, left: `${(-100 * x0) / w}%`, top: `${(-100 * y0) / h}%`, height: `${100000 / h}%` },
+  });
+  image.addEventListener("error", () => image.parentElement?.classList.add("lost"));
   const marks = strips.map((strip, n) =>
-    el("i", { style: { left: `${(100 * (strip[0] - 3 - x0)) / w}%`, top: `${(100 * (strip[1] - 2 - y0)) / h}%`, width: `${(100 * (strip[2] - strip[0] + 6)) / w}%`, height: `${(100 * (strip[3] - strip[1] + 4)) / h}%`, "--n": n } }),
+    el("i", {
+      style: {
+        left: `${(100 * (strip[0] - 3 - x0)) / w}%`,
+        top: `${(100 * (strip[1] - 2 - y0)) / h}%`,
+        width: `${(100 * (strip[2] - strip[0] + 6)) / w}%`,
+        height: `${(100 * (strip[3] - strip[1] + 4)) / h}%`,
+        "--n": n,
+      },
+    }),
   );
-  return el("button", { type: "button", class: "scan", "aria-label": `${alt} Open the whole page.`, style: { "aspect-ratio": `${w} / ${h * ratio}` }, onclick }, image, ...marks);
+  return el(
+    "button",
+    {
+      type: "button",
+      class: "scan",
+      "aria-label": `${alt} Open the whole page.`,
+      style: { "aspect-ratio": `${w} / ${h * ratio}` },
+      onclick,
+    },
+    image,
+    ...marks,
+  );
 }
