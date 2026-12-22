@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { pack, parseDjvu, splitMargin, unpack } from "../../kit/djvu.mjs";
-import { AGREEMENT, layOut, plain, reread } from "../../kit/reread.mjs";
+import { AGREEMENT, layOut, plain, reread, withoutFurniture } from "../../kit/reread.mjs";
 import { strips as stripsOf } from "../../core/quote.mjs";
 import { BookIndex, terms } from "../../core/search.mjs";
 import { passagesOf, printedNumber, textOf } from "../../core/passages.mjs";
@@ -156,6 +156,14 @@ describe("a second reading of a page", () => {
     assert.equal(plain(table), "PAGE PAGE Clonmacnoise in 1825, . 102 Sculpture on a Column, . 214");
   });
   it("is ignored when it is empty", () => assert.equal(reread(words, "EMPTY").used, false));
+  it("leaves out the printer's signature at the foot of a sheet", () => {
+    const reading = "Les Alsaciens et les Lorrains étaient de bons\nLAVISSE. — France. C. élémentaire. 11\nERNEST LAVISSE.";
+    assert.equal(
+      withoutFurniture(reading, /^LAVISSE\.\s*[—-]?\s*France/),
+      "Les Alsaciens et les Lorrains étaient de bons\nERNEST LAVISSE.",
+    );
+    assert.equal(withoutFurniture(reading, null), reading);
+  });
   it("leaves out the margin notes a transcriber reads between the lines", () => {
     const body = line(0, "Wellington with 69,000 British, Hanovenans and Brunswickers had to bear, for seven hours".split(" "));
     const margin = line(1, "Waterloo, June 18, 1815.".split(" "));

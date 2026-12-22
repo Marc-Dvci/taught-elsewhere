@@ -32,6 +32,21 @@ export function plain(reading) {
 const squeeze = (text) => fold(text).replace(/ /g, "");
 
 /**
+ * Take out the lines of a reading that are the printer's, not the book's: a signature mark at
+ * the foot of a sheet, such as "LAVISSE. — France. C. élémentaire. 3".
+ *
+ * @param {string} reading
+ * @param {RegExp | null} furniture
+ */
+export function withoutFurniture(reading, furniture) {
+  if (!furniture) return reading;
+  return reading
+    .split("\n")
+    .filter((line) => !furniture.test(line.trim()))
+    .join("\n");
+}
+
+/**
  * How well two words match, from 0 to 1.
  *
  * @param {string} a

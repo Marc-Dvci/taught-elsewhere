@@ -35,7 +35,8 @@
     "archive": "LavisseHistoireDeFranceCourslmentaire",
     "rights": "Lavisse died in 1922",
     "holder": "Source: gallica.bnf.fr / BnF, through the Internet Archive",
-    "colour": "#ff9fc4"
+    "colour": "#ff9fc4",
+    "furniture": "^LAVISSE\\.\\s*[—-]?\\s*France"
   },
   {
     "id": "de",
