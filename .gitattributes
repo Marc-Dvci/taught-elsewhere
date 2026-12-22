@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.webp binary
+*.woff2 binary
+*.png binary
+*.gif binary
+books/*/pages.json linguist-generated
+vendor/** linguist-vendored
