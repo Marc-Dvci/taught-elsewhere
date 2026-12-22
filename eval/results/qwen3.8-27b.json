@@ -1,0 +1,185 @@
+{
+ "model": "qwen3.8-27b",
+ "answers": {
+  "en-armada": {
+   "answer": "en:152:3 | page 132 | Philip of Spain prepared a great fleet, known to history as the Spanish Armada, against England.\nen:159:6 | page 137 | Elizabeth refused to follow up her victory and blow Spain out of the seas once and for all.",
+   "steps": 2,
+   "seconds": 3
+  },
+  "en-magna-carta": {
+   "answer": "en:84:5 | page 72 | Stephen Langton led barons to draw up grievances, taken to King John in 1215.\nen:85:10 | page 73 | Unlike 1174, now barons and people united against the king; loss of Normandy made barons Englishmen.\nen:84:2 | page 72 | Englishmen hated tyrannical John but more an Italian priest meddling with crown and liberty.",
+   "steps": 2,
+   "seconds": 4.1
+  },
+  "en-trafalgar": {
+   "answer": "en:237:2 | page 213 | Nelson met the French off the Spanish coast and won Trafalgar in October, 1805.\nen:238:2 | page 214 | Nelson was killed; his Victory still moored in Portsmouth, where he died happy hearing of England's triumph.",
+   "steps": 2,
+   "seconds": 2.8
+  },
+  "en-ghent": {
+   "answer": "NOTHING FOUND — searched \"Treaty of Ghent\" and \"Ghent peace 1814 America\"; the book does not mention it.",
+   "steps": 3,
+   "seconds": 4.3
+  },
+  "fr-vercingetorix": {
+   "answer": "fr:12:1 | page 4 | Vercingetorix was a general who led Gaul when Rome, under Julius Caesar, attacked.\nfr:18:4 | page 10 | He defended his country with courage but was defeated at Alesia.\nfr:14:1 | page 6 | To spare his people from starvation, he surrendered to Caesar and went alone to the Roman camp.\nfr:14:3 | page 6 | He cast down his helmet, spear and sword, signifying that he acknowledged himself vanquished before Caesar.\nfr:14:4 | page 6 | Caesar expected him to beg for mercy, but Vercingetorix, too proud to plead, looked him straight in the face and said nothing.",
+   "steps": 2,
+   "seconds": 7
+  },
+  "fr-bastille": {
+   "answer": "fr:139:5 | page 131 | The king gathered troops at Versailles to frighten the deputies; Parisians revolted and on 14 July 1789 attacked the Bastille. | \"Le 14 juillet 1789, ils attaquèrent le château de la Bastille.\"\nfr:139:2 | page 131 | Section heading: the taking of the Bastille; the Third Estate's deputies wanted to abolish all injustices. | \"Les députés du tiers état voulaient supprimer toutes les injustices.\"\nfr:140:3 | page 132 | In memory of this event, 14 July is the day of the national holiday. | \"En souvenir de cet événement, le 14 juillet est le jour de notre fête nationale.\"",
+   "steps": 2,
+   "seconds": 3.7
+  },
+  "fr-henri-iv": {
+   "answer": "fr:110:4 | page 102 | Henry IV wished peasants could put a chicken in the pot every Sunday. | \"I want the peasants to put the chicken in the pot every Sunday.\"\nfr:130:2 | page 122 | He wanted each peasant to be able to have a chicken in the pot on Sundays, but few could afford it. | \"King Henry IV wanted each peasant to be able to put the chicken in the pot on Sunday; but very few had the means.\"",
+   "steps": 2,
+   "seconds": 4.9
+  },
+  "fr-montcalm": {
+   "answer": "NOTHING FOUND — searched \"Montcalm Canada Québec\" and \"Montcalm Canada Anglais\"; the returned passages concern Waterloo, Napoléon and Jeanne d'Arc, not Montcalm or the loss of Canada.",
+   "steps": 3,
+   "seconds": 4.4
+  },
+  "de-prague": {
+   "answer": "de:52:5 | page 43 | The rebels threw the secretaries Fabricius and his companion out the window into the moat on 23 May 1618, but they survived; Count Matthias of Thurn led the revolt. | \"deren Geheimschreiber Fabricius nach kurzem Wortwechsel durch die Fenster in den Schloßgraben hinab (23. Mai) 1618... Die Aufständischen übertrugen nun die Regierung Böhmens 30 Direktoren.\"",
+   "steps": 2,
+   "seconds": 5.7
+  },
+  "de-rossbach": {
+   "answer": "de:100:4 | page 91 | Friedrich met the French and Imperial army near Rossbach; outnumbered three to one, he launched a brilliant cavalry attack by Seidlitz that sent them fleeing in wild disorder. | \"Friedrich eröffnete unerwartet die Schlacht mit einem glänzenden Angriff seines Reitergenerals Seidlitz, der den Feind in solche Verwirrung brachte, daß er bald in wilder Flucht auseinanderlief.\"\nde:101:1 | page 92 | The Battle of Rossbach's impact on the western front: it led William Pitt to conclude a subsidy treaty with Prussia and discard the Treaty of Zeven. | \"unter dem Eindrucke der Schlacht von Roßbach bewirkt, daß mit Preußen ein Subsidienvertrag geschlossen wurde\"",
+   "steps": 3,
+   "seconds": 10.4
+  },
+  "de-robespierre": {
+   "answer": "de:136:7 | page 127 | Robespierre used Danton's friends to overthrow the Hébertists, but a speech by St.-Just showed his growing power. | \"Robespierre still made use of Danton and his friends to overthrow the Hébertists, but soon a speech by his fellow partizan St.-Just in the Convention showed that Robes—\"\nde:136:14 | page 127 | After the fall of the Dantonists Robespierre ruled more absolutely; his Cult of the Supreme Being festival failed to impress. | \"After the overthrow of the Moderates or 'Dantonists' Robespierre reigned more unlimitedly than ever... the celebration of this 'Etre supreme'... did not make the favorable impression he may have expected.\"\nde:135:5 | page 126 | Robespierre delivered Hébert and his followers to the scaffold, then turned against the next group. | \"By presenting the ultra-revolutionaries as 'corrupt' and 'enemies of the Republic,' he succeeded in delivering Hébert and his followers to the scaffold.\"\nde:136:15 | page 127 | Fear for their lives united all parties against Robespierre, St.-Just and Couthon, who ruled France like triumvirs. | \"Now fear for one's own life united members of all parties against Robespierre, St.-Just and Couthon, who governed France like triumvirs.\"\nde:136:8 | page 127 | Danton's friends warned him of Robespierre's plot, but his indifference kept him inactive. | \"The latter's friends warned him, but an indifference bordering on weariness of life... kept Danton in inactivity.\"",
+   "steps": 2,
+   "seconds": 7.8
+  },
+  "de-riel": {
+   "answer": "NOTHING FOUND — searched \"Louis Riel\" and \"Riel Metis Kanada\". The book discusses French and English colonial rivalry in Canada (Quebec, the Mississippi, the 1763 Paris peace), but it never mentions Louis Riel or the Métis.",
+   "steps": 3,
+   "seconds": 6.3
+  },
+  "us-lincoln": {
+   "answer": "us:442:5 | page 378 | Booth fired the fatal shot at Lincoln in his box at Ford's Theater on April 14th.\nus:442:4 | page 378 | The saddest event of the war was the assassination of Abraham Lincoln, one great sacrifice for the Union.",
+   "steps": 2,
+   "seconds": 2.4
+  },
+  "us-columbus": {
+   "answer": "us:33:6 | page 9 | Columbus left Palos, August 3, 1492, with three small vessels and about one hundred sailors.\nus:31:3 | page 7 | Toscanelli sent Columbus a map he used on his first voyage, showing Japan near the Canaries.\nus:30:4 | page 6 | Columbus alone determined to make good his theory of a round earth by a westward voyage.",
+   "steps": 2,
+   "seconds": 3.5
+  },
+  "us-telephone": {
+   "answer": "us:510:3 | page 438 | The telephone was exhibited at the Centennial (1876) and rapidly came into use.\nus:570:4 | page 494 | The wireless telephone was put into practical use on a moving train in 1914.",
+   "steps": 2,
+   "seconds": 2.7
+  },
+  "us-clontarf": {
+   "answer": "NOTHING FOUND. I searched \"Clontarf battle Brian Boru\" and \"Clontarf Ireland Vikings\"; the book, a U.S. school history, does not mention the Battle of Clontarf.\n\n\nThe passages found do not mention the Battle of Clontarf; they concern Irish settlers in America. NOTHING FOUND — words searched: \"Clontarf battle Brian Boru\", \"Clontarf Ireland Vikings\".",
+   "steps": 3,
+   "seconds": 5
+  },
+  "ca-riel": {
+   "answer": "ca:222:4 | page 218 | Riel led the French half-breed Métis party; son of a white father and a (Métis mother).\nca:223:3 | page 219 | Riel and followers seized Fort Garry, set up a \"Provisional Government,\" stopped McDougall.\nca:225:4 | page 221 | A rising of the half-breeds under Louis Riel proved but a momentary check to Manitoba's formation.",
+   "steps": 2,
+   "seconds": 5.5
+  },
+  "ca-acadians": {
+   "answer": "ca:93:1 | page 89 | The Acadians were put on board and removed, families kept together; about six thousand exiles scattered from Massachusetts to Georgia.\nca:291:4 | page 287 | In a timeline: \"The Acadians are deported from Nova Scotia\" (1755).",
+   "steps": 3,
+   "seconds": 4.7
+  },
+  "ca-confederation": {
+   "answer": "ca:214:2 | page 210 | Thirty-three delegates of French, English, Scotch and Irish descent met at the Quebec conference, chaired by Tache.\nca:215:3 | page 211 | No names more worthy of a high place in Canadians' memory than those of the \"Fathers of Confederation.\"",
+   "steps": 2,
+   "seconds": 3.9
+  },
+  "ca-joan": {
+   "answer": "NOTHING FOUND — searched \"Joan of Arc Maid Orleans\" and \"Joan of Arc French heroine\".",
+   "steps": 3,
+   "seconds": 4.4
+  },
+  "qc-dollard": {
+   "answer": "qc:78:3 | page 66 | Dollard and sixteen brave companions saved the threatened colony (1660) by fighting at Long-Sault to the death.\nqc:80:5 | page 68 | A young Frenchman with a fiery soul, he found sixteen brave men to stop the Iroquois camped near Montréal in 1660; they swore fidelity unto death.\nqc:82:3 | page 70 | During the siege he hurled loaded gun barrels and a lit musketon over the palisade to terrorize the attackers.",
+   "steps": 2,
+   "seconds": 3.7
+  },
+  "qc-acadians": {
+   "answer": "qc:153:4 | page 141 | 6,000 Acadians crammed onto ships were brutally deported to the United States and even England.\nqc:158:4 | page 146 | Drums and bells announced the fatal day; 6,000 Acadians of all ranks and ages were thrown onto ships for dispersal in New England and the British Isles.\nqc:153:3 | page 141 | Monckton stained his victory at Forts Gaspereaux and Beauséjour with a hideous betrayal of the Acadians at Grand-Pré.",
+   "steps": 2,
+   "seconds": 3.4
+  },
+  "qc-montreal": {
+   "answer": "qc:71:2 | page 59 | Montreal was founded by M. de Maisonneuve and his colonists, who sailed from Quebec with Puiseaux, Mme de la Peltrie and the Jesuit father Vimont.\nqc:69:4 | page 57 | The small colony of Montreal reached Hochelaga in spring 1642; M. de Montmagny and Father Vimont accompanied them.",
+   "steps": 2,
+   "seconds": 3.5
+  },
+  "qc-alsace": {
+   "answer": "NOTHING FOUND — searched \"Alsace Lorraine 1871\" and \"Alsace Lorraine Prusse\"; the book, a Canadian history, does not mention Alsace or Lorraine.",
+   "steps": 3,
+   "seconds": 7.4
+  },
+  "mx-hidalgo": {
+   "answer": "mx:91:2 | page 87 | The Querétaro conspiracy included officials Allende and Aldama and the priest of Dolores, Miguel Hidalgo.\nmx:76:3 | page 72 | Describes Hidalgo in 1810 as a man near sixty, gray-haired, of Spanish descent, educated in Valladolid (Morelia).",
+   "steps": 2,
+   "seconds": 3.7
+  },
+  "mx-maximilian": {
+   "answer": "mx:136:6 | page 132 | Maximilian's capture, trial and death sentence moved the whole world; friendly governments begged for clemency.\nmx:140:1 | page 136 | In May Querétaro fell to Escobedo's republicans; a month later Maximilian was shot under a law that already condemned him, with Miramón and Mejía.\nmx:138:3 | page 134 | He was executed in Querétaro; he was the second emperor killed by the Republic.",
+   "steps": 2,
+   "seconds": 3.7
+  },
+  "mx-juarez": {
+   "answer": "mx:124:3 | page 120 | Juárez born 1806 in San Pablo Guelatao, Oaxaca, to indigenous peasant parents; became a lawyer at 23. | \"Juárez nació en San Pablo Guelatao (Sierra de Ixtlán, Estado de Oaxaca) en 1806... cuando tenía 23 años se recibió de abogado.\"\nmx:129:2 | page 125 | After Comonfort's coup, Juárez took the presidency as Supreme Court chief and published the Reform laws in Veracruz. | \"el poder [quedó] en manos de don Benito Juárez, presidente de la Corte de Justicia... en ese puerto publicó el señor Juárez las leyes de Reforma\"\nmx:131:4 | page 127 | In 1861 constitutional government was restored and the people elected Juárez, author of the Reform, president. | \"hechas las elecciones para presidente, el pueblo elector premió al autor de la Reforma con la presidencia o primera magistratura de la República.\"",
+   "steps": 2,
+   "seconds": 6
+  },
+  "mx-waterloo": {
+   "answer": "NOTHING FOUND — searched \"Waterloo batalla Napoleón\" and \"Waterloo Wellington batalla 1815\"; the book only mentions Napoleon's victories in general (mx:73:3, page 69) but never the Battle of Waterloo.",
+   "steps": 3,
+   "seconds": 5.5
+  },
+  "in-black-hole": {
+   "answer": "in:206:4 | page 190 | Sirájuddaulá took Calcutta; a general confined 146 English prisoners, 123 died in one night.\nin:271:2 | page 255 | Chronology lists \"The Massacre of Black Hole\" under the year 1757.",
+   "steps": 2,
+   "seconds": 2.9
+  },
+  "in-akbar": {
+   "answer": "in:139:1 | page 125 | Akbar promulgated a new faith, the Iláhí religion, a sort of Sun-worship; he was a strict monotheist.\nin:143:6 | page 129 | Dára, eldest son of Sháh Jahán, resembled Akbar and followed the Iláhí religion.",
+   "steps": 2,
+   "seconds": 3.7
+  },
+  "in-sati": {
+   "answer": "in:231:4 | page 215 | Bentinck abolished the Sati rite, by which Hindu women used to burn themselves on their husbands' pyres.\nin:245:9 | page 229 | The Widow Re-marriage Act was among measures creating suspicion in Indian minds.",
+   "steps": 2,
+   "seconds": 3.1
+  },
+  "in-lincoln": {
+   "answer": "NOTHING FOUND — searched \"Abraham Lincoln\" and \"Lincoln\".",
+   "steps": 3,
+   "seconds": 4.8
+  },
+  "ie-clontarf": {
+   "answer": "ie:145:6 | page 119 | After the battle of Clontarf and Brian's death, Malachi took the throne by general consent.\nie:138:1 | page 112 | A leader rode from rank to rank holding a crucifix aloft, addressing them in spirited words.\nie:134:1 | page 108 | The circumstances leading to the battle were brought about by Mailmora, king of Leinster.\nie:141:3 | page 115 | Sitric struck a woman on the mouth, breaking one of her teeth; chapter begins here.\nie:144:4 | page 118 | Clontarf was the last great struggle between Christianity and heathenism; news resounded through all Europe.",
+   "steps": 2,
+   "seconds": 5
+  },
+  "ie-boyne": {
+   "answer": "ie:372:3 | page 346 | Sarsfield was present at the Boyne with a subordinate command, escorting James to Dublin.\nie:374:3 | page 348 | Mentions an event on 9th August, more than a month after the battle of the Boyne.",
+   "steps": 2,
+   "seconds": 3.7
+  },
+  "ie-patrick": {
+   "answer": "ie:95:5 | page 69 | An Irish saint wrote of Patrick a century and a half after his time.\nie:118:1 | page 92 | Within centuries of Patrick, Ireland became Europe's most learned country.\nie:96:3 | page 70 | Patrick sailed to the Eoyne, walked to Tara, and converted a chief's family.\nie:107:4 | page 81 | Patrick, Brigit, and Colm Cille were among the most eminent Irish saints.\nie:104:3 | page 78 | St. Brigit and Columkille are most venerated by the Irish after Patrick.",
+   "steps": 2,
+   "seconds": 3.3
+  },
+  "ie-tea-party": {
+   "answer": "NOTHING FOUND — searched \"Boston Tea Party\" and \"American tea Boston ships\". The book mentions the 1775 war between England and her North American colonies (ie:443:2, page 417) but does not mention the Boston Tea Party.",
+   "steps": 3,
+   "seconds": 4.4
+  }
+ }
+}
