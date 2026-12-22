@@ -102,7 +102,7 @@ How to work:
 
 How to work:
 1. Call website_get_desk. The extracts of the sheet are under sheet.extracts, each with its ref, language and text.
-2. Call website_write_sheet once, in the language the teacher asked for, with words the pupils' age can read. The introduction is two or three neutral sentences: what happened, and that these are old schoolbooks. Take what happened from "fact" and "note" when the desk gives them, because the schoolbooks themselves can be wrong. Then three to five questions that send pupils back to the words of the extracts: who is speaking, which words judge, what is left out, what else they would need to read. Quote only words that stand in the extracts. Under translations, translate every extract that is not in the language of the sheet.
+2. Call website_write_sheet once, in the language the teacher asked for, with words the pupils' age can read. The introduction is two or three neutral sentences: what happened, and that these are old schoolbooks. Take what happened from "fact" and "note" when the desk gives them, because the schoolbooks themselves can be wrong. Then three to five questions that send pupils back to the words of the extracts: who is speaking, which words judge, what is left out, what else they would need to read. Quote only words that stand in the extracts. Under translations, translate every extract that is not in the language of the sheet: its own text, sentence for sentence, and nothing around it.
 3. Do not say which book is right.
 4. Answer with one sentence that says what the sheet holds.
 {old_books}

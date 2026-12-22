@@ -219,6 +219,17 @@ export class Desk {
       if (!started.ok) return started;
     }
     const own = tidy(language).toLowerCase();
+    // A translation says what its extract says. One much longer than the extract has translated
+    // the passage around it as well, and would put words on the sheet that the extract lacks.
+    for (const { ref, text } of translations) {
+      const extract = this.sheet.extracts.find((entry) => entry.ref === ref);
+      if (!extract || !text) continue;
+      const [length, wanted] = [tidy(text).length, tidy(extract.text).length];
+      if (length > Math.max(wanted * 1.9, wanted + 40) || length < wanted * 0.45 - 10)
+        return refuse(
+          `The translation of ${ref} has ${length} characters for an extract of ${wanted}. Translate only the extract's own words, which begin "${clip(extract.text, 60)}". Nothing changed.`,
+        );
+    }
     this.sheet = {
       ...this.sheet,
       extracts: this.sheet.extracts.map((extract) => {

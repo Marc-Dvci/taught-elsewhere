@@ -239,6 +239,40 @@ describe("the class sheet", () => {
     );
   });
 
+  it("refuses a translation of more than the extract, names it and changes nothing", () => {
+    desk.open("waterloo");
+    desk.startSheet();
+    const before = structuredClone(desk.sheet);
+    const result = desk.writeSheet({
+      title: "Waterloo",
+      language: "Spanish",
+      intro: "Dos libros viejos.",
+      questions: ["¿Quién habla?"],
+      translations: [
+        {
+          ref: "en:243:5",
+          text: "Pero poco después de las siete empezamos a avanzar, y la noche terminó con la huida del Emperador francés y de su ejército",
+        },
+      ],
+    });
+    assert.equal(result.ok, false);
+    assert.match(result.reason, /en:243:5/);
+    assert.deepEqual(desk.sheet, before);
+  });
+
+  it("accepts a translation as long as a language needs", () => {
+    desk.open("waterloo");
+    const result = desk.writeSheet({
+      title: "Waterloo",
+      language: "German",
+      intro: "Zwei alte Schulbücher.",
+      questions: ["Wer spricht?"],
+      translations: [{ ref: "fr:163:7", text: "Die Engländer waren im Begriff, geschlagen zu werden" }],
+    });
+    assert.equal(result.ok, true);
+    assert.equal(desk.sheet.extracts[1].translation, "Die Engländer waren im Begriff, geschlagen zu werden");
+  });
+
   it("shows an agent the extracts it will get before the sheet exists", () => {
     desk.open("waterloo");
     assert.deepEqual(
