@@ -13,7 +13,7 @@ export const AGREEMENT = 0.85;
 
 /**
  * Take off what a transcriber adds to the printed words: marks for bold and italics, headings,
- * and the small raised numbers that point to footnotes.
+ * table rules, and the small raised numbers that point to footnotes.
  *
  * @param {string} reading
  */
@@ -21,6 +21,8 @@ export function plain(reading) {
   return tidy(
     reading
       .replace(/^\s*#{1,6}\s+/gm, "")
+      .replace(/^[\s|:-]*-{3,}[\s|:-]*$/gm, "")
+      .replace(/\s*\|\s*/g, " ")
       .replace(/[*`]+/g, "")
       .replace(/(^|\s)_+|_+(?=\s|[.,;:!?]|$)/g, "$1")
       .replace(/(?<=[\p{L}.,;:!?\u00bb)])[\u00b9\u00b2\u00b3\u2070-\u2079]+/gu, ""),

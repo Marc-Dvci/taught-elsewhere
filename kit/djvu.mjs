@@ -85,7 +85,8 @@ const SKEW = 12;
  */
 export function splitMargin(words) {
   const lines = new Set(words.map((word) => word.l)).size;
-  if (lines < 12) return { body: words, margin: [] };
+  // A page read again without word positions has no edges to measure: all of it is text.
+  if (lines < 12 || !words.some((word) => word.b[2] > 0)) return { body: words, margin: [] };
   const [left, right] = bodyEdges(words);
   if (right - left < 350) return { body: words, margin: [] };
   const low = marginCut(words, left, -1);

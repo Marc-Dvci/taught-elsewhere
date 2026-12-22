@@ -147,6 +147,14 @@ describe("a second reading of a page", () => {
     assert.deepEqual([...new Set(words.map((w) => w.p))], [0, 1]);
     assert.deepEqual(stripsOf(words), []);
   });
+  it("keeps every word of such a page in its text, where search finds it", () => {
+    const words = layOut(Array.from({ length: 20 }, (_, i) => `Line ${i} of a page photographed askew.`).join("\n"));
+    assert.deepEqual(splitMargin(words), { body: words, margin: [] });
+  });
+  it("reads a table of the transcriber's as the words in its cells", () => {
+    const table = "| | PAGE | | PAGE |\n| :--- | :--- | :--- | :--- |\n| Clonmacnoise in 1825, | . 102 | Sculpture on a Column, | . 214 |";
+    assert.equal(plain(table), "PAGE PAGE Clonmacnoise in 1825, . 102 Sculpture on a Column, . 214");
+  });
   it("is ignored when it is empty", () => assert.equal(reread(words, "EMPTY").used, false));
   it("leaves out the margin notes a transcriber reads between the lines", () => {
     const body = line(0, "Wellington with 69,000 British, Hanovenans and Brunswickers had to bear, for seven hours".split(" "));
