@@ -180,7 +180,7 @@
   {"ask":"Who is to blame?","cells":{"in":["in-1","Men who spread rumours."],"en":["en-1","The British, for carelessness."]}},
   {"ask":"Who began it?","cells":{"in":["in-3","The soldiers alone."],"en":["en-2","The rebels, remembered for cruelty."]}},
   {"ask":"What does the book make of British rule?","cells":{"in":["in-2","It praises the Governor-General's mercy."],"en":["en-3","It praises British rule without limit."]}}],
- "note":"Neither book describes the killings carried out by British troops during and after the revolt.",
+ "note":"British troops killed many thousands of people during and after the revolt. Of this, the Indian book prints that two of the emperor's sons “were shot down”. The English book does not mention it.",
  "discuss":["The Indian author wrote for schools under British rule and dedicated his book to a British official. What could he not say?","The events of 1857 have been called a mutiny, a revolt and a war of independence. Which name do these two books use?","What do both books leave out?"]},
 
 {"id":"cromwell-1649","year":1649,"when":"1649 to 1650","title":"Cromwell in Ireland","short":"Cromwell in Ireland","question":"What did Cromwell do in Ireland?",
@@ -202,5 +202,31 @@
   {"ask":"Who was killed?","cells":{"ie":["ie-2","Soldiers and townspeople, 2,000 at Wexford."],"en":null}},
   {"ask":"What kind of man was he?","cells":{"ie":["ie-3","A man who ruled by terror."],"en":["en-2","A man of lofty character."]}},
   {"ask":"What did he leave behind?","cells":{"ie":["ie-3","Terror."],"en":["en-3","Respect abroad."]}}],
- "discuss":["The English book admits \"a great deal of cruelty\". What does it leave the reader to ask?","Which towns does each book name? What changes when a place has a name?","Can a book be truthful in every sentence and still mislead?"]}
+ "discuss":["The English book admits \"a great deal of cruelty\". What does it leave the reader to ask?","Which towns does each book name? What changes when a place has a name?","Can a book be truthful in every sentence and still mislead?"]},
+{"id":"famine-1845","year":1845,"when":"1845 to 1847","title":"The Great Famine in Ireland","short":"Famine in Ireland","question":"Why did Ireland starve?",
+ "fact":"From 1845 a disease destroyed the potatoes that most of Ireland lived on. About one million people died and at least as many left the country.",
+ "verdict":"The Irish book says the country grew enough corn to feed everyone, and shipped it away. In the English book the famine explains why a law was repealed. The American book sees strangers arriving. Québec's remembers the orphans its families took in.",
+ "keywords":["famine","potato","potatoes","1845","1846","1847","corn laws","typhus"],
+ "books":["ie","en","us","qc"],
+ "extent":{"ie":[[516,"In those days almost the whole population"],[516,"any other country of Europe"]],"en":[[260,"At last, in 1845, there appeared"],[260,"such a disaster for the future"]],"us":[[335,"Repeated \"potato famines\" drove"],[335,"most Americans at that time"]],"qc":[[296,"famine, qui sévit en Irlande"],[296,"comme leurs propres enfants"]]},
+ "quotes":{
+  "ie-1":{"leaf":516,"text":"in each of those two years Ireland produced quite enough of corn to feed the people of the whole country ; but day after day it was exported in shiploads, while the peasantry were dying of hunger"},
+  "ie-2":{"leaf":516,"text":"the English people individually made noble efforts to save the starving peasantry"},
+  "ie-3":{"leaf":516,"text":"one-fourth of the people of Ireland died of famine and disease during 1846 and 1847"},
+  "en-1":{"leaf":260,"text":"He was too late to save Ireland from famine, which came in all its horrors in 1847"},
+  "en-2":{"leaf":260,"text":"a coming famine in Ireland, owing to the failure of the potato crop"},
+  "en-3":{"leaf":260,"text":"by death or emigration to America, reduced the Irish people by more than a third of their numbers"},
+  "us-1":{"leaf":335,"text":"The majority were Catholics, and in their ways of living and worship differed much from most Americans at that time."},
+  "us-2":{"leaf":335,"text":"Repeated \"potato famines\" drove large numbers of Irish to America."},
+  "qc-1":{"leaf":296,"text":"Cette épidémie laissa des centaines d'orphelins que des familles canadiennes-françaises adoptèrent et élevèrent comme leurs propres enfants.","en":"This epidemic left hundreds of orphans, whom French Canadian families adopted and raised as their own children."},
+  "qc-2":{"leaf":296,"text":"Cette maladie contagieuse, qui enleva plus de 14,000 personnes, porta l'épouvante partout.","en":"This contagious disease, which carried off more than 14,000 people, spread terror everywhere."}
+ },
+ "lead":{"ie":"ie-1","en":"en-1","us":"us-1","qc":"qc-1"},
+ "rows":[
+  {"ask":"What caused the hunger?","cells":{"ie":["ie-1","Food was there, and left by ship."],"en":["en-2","The potato crop failed."],"us":["us-2","“Potato famines”. No more is said."],"qc":null}},
+  {"ask":"Who tried to help?","cells":{"ie":["ie-2","English people, more than their government."],"en":["en-1","The prime minister, too late."],"us":null,"qc":["qc-1","Families who took in the orphans."]}},
+  {"ask":"How many were lost?","cells":{"ie":["ie-3","One in four, dead."],"en":["en-3","More than a third, dead or gone."],"us":["us-2","It counts those who arrived: “large numbers”."],"qc":["qc-2","14,000, dead of typhus in Canada."]}}
+ ],
+ "note":"Grain did leave Ireland during the famine. In 1846 and 1847 about twice as much food came in, much of it only from the spring of 1847.",
+ "discuss":["The Irish book says there was corn enough in Ireland. The English book does not mention it. Why does that matter?","The American and the Québec book both watch the ships arrive. Compare the people they see.","“Catastrophe”, “disaster”, “inadequate”: which of these words says that somebody could have prevented it?"]}
 ]
