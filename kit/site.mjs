@@ -68,7 +68,7 @@ export async function common(site, name, index, mode) {
   await cp(new URL("core/", ROOT), new URL("core/", publicDir), { recursive: true });
   await cp(new URL("room/fonts/", ROOT), new URL("fonts/", publicDir), { recursive: true });
   await cp(new URL("room/base.css", ROOT), new URL("base.css", publicDir));
-  await cp(new URL("room/assistant.js", ROOT), new URL("assistant.js", publicDir));
+  for (const file of ["assistant.js", "progress.js"]) await cp(new URL(`room/${file}`, ROOT), new URL(file, publicDir));
   await mkdir(new URL("functions/guide/v1/chat/", site), { recursive: true });
   await writeFile(new URL("functions/guide/v1/chat/completions.js", site), FUNCTION);
   await cp(new URL("core/", ROOT), new URL("core/", site), { recursive: true });

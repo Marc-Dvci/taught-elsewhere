@@ -1,6 +1,8 @@
 // Mounts the official browser runtime in the page's drawer and gives it this site's own
 // consent slip, confirmation dialog and progress signals. Used by the room and every shelf.
 
+import { keepPlain } from "./progress.js";
+
 const HOST = (origin) => {
   try {
     return new URL(origin.includes("://") ? origin : `https://${origin}`).host;
@@ -69,6 +71,7 @@ export class Assistant {
           ["aria-label", "Conversation"],
         ])
           log.setAttribute(name, value);
+      keepPlain(log);
       const first = document.querySelector("#ns-msgs .ns-msg.bot");
       if (first) first.textContent = this.greeting;
       const settings = document.querySelector("#agent-app .ns-settings");

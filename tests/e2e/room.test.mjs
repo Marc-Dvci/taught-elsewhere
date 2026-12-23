@@ -137,6 +137,27 @@ describe("the reading room", { timeout: 120_000 }, () => {
     await page.context().close();
   });
 
+  it("shows the agents' progress in plain words", async () => {
+    const page = await world.page();
+    await page.goto(ROOM);
+    await settled(page);
+    await page.evaluate(() => {
+      window.said = new Set();
+      new MutationObserver(() =>
+        document.querySelectorAll(".ns-turn-status-text").forEach((line) => window.said.add(line.textContent)),
+      ).observe(document.querySelector("#ns-msgs"), { childList: true, subtree: true, characterData: true });
+    });
+    await page.click("#examples button:nth-of-type(1)");
+    await page.click(".slip button.all");
+    await idle(page);
+    const said = await page.evaluate(() => [...window.said]);
+    assert.ok(said.length > 2);
+    assert.deepEqual(
+      said.filter((line) => /Website|finished;/.test(line)),
+      [],
+    );
+  });
+
   it("refuses an altered quotation through the action the agents call", async () => {
     const page = await world.page();
     await page.goto(ROOM);
