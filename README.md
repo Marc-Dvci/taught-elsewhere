@@ -190,7 +190,7 @@ The kit takes an Internet Archive identifier or a file. It reads the place of ev
 | `eval/` | labelled questions, recorded answers, the hostile shelf |
 | `vendor/agentic-web/` | the official runtime and builder, unchanged |
 
-## Limits
+## Reading the books
 
 The books hold the prejudices of their time, and they are shown so that pupils can take them apart. Translations made during a question are the model's; the original words and the scan stay beside them.
 
