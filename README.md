@@ -7,7 +7,9 @@
 ![quotations: 82 checked word for word](https://img.shields.io/badge/quotations-82%20checked%20word%20for%20word-3a2a8c)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-3a2a8c)](LICENSE)
 
-![Who won at Waterloo? The English, German and French schoolbooks side by side, each quotation highlighted on its scanned page](docs/media/waterloo.png)
+[![Watch the film: Who won at Waterloo? The English, German and French schoolbooks side by side, each quotation highlighted on its scanned page](docs/media/film.png)](https://youtu.be/czreCHRy3XM)
+
+[Watch the film (1:42)](https://youtu.be/czreCHRy3XM)
 
 **Taught Elsewhere shows history teachers what the schoolbooks of eight countries told children about the same event, side by side, on the scanned pages.**
 
@@ -16,6 +18,7 @@ I live in Strasbourg. Between 1871 and 1945 the city changed country four times,
 | | |
 |---|---|
 | Live | [taught-elsewhere.pages.dev](https://taught-elsewhere.pages.dev), no key needed for the ten prepared events |
+| Film | [1:42 on YouTube](https://youtu.be/czreCHRy3XM) |
 | Made for | Open Agentic Web Challenge |
 | Built on | the [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) browser runtime, unchanged, on ten sites with ten origins |
 | Books | nine, printed from 1889 to 1922: 2,928 pages, 834,637 words, four languages |
@@ -82,9 +85,9 @@ The model reads, translates and compares. Code decides what may be shown.
 
 | Criterion | Where to look |
 |---|---|
-| Technological implementation | Ten sites on ten origins. [Networks](scripts/networks.mjs) written for small models, one [shared read](shelf/bridge/bridge-actions.js) per shelf, a [quotation check](core/quote.mjs), a [guide without a key](core/guide.mjs) that speaks the model protocol, [189 tests](tests) |
-| Design | One page to read, a red margin and one highlighter per country. [Consent slips](room/assistant.js) in plain words, a class sheet that prints on one page, keyboard and screen reader support checked with axe-core |
-| Potential impact | Ready for a lesson today: ten events, questions for the class, a printed sheet in any language. The [kit](kit/make-shelf.mjs) turns another scanned schoolbook into an agentic site with one command |
+| Technological implementation | Ten sites on ten origins. [Networks](https://github.com/Marc-Dvci/taught-elsewhere/blob/v1.0.0/scripts/networks.mjs#L20-L114) written for small models, one [shared read](https://github.com/Marc-Dvci/taught-elsewhere/blob/v1.0.0/shelf/bridge/bridge-actions.js#L6-L8) per shelf, a [quotation check](https://github.com/Marc-Dvci/taught-elsewhere/blob/v1.0.0/core/quote.mjs#L16-L26), a [guide without a key](https://github.com/Marc-Dvci/taught-elsewhere/blob/v1.0.0/core/guide.mjs#L45-L62) that speaks the model protocol, [189 tests](tests) |
+| Design | One page to read, a red margin and one highlighter per country. [Consent slips](https://github.com/Marc-Dvci/taught-elsewhere/blob/v1.0.0/room/assistant.js#L111-L168) in plain words, a class sheet that prints on one page, keyboard and screen reader support checked with axe-core |
+| Potential impact | Ready for a lesson today: ten events, questions for the class, a printed sheet in any language. The [kit](https://github.com/Marc-Dvci/taught-elsewhere/blob/v1.0.0/kit/make-shelf.mjs#L46-L108) turns another scanned schoolbook into an agentic site with one command |
 | Quality of the idea | Independent sites that disagree, and a reader who learns from the disagreement |
 
 ### What each shelf shares
